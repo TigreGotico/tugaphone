@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.3a1](https://github.com/TigreGotico/tugaphone/tree/3.6.3a1) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.2a1...3.6.3a1)
+
+**Merged pull requests:**
+
+- fix\(benchmark\): cited fold comments and an unfolded PER column [\#506](https://github.com/TigreGotico/tugaphone/pull/506) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.2a1](https://github.com/TigreGotico/tugaphone/tree/3.6.2a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.1a1...3.6.2a1)
