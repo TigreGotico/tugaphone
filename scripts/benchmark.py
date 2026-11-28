@@ -97,7 +97,7 @@ SAMPLE_SEED = 20260713
 
 #: Bump when the scoring method itself changes (normalization, alignment),
 #: so a baseline produced by an older method is never compared against.
-HARNESS_VERSION = "3.8"
+HARNESS_VERSION = "3.9"
 
 
 # ─── normalization + PER ────────────────────────────────────────────────────
@@ -121,11 +121,23 @@ _SEG_DROP = "ˈˌ.·|‿'"
 #: Phone PER folds only what a source calls one phone written two ways. The
 #: low nasal vowel is ⟨ɐ̃⟩ (Cruz-Ferreira 1999, Handbook of the IPA p.127;
 #: Barbosa & Albano 2004, JIPA 34(2) p.229). An affricate without a tie bar is
-#: the tied affricate. ⟨ⁿ ( ) '⟩ are markup, not phones.
+#: the tied affricate (IPA chart 2015: two symbols "joined by a tie bar if
+#: necessary"). ⟨ⁿ⟩ is the transitional nasal before a stop: /N/ "also surfaces
+#: as a reduced nasal taking the place of articulation of a following,
+#: non-fricative sound" (Barbosa & Albano 2004: 229). It is a real phone, and
+#: the fold is a notation choice: the board does not write it, and 23 pt-BR
+#: gold rows do. Wiktionary writes an optional segment in parentheses
+#: (baˈʁe(j)ɾɐs); the fold keeps the segment. No source states that meaning.
+#: The unfolded PER (``per_unfolded``) scores with none of these folds.
 _NOTATION = (("ã", "ɐ̃"), ("tʃ", "t͡ʃ"), ("dʒ", "d͡ʒ"),
-             ("ⁿ", ""), ("(", ""), (")", ""), ("'", ""))
+             ("ⁿ", ""), ("(", ""), (")", ""))
 
-#: Cruz-Ferreira (1999: 127): the European [ɨ] "is often represented as /ə/".
+#: False while ``per_unfolded`` is scored: segments then take no notation,
+#: region or source folds.
+_FOLDS_ON = True
+
+#: Cruz-Ferreira (1999: 127) writes the European unstressed high vowel /ɯ/: "the
+#: vowel /ɯ/ … is often represented as /ə/". The board writes that vowel ⟨ɨ⟩.
 #: Infopédia writes the tap as ⟨r⟩: its readings contrast caro ˈkaru with carro
 #: ˈkaʀu, and ⟨r⟩ stands in a tap position in 28,162 of 28,183 words
 #: (TigreGotico/portuguese-unified-pronunciation-lexicon@23898e1, ipa_narrow).
@@ -405,7 +417,8 @@ def accept_variants(word: str, ipa: str, brazilian: bool = False,
 
 def _folded(ipa: str, region: tuple, keep_spaces: bool = False) -> str:
     s = unicodedata.normalize("NFD", ipa)
-    for written, sound in region + _NOTATION + _LIGATURES:
+    folds = region + _NOTATION if _FOLDS_ON else ()
+    for written, sound in folds + _LIGATURES:
         s = s.replace(unicodedata.normalize("NFD", written), unicodedata.normalize("NFD", sound))
     if keep_spaces:
         return " ".join(s.split())
@@ -735,7 +748,7 @@ def score_dialect(dialect: str, limit: Optional[int] = None) -> dict:
     european = dialect.startswith("pt-PT")
     brazilian = dialect.startswith("pt-BR")
     err = tot = exact = failed = n_stress = stress_hits = 0
-    err_acc = tot_acc = err_ph = tot_ph = 0
+    err_acc = tot_acc = err_ph = tot_ph = err_unf = tot_unf = 0
     confusion: Dict[Tuple[str, str], int] = {}
     lect = "pt-PT" if european else "pt-BR"
     processes = [name for name, lects, _ in ACCEPTED_PROCESSES if lect in lects.split()]
@@ -755,6 +768,12 @@ def score_dialect(dialect: str, limit: Optional[int] = None) -> dict:
         d, n, folds = _score_rows(hyp, rows, region)
         err += d
         tot += n
+        global _FOLDS_ON
+        _FOLDS_ON = False
+        d_unf, n_unf = score_word(hyp, variants, ())
+        _FOLDS_ON = True
+        err_unf += d_unf
+        tot_unf += n_unf
         d_ph, n_ph, _ = _score_rows(hyp, rows, region, _PHONEME_MERGES)
         err_ph += d_ph
         tot_ph += n_ph
@@ -778,6 +797,7 @@ def score_dialect(dialect: str, limit: Optional[int] = None) -> dict:
         "n": len(words),
         "failed": failed,
         "per": round(err / tot, 4) if tot else None,
+        "per_unfolded": round(err_unf / tot_unf, 4) if tot_unf else None,
         "per_phoneme": round(err_ph / tot_ph, 4) if tot_ph else None,
         "per_accepted": round(err_acc / tot_acc, 4) if tot_acc else None,
         "word_accuracy": round(exact / len(words), 4) if words else None,
@@ -821,9 +841,10 @@ def scoreboard_alt(rows: List[dict]) -> str:
 
 def _table(rows: List[dict], region_head: str, rate_head: str, match_head: str) -> List[str]:
     lines = [
-        f"| Dialect | {region_head} | Words | {rate_head} | {rate_head}, variants accepted "
+        f"| Dialect | {region_head} | Words | {rate_head} | {rate_head}, no notation folds "
+        f"| {rate_head}, variants accepted "
         f"| {match_head} | Stress words | Stress {match_head.split()[-1]} |",
-        "|---|---|---|---|---|---|---|---|",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for r in rows:
         stress = ("n/a" if r.get("stress_acc") is None
@@ -832,7 +853,7 @@ def _table(rows: List[dict], region_head: str, rate_head: str, match_head: str) 
                     else f"{r['per_accepted']:.4f}")
         lines.append(
             f"| {r['dialect']} | {r['region']} | {r['n']} "
-            f"| {r['per']:.4f} | {accepted} | {r['word_accuracy']:.4f} "
+            f"| {r['per']:.4f} | {r['per_unfolded']:.4f} | {accepted} | {r['word_accuracy']:.4f} "
             f"| {r.get('n_stress', 0)} | {stress} |")
     return lines
 
@@ -907,6 +928,14 @@ def render_scoreboard(rows: List[dict]) -> str:
         "",
         "`img/plot_scoreboard.py` makes this figure from",
         "`benchmarks/results.json`. It shows only the dialects with human gold.",
+        "",
+        "PER folds each gold source's notation into the board's: ⟨ã⟩ is ⟨ɐ̃⟩, an",
+        "affricate without a tie bar is the tied affricate, the Infopédia ⟨ə r⟩ are",
+        "⟨ɨ ɾ⟩, and the pt-BR Wiktionary and Michaelis lax and nasal-glide spellings",
+        "are the board's. It also drops the transitional nasal ⟨ⁿ⟩, a real phone",
+        "(Barbosa & Albano 2004: 229) that the board does not write, and the",
+        "parentheses of a Wiktionary optional segment. PER, no notation folds, scores",
+        "with none of these folds, on the segment rule of the orthography2ipa board.",
         "",
         "PER, variants accepted counts each reading of a cited optional process as",
         "one: for European Portuguese a word-initial ⟨es⟩ vowel (Vázquez Diéguez",

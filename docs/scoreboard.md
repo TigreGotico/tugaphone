@@ -26,6 +26,14 @@ stress lands on the reference syllable. PER cannot see that choice.
 `img/plot_scoreboard.py` makes this figure from
 `benchmarks/results.json`. It shows only the dialects with human gold.
 
+PER folds each gold source's notation into the board's: ⟨ã⟩ is ⟨ɐ̃⟩, an
+affricate without a tie bar is the tied affricate, the Infopédia ⟨ə r⟩ are
+⟨ɨ ɾ⟩, and the pt-BR Wiktionary and Michaelis lax and nasal-glide spellings
+are the board's. It also drops the transitional nasal ⟨ⁿ⟩, a real phone
+(Barbosa & Albano 2004: 229) that the board does not write, and the
+parentheses of a Wiktionary optional segment. PER, no notation folds, scores
+with none of these folds, on the segment rule of the orthography2ipa board.
+
 PER, variants accepted counts each reading of a cited optional process as
 one: for European Portuguese a word-initial ⟨es⟩ vowel (Vázquez Diéguez
 2015: 250, 265), a glide before a vowel (Mateus & Andrade 1998;
@@ -37,10 +45,10 @@ vowel (Barbosa & Albano 2004: 228, 230), epenthesis in a written obstruent clust
 
 ## PER against human gold
 
-| Dialect | Gold region | Words | PER | PER, variants accepted | Word accuracy | Stress words | Stress accuracy |
-|---|---|---|---|---|---|---|---|
-| pt-BR | pt-BR | 993 | 0.0973 | 0.0526 | 0.4804 | 895 | 0.9765 |
-| pt-PT | pt-PT | 1000 | 0.0768 | 0.0478 | 0.5130 | 995 | 0.9879 |
+| Dialect | Gold region | Words | PER | PER, no notation folds | PER, variants accepted | Word accuracy | Stress words | Stress accuracy |
+|---|---|---|---|---|---|---|---|---|
+| pt-BR | pt-BR | 993 | 0.0973 | 0.1419 | 0.0526 | 0.4804 | 895 | 0.9765 |
+| pt-PT | pt-PT | 1000 | 0.0768 | 0.1912 | 0.0478 | 0.5130 | 995 | 0.9879 |
 
 ## Edits that each accepted process absorbs
 
@@ -70,14 +78,14 @@ so they are machine output, not human gold. The rate is the share of
 segments where tugaphone and LUPo disagree. A disagreement is not
 always a tugaphone error.
 
-| Dialect | Reference region | Words | Disagreement | Disagreement, variants accepted | Word agreement | Stress words | Stress agreement |
-|---|---|---|---|---|---|---|---|
-| pt-AO | pt-AO | 1000 | 0.2395 | n/a | 0.1010 | 993 | 0.9970 |
-| pt-BR-x-rio-janeiro | pt-BR-x-riodejaneiro | 1000 | 0.1721 | 0.1318 | 0.1380 | 992 | 1.0000 |
-| pt-BR-x-sao-paulo | pt-BR-x-saopaulo | 1000 | 0.1535 | 0.1086 | 0.1930 | 992 | 0.9980 |
-| pt-MZ | pt-MZ-x-maputo | 1000 | 0.1377 | n/a | 0.2940 | 992 | 1.0000 |
-| pt-PT-x-lisbon | pt-PT-x-lisboa | 1000 | 0.0683 | 0.0386 | 0.5750 | 994 | 0.9980 |
-| pt-TL | pt-TL-x-dili | 1000 | 0.3644 | n/a | 0.0140 | 985 | 0.9970 |
+| Dialect | Reference region | Words | Disagreement | Disagreement, no notation folds | Disagreement, variants accepted | Word agreement | Stress words | Stress agreement |
+|---|---|---|---|---|---|---|---|---|
+| pt-AO | pt-AO | 1000 | 0.2395 | 0.2425 | n/a | 0.1010 | 993 | 0.9970 |
+| pt-BR-x-rio-janeiro | pt-BR-x-riodejaneiro | 1000 | 0.1721 | 0.2273 | 0.1318 | 0.1380 | 992 | 1.0000 |
+| pt-BR-x-sao-paulo | pt-BR-x-saopaulo | 1000 | 0.1535 | 0.1902 | 0.1086 | 0.1930 | 992 | 0.9980 |
+| pt-MZ | pt-MZ-x-maputo | 1000 | 0.1377 | 0.1554 | n/a | 0.2940 | 992 | 1.0000 |
+| pt-PT-x-lisbon | pt-PT-x-lisboa | 1000 | 0.0683 | 0.0683 | 0.0386 | 0.5750 | 994 | 0.9980 |
+| pt-TL | pt-TL-x-dili | 1000 | 0.3644 | 0.3738 | n/a | 0.0140 | 985 | 0.9970 |
 
 
 ---
