@@ -545,3 +545,12 @@ def test_the_scoreboard_page_matches_the_committed_results():
         rows = json.load(fh)
     with open(benchmark.SCOREBOARD_MD, encoding="utf-8") as fh:
         assert benchmark.render_scoreboard(rows) == fh.read()
+
+
+def test_unfolded_scoring_keeps_the_notation():
+    assert benchmark.score_word("ɐ̃tu", ["ãⁿtu"], ()) == (0, 3)
+    benchmark._FOLDS_ON = False
+    try:
+        assert benchmark.score_word("ɐ̃tu", ["ãⁿtu"], ()) == (2, 4)
+    finally:
+        benchmark._FOLDS_ON = True

@@ -6,6 +6,7 @@
     "n": 1000,
     "failed": 0,
     "per": 0.2395,
+    "per_unfolded": 0.2425,
     "per_phoneme": 0.2395,
     "per_accepted": null,
     "word_accuracy": 0.101,
@@ -114,7 +115,7 @@
         "count": 21
       }
     ],
-    "harness_version": "3.8"
+    "harness_version": "3.9"
   },
   {
     "dialect": "pt-BR",
@@ -123,6 +124,7 @@
     "n": 993,
     "failed": 0,
     "per": 0.0973,
+    "per_unfolded": 0.1419,
     "per_phoneme": 0.0938,
     "per_accepted": 0.0526,
     "word_accuracy": 0.4804,
@@ -242,7 +244,7 @@
         "count": 9
       }
     ],
-    "harness_version": "3.8"
+    "harness_version": "3.9"
   },
   {
     "dialect": "pt-BR-x-rio-janeiro",
@@ -251,6 +253,7 @@
     "n": 1000,
     "failed": 0,
     "per": 0.1721,
+    "per_unfolded": 0.2273,
     "per_phoneme": 0.1721,
     "per_accepted": 0.1318,
     "word_accuracy": 0.138,
@@ -370,7 +373,7 @@
         "count": 5
       }
     ],
-    "harness_version": "3.8"
+    "harness_version": "3.9"
   },
   {
     "dialect": "pt-BR-x-sao-paulo",
@@ -379,6 +382,7 @@
     "n": 1000,
     "failed": 0,
     "per": 0.1535,
+    "per_unfolded": 0.1902,
     "per_phoneme": 0.1535,
     "per_accepted": 0.1086,
     "word_accuracy": 0.193,
@@ -498,7 +502,7 @@
         "count": 10
       }
     ],
-    "harness_version": "3.8"
+    "harness_version": "3.9"
   },
   {
     "dialect": "pt-MZ",
@@ -507,6 +511,7 @@
     "n": 1000,
     "failed": 0,
     "per": 0.1377,
+    "per_unfolded": 0.1554,
     "per_phoneme": 0.1377,
     "per_accepted": null,
     "word_accuracy": 0.294,
@@ -615,7 +620,7 @@
         "count": 7
       }
     ],
-    "harness_version": "3.8"
+    "harness_version": "3.9"
   },
   {
     "dialect": "pt-PT",
@@ -624,6 +629,7 @@
     "n": 1000,
     "failed": 0,
     "per": 0.0768,
+    "per_unfolded": 0.1912,
     "per_phoneme": 0.0669,
     "per_accepted": 0.0478,
     "word_accuracy": 0.513,
@@ -736,7 +742,7 @@
         "count": 3
       }
     ],
-    "harness_version": "3.8"
+    "harness_version": "3.9"
   },
   {
     "dialect": "pt-PT-x-lisbon",
@@ -745,6 +751,7 @@
     "n": 1000,
     "failed": 0,
     "per": 0.0683,
+    "per_unfolded": 0.0683,
     "per_phoneme": 0.0556,
     "per_accepted": 0.0386,
     "word_accuracy": 0.575,
@@ -857,7 +864,7 @@
         "count": 3
       }
     ],
-    "harness_version": "3.8"
+    "harness_version": "3.9"
   },
   {
     "dialect": "pt-TL",
@@ -866,6 +873,7 @@
     "n": 1000,
     "failed": 0,
     "per": 0.3644,
+    "per_unfolded": 0.3738,
     "per_phoneme": 0.3644,
     "per_accepted": null,
     "word_accuracy": 0.014,
@@ -974,6 +982,6 @@
         "count": 25
       }
     ],
-    "harness_version": "3.8"
+    "harness_version": "3.9"
   }
 ]
