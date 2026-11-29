@@ -184,7 +184,7 @@ def _expansion(words: list[str], i: int) -> str | None:
     after_label = i > 0 and _abbreviation_edges(words[i - 1])[1].lower() in _LETTER_LABEL_NOUNS
     if (core in _HONORIFIC_ABBREVIATIONS and following is not None
             and _is_capitalised(words[i + 1]) and not after_label
-            and _split_edges(following)[1] not in _SENTENCE_ARTICLES):
+            and _split_edges(following)[1].title() not in _SENTENCE_ARTICLES):
         if _name_gender(_split_edges(following)[1]) == "feminine":
             return "Dona"
         return _HONORIFIC_ABBREVIATIONS[core]

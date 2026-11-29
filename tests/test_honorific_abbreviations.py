@@ -93,3 +93,16 @@ def test_d_before_a_capitalised_article_stays_a_letter(text):
 
 def test_d_before_a_feminine_name_still_reads_dona():
     assert expand_abbreviations("D. Maria chegou.") == "Dona Maria chegou."
+
+
+@pytest.mark.parametrize("text", ["D. OS sistemas.", "D. AS vantagens."])
+def test_d_before_an_article_in_capitals_stays_a_letter(text):
+    assert expand_abbreviations(text) == text
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("D. ANA chegou.", "Dom ANA chegou."),
+    ("D. MARIA chegou.", "Dom MARIA chegou."),
+])
+def test_d_before_a_name_in_capitals_is_unchanged(text, expected):
+    assert expand_abbreviations(text) == expected
