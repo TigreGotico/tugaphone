@@ -131,6 +131,9 @@ _HONORIFIC_ABBREVIATIONS = {
 _LETTER_LABEL_NOUNS = frozenset({
     "vitamina", "letra", "alínea", "classe", "grupo", "tipo", "plano",
 })
+# A capitalised article after "D." starts a new sentence, so "D." is a letter
+# there ("D. As vantagens são claras.").
+_SENTENCE_ARTICLES = frozenset({"A", "As", "O", "Os"})
 
 # "V." and "S." are the possessive of a following "Excelência" form only:
 # alone, "V." is a letter or a Roman numeral and "S." is "São".
@@ -180,7 +183,8 @@ def _expansion(words: list[str], i: int) -> str | None:
         return _CAPITALISED_MARKERS[core]
     after_label = i > 0 and _abbreviation_edges(words[i - 1])[1].lower() in _LETTER_LABEL_NOUNS
     if (core in _HONORIFIC_ABBREVIATIONS and following is not None
-            and _is_capitalised(words[i + 1]) and not after_label):
+            and _is_capitalised(words[i + 1]) and not after_label
+            and _split_edges(following)[1] not in _SENTENCE_ARTICLES):
         if _name_gender(_split_edges(following)[1]) == "feminine":
             return "Dona"
         return _HONORIFIC_ABBREVIATIONS[core]
