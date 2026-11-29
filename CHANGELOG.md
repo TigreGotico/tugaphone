@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.6.4a1](https://github.com/TigreGotico/tugaphone/tree/3.6.4a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.3a1...3.6.4a1)
+
+**Merged pull requests:**
+
+- fix: keep D. a letter before a capitalised article [\#510](https://github.com/TigreGotico/tugaphone/pull/510) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: other rio- places no longer resolve to Rio de Janeiro [\#509](https://github.com/TigreGotico/tugaphone/pull/509) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.3a1](https://github.com/TigreGotico/tugaphone/tree/3.6.3a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.2a1...3.6.3a1)
@@ -375,17 +384,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/1.11.18a1...1.11.18a2)
 
-**Merged pull requests:**
-
-- docs: scoreboard figure and index presentation [\#392](https://github.com/TigreGotico/tugaphone/pull/392) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [1.11.18a1](https://github.com/TigreGotico/tugaphone/tree/1.11.18a1) (2026-11-25)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/1.11.17a2...1.11.18a1)
-
-**Merged pull requests:**
-
-- fix: the benchmark folds notation variants of one sound before it scores \(\#389\) [\#391](https://github.com/TigreGotico/tugaphone/pull/391) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.11.17a2](https://github.com/TigreGotico/tugaphone/tree/1.11.17a2) (2026-11-25)
 
