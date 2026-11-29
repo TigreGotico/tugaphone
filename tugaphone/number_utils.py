@@ -14,6 +14,7 @@ import warnings
 from typing import Optional
 
 from text2spoken import FrozenMap, GrammaticalGender, NormalizationParams, normalize
+from tugalex import TugaLexicon
 
 from tugaphone.registry import resolve_lect, spelling_norm
 
@@ -48,7 +49,23 @@ def text2spoken_reading(text: str, lang: str, scale: Optional[str] = None,
     text decides."""
     default_gender = FrozenMap({"pt": GrammaticalGender(gender)}) if gender else FrozenMap()
     return normalize(text, text2spoken_tag(lang),
-                     NormalizationParams(scale=scale, default_gender=default_gender))
+                     NormalizationParams(scale=scale, default_gender=default_gender,
+                                         noun_gender=noun_genders(text)))
+
+
+_NOUN_GENDERS = {"m": GrammaticalGender.MASCULINE, "f": GrammaticalGender.FEMININE}
+
+
+def noun_genders(text: str) -> FrozenMap:
+    """The tugalex gender of each noun in ``text`` with one gender, as the
+    text2spoken ``noun_gender`` map. A word between two numbers ("2 vezes 2")
+    is an operator, not a counted noun, so it gets no gender."""
+    genders = {}
+    for word in set(re.findall(r"[^\W\d_]+(?!\s+\d)\b", text.lower())):
+        gender = _NOUN_GENDERS.get(TugaLexicon.get_noun_gender(word))
+        if gender:
+            genders[word] = gender
+    return FrozenMap({"pt": FrozenMap(genders)})
 
 
 def warn_unread_digits(spoken: str, text: str, lang: str) -> None:
