@@ -57,7 +57,6 @@ _ALIASES: Dict[str, str] = {
     "pt-BR-x-rio-janeiro": "pt-BR-x-rj",
     "pt-BR-x-rio": "pt-BR-x-rj",
     "pt-BR-x-rio-grande-do-sul": "pt-BR-x-sul",
-    "pt-BR-x-rio-grande-do-norte": "pt-BR",
     # The orthography2ipa notes for pt-PT-x-terceira call it "the best-described
     # member of the CENTRAL group of the Azores (Terceira, Graciosa, São Jorge,
     # Pico, Faial)", so each central island takes it. São Miguel has its own lect.
@@ -76,6 +75,12 @@ _ALIASES: Dict[str, str] = {
 }
 
 
+#: Aliases that match only the whole tag. ``pt-BR-x-rio`` names the city of Rio
+#: de Janeiro, and a longer tag that starts with it names another place
+#: (``pt-BR-x-rio-branco``).
+_WHOLE_TAG_ALIASES = frozenset({"pt-BR-x-rio"})
+
+
 #: Lects that take a packaged orthography2ipa lexicon. ``o2i-lexicons`` ships a
 #: residual lexicon for ``pt-PT`` and for ``pt-BR``: the words the lect's rules
 #: get wrong, as exceptions and patches, and tugaphone takes both. A sub-lect
@@ -91,7 +96,9 @@ def resolve_lect(lang: str = "pt-PT") -> str:
     A legacy alias or the code itself, each matched exactly against the
     canonical codes or the old keys orthography2ipa keeps as aliases. A legacy
     alias followed by more subtags takes the alias's lect, with trailing subtags
-    removed one at a time (``pt-PT-x-lisboa-foo`` → ``pt-PT-x-lisbon``). Any
+    removed one at a time (``pt-PT-x-lisboa-foo`` → ``pt-PT-x-lisbon``). ``pt-BR-x-rio``
+    matches only as the whole tag, because other places start with rio
+    (``pt-BR-x-rio-branco`` → ``pt-BR``). Any
     other code takes the nearest lect (``pt-PT-x-unknown`` → ``pt-PT``). A code with
     no nearby lect falls back to ``pt-PT``, preserving the European Portuguese
     default. A code that does not name a lect itself warns, because the caller
@@ -128,7 +135,7 @@ def _resolve(lang: str) -> Tuple[str, bool]:
     if resolves_exactly(code) and (lect := resolve(code)) in _CANONICAL_SET:
         return lect, True
     prefix = tag.rpartition("-")[0]
-    while prefix and prefix not in _ALIASES:
+    while prefix and (prefix not in _ALIASES or prefix in _WHOLE_TAG_ALIASES):
         prefix = prefix.rpartition("-")[0]
     if prefix:
         return resolve(_ALIASES[prefix]), False
