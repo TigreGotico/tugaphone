@@ -26,20 +26,3 @@ def classifier(request, monkeypatch):
         pytest.skip("markovonnx or bundled langdetect models unavailable")
     yield request.param
     get_detector.cache_clear()
-
-
-#: Rows that need a noun's gender from tugalex and still fail with the
-#: ``noun_gender`` map that tugaphone passes to text2spoken (#789). Remove a
-#: row when it passes.
-_T2S_789_GENDER = {
-    "tests/test_number_utils.py::TestCountedNounGender::test_listed_gender[os 2 artistas-os dois artistas]",
-    "tests/test_number_utils.py::TestCountedNounGender::test_single_gender_noun_beats_article[os 2 artistas-os dois artistas]",
-}
-
-
-def pytest_collection_modifyitems(items):
-    # The nodeid depends on the rootdir; a consumer CI runs pytest under another project.
-    for item in items:
-        if f"tests/{item.path.name}::{item.nodeid.split('::', 1)[1]}" in _T2S_789_GENDER:
-            item.add_marker(pytest.mark.xfail(
-                strict=True, reason="text2spoken #789 dropped tugalex noun genders"))
