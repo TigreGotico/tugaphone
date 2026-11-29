@@ -32,12 +32,8 @@ def classifier(request, monkeypatch):
 #: ``noun_gender`` map that tugaphone passes to text2spoken (#789). Remove a
 #: row when it passes.
 _T2S_789_GENDER = {
-    "tests/test_number_utils.py::TestNormalizeNumbers::test_number_gender_follows_tugalex[Paguei 300 ainda ontem.-Paguei trezentos ainda ontem.]",
     "tests/test_number_utils.py::TestCountedNounGender::test_listed_gender[os 2 artistas-os dois artistas]",
     "tests/test_number_utils.py::TestCountedNounGender::test_single_gender_noun_beats_article[os 2 artistas-os dois artistas]",
-    "tests/test_number_utils.py::TestAgreement::test_number_agrees_with_next_word[Paguei 300 ainda ontem.-Paguei trezentos ainda ontem.]",
-    "tests/test_codeswitch_abbreviations.py::test_numeral_after_an_expanded_marker_reads[ver Fig. II-ver figura segunda]",
-    "tests/test_codeswitch_abbreviations.py::test_numeral_after_an_expanded_marker_reads[a P\\xe1g. IV-a p\\xe1gina quarta]",
 }
 
 
