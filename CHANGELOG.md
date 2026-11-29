@@ -1,8 +1,20 @@
 # Changelog
 
+## [3.6.5a2](https://github.com/TigreGotico/tugaphone/tree/3.6.5a2) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.5a1...3.6.5a2)
+
+**Merged pull requests:**
+
+- test: strict xfail the noun-gender rows that text2spoken \#789 broke [\#517](https://github.com/TigreGotico/tugaphone/pull/517) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.5a1](https://github.com/TigreGotico/tugaphone/tree/3.6.5a1) (2026-11-29)
 
-[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.3a1...3.6.5a1)
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.4a1...3.6.5a1)
+
+## [3.6.4a1](https://github.com/TigreGotico/tugaphone/tree/3.6.4a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.3a1...3.6.4a1)
 
 **Merged pull requests:**
 
@@ -375,10 +387,6 @@
 ## [1.11.18a3](https://github.com/TigreGotico/tugaphone/tree/1.11.18a3) (2026-11-25)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/1.11.18a2...1.11.18a3)
-
-**Merged pull requests:**
-
-- refactor: read language tags with the public linguatag.parse\_tag [\#393](https://github.com/TigreGotico/tugaphone/pull/393) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.11.18a2](https://github.com/TigreGotico/tugaphone/tree/1.11.18a2) (2026-11-25)
 
