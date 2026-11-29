@@ -96,7 +96,9 @@ def resolve_lect(lang: str = "pt-PT") -> str:
     A legacy alias or the code itself, each matched exactly against the
     canonical codes or the old keys orthography2ipa keeps as aliases. A legacy
     alias followed by more subtags takes the alias's lect, with trailing subtags
-    removed one at a time (``pt-PT-x-lisboa-foo`` → ``pt-PT-x-lisbon``). Any
+    removed one at a time (``pt-PT-x-lisboa-foo`` → ``pt-PT-x-lisbon``). ``pt-BR-x-rio``
+    matches only as the whole tag, because other places start with rio
+    (``pt-BR-x-rio-branco`` → ``pt-BR``). Any
     other code takes the nearest lect (``pt-PT-x-unknown`` → ``pt-PT``). A code with
     no nearby lect falls back to ``pt-PT``, preserving the European Portuguese
     default. A code that does not name a lect itself warns, because the caller
