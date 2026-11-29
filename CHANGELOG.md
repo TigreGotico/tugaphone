@@ -1,8 +1,8 @@
 # Changelog
 
-## [3.6.7a1](https://github.com/TigreGotico/tugaphone/tree/3.6.7a1) (2026-11-29)
+## [3.6.8a1](https://github.com/TigreGotico/tugaphone/tree/3.6.8a1) (2026-11-29)
 
-[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.5a2...3.6.7a1)
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.5a2...3.6.8a1)
 
 **Merged pull requests:**
 
