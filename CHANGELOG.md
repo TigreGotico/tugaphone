@@ -1,12 +1,27 @@
 # Changelog
 
-## [3.6.8a1](https://github.com/TigreGotico/tugaphone/tree/3.6.8a1) (2026-11-29)
+## [3.6.8a2](https://github.com/TigreGotico/tugaphone/tree/3.6.8a2) (2026-11-29)
 
-[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.5a2...3.6.8a1)
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.8a1...3.6.8a2)
 
 **Merged pull requests:**
 
 - test: match the t2s \#789 xfails independent of the pytest rootdir [\#519](https://github.com/TigreGotico/tugaphone/pull/519) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [3.6.8a1](https://github.com/TigreGotico/tugaphone/tree/3.6.8a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.7a1...3.6.8a1)
+
+## [3.6.7a1](https://github.com/TigreGotico/tugaphone/tree/3.6.7a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.6a1...3.6.7a1)
+
+## [3.6.6a1](https://github.com/TigreGotico/tugaphone/tree/3.6.6a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.5a2...3.6.6a1)
+
+**Merged pull requests:**
+
 - fix: pass tugalex noun genders to text2spoken [\#518](https://github.com/TigreGotico/tugaphone/pull/518) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix\(bench\): pair confusions by whole segments [\#516](https://github.com/TigreGotico/tugaphone/pull/516) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix: keep D. before an article in capitals [\#512](https://github.com/TigreGotico/tugaphone/pull/512) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
@@ -370,10 +385,6 @@
 ## [1.12.1a1](https://github.com/TigreGotico/tugaphone/tree/1.12.1a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/1.12.0a1...1.12.1a1)
-
-**Merged pull requests:**
-
-- fix\(benchmark\): score the shipped phonemize path, not the deprecated cascade [\#402](https://github.com/TigreGotico/tugaphone/pull/402) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.12.0a1](https://github.com/TigreGotico/tugaphone/tree/1.12.0a1) (2026-11-26)
 
