@@ -815,16 +815,16 @@ def score_dialect(dialect: str, limit: Optional[int] = None) -> dict:
 def _count_confusions(hyp: str, golds: List[str],
                       confusion: Dict[Tuple[str, str], int],
                       region: tuple) -> None:
-    """Character-level substitution/indel pairs vs the closest variant."""
+    """Segment-level substitution/indel pairs vs the closest variant."""
     import difflib
-    h = normalize(hyp, region)
-    r = min((normalize(g, region) for g in golds),
+    h = segments(hyp, region)
+    r = min((segments(g, region) for g in golds),
             key=lambda r: (_levenshtein(h, r), len(r)))
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(
-            None, h, r).get_opcodes():
+            None, h, r, autojunk=False).get_opcodes():
         if op == "equal":
             continue
-        key = (h[i1:i2], r[j1:j2])
+        key = ("".join(h[i1:i2]), "".join(r[j1:j2]))
         confusion[key] = confusion.get(key, 0) + 1
 
 

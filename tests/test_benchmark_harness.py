@@ -554,3 +554,10 @@ def test_unfolded_scoring_keeps_the_notation():
         assert benchmark.score_word("ɐ̃tu", ["ãⁿtu"], ()) == (2, 4)
     finally:
         benchmark._FOLDS_ON = True
+
+
+def test_confusions_pair_whole_segments():
+    # sh vs tied t-sh and nasal a vs oral a: each differs in one multi-character segment.
+    confusion = {}
+    benchmark._count_confusions("\u0283a\u0250\u0303", ["t\u0361\u0283a\u0250"], confusion, ())
+    assert confusion == {("\u0283", "t\u0361\u0283"): 1, ("\u0250\u0303", "\u0250"): 1}

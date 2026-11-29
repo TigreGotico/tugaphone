@@ -27,17 +27,12 @@
       {
         "got": "",
         "expected": "n",
-        "count": 125
+        "count": 124
       },
       {
         "got": "",
         "expected": "jn",
         "count": 89
-      },
-      {
-        "got": "̃",
-        "expected": "",
-        "count": 69
       },
       {
         "got": "ɾ",
@@ -55,6 +50,11 @@
         "count": 62
       },
       {
+        "got": "w̃",
+        "expected": "w",
+        "count": 61
+      },
+      {
         "got": "ɫ",
         "expected": "ɾ",
         "count": 54
@@ -66,23 +66,23 @@
       },
       {
         "got": "",
-        "expected": "ŋ",
-        "count": 39
-      },
-      {
-        "got": "",
         "expected": "m",
         "count": 38
       },
       {
-        "got": "ia",
-        "expected": "jɐ",
-        "count": 35
+        "got": "",
+        "expected": "ŋ",
+        "count": 38
       },
       {
         "got": "ʁa",
         "expected": "ɾɐ",
         "count": 35
+      },
+      {
+        "got": "ia",
+        "expected": "jɐ",
+        "count": 34
       },
       {
         "got": "ɛ",
@@ -146,22 +146,17 @@
       {
         "got": "a",
         "expected": "ɐ",
-        "count": 66
-      },
-      {
-        "got": "ɾ",
-        "expected": "ʁ",
-        "count": 50
+        "count": 65
       },
       {
         "got": "e",
         "expected": "ɛ",
-        "count": 49
+        "count": 50
       },
       {
-        "got": "̃",
-        "expected": "",
-        "count": 46
+        "got": "ɾ",
+        "expected": "ʁ",
+        "count": 47
       },
       {
         "got": "i",
@@ -171,7 +166,7 @@
       {
         "got": "o",
         "expected": "ɔ",
-        "count": 31
+        "count": 30
       },
       {
         "got": "",
@@ -181,17 +176,12 @@
       {
         "got": "i",
         "expected": "",
-        "count": 25
+        "count": 24
       },
       {
         "got": "ɐ",
         "expected": "a",
         "count": 23
-      },
-      {
-        "got": "i",
-        "expected": "e",
-        "count": 17
       },
       {
         "got": "ɾ",
@@ -202,6 +192,16 @@
         "got": "",
         "expected": "ʁ",
         "count": 15
+      },
+      {
+        "got": "ĩ",
+        "expected": "i",
+        "count": 15
+      },
+      {
+        "got": "õ",
+        "expected": "o",
+        "count": 14
       },
       {
         "got": "",
@@ -239,8 +239,8 @@
         "count": 10
       },
       {
-        "got": "",
-        "expected": "χ",
+        "got": "i",
+        "expected": "e",
         "count": 9
       }
     ],
@@ -278,11 +278,6 @@
         "count": 274
       },
       {
-        "got": "",
-        "expected": "̃",
-        "count": 175
-      },
-      {
         "got": "i",
         "expected": "ɪ",
         "count": 157
@@ -293,29 +288,34 @@
         "count": 156
       },
       {
-        "got": "χ",
-        "expected": "ɦ",
-        "count": 103
-      },
-      {
         "got": "a",
         "expected": "ɐ̃",
         "count": 102
       },
       {
-        "got": "̃",
-        "expected": "",
-        "count": 82
+        "got": "χ",
+        "expected": "ɦ",
+        "count": 95
+      },
+      {
+        "got": "w̃",
+        "expected": "w",
+        "count": 71
       },
       {
         "got": "i",
-        "expected": "j",
-        "count": 47
+        "expected": "ĩ",
+        "count": 59
       },
       {
         "got": "x",
         "expected": "h",
         "count": 46
+      },
+      {
+        "got": "e",
+        "expected": "ẽ",
+        "count": 41
       },
       {
         "got": "h",
@@ -328,19 +328,34 @@
         "count": 38
       },
       {
-        "got": "e",
-        "expected": "ɛ",
+        "got": "o",
+        "expected": "õ",
+        "count": 37
+      },
+      {
+        "got": "i",
+        "expected": "j",
         "count": 32
       },
       {
         "got": "o",
         "expected": "ɔ",
-        "count": 29
+        "count": 26
+      },
+      {
+        "got": "e",
+        "expected": "ɛ",
+        "count": 24
       },
       {
         "got": "iu",
         "expected": "jʊ",
         "count": 19
+      },
+      {
+        "got": "io",
+        "expected": "jõ",
+        "count": 15
       },
       {
         "got": "i",
@@ -353,24 +368,9 @@
         "count": 14
       },
       {
-        "got": "ʃ",
-        "expected": "s",
-        "count": 10
-      },
-      {
-        "got": "e",
-        "expected": "i",
-        "count": 7
-      },
-      {
-        "got": "i",
-        "expected": "ə",
-        "count": 7
-      },
-      {
-        "got": "ʒ",
-        "expected": "z",
-        "count": 5
+        "got": "j̃",
+        "expected": "j",
+        "count": 11
       }
     ],
     "harness_version": "3.9"
@@ -402,24 +402,29 @@
     },
     "top_confusions": [
       {
-        "got": "ɐ",
-        "expected": "ə",
-        "count": 322
-      },
-      {
         "got": "u",
         "expected": "ʊ",
         "count": 272
       },
       {
-        "got": "̃",
-        "expected": "",
-        "count": 109
+        "got": "ɐ",
+        "expected": "ə",
+        "count": 171
+      },
+      {
+        "got": "ɐ̃",
+        "expected": "ə̃",
+        "count": 81
+      },
+      {
+        "got": "ɐ̃w̃",
+        "expected": "ə̃w",
+        "count": 70
       },
       {
         "got": "",
         "expected": "j",
-        "count": 69
+        "count": 39
       },
       {
         "got": "i",
@@ -427,9 +432,14 @@
         "count": 36
       },
       {
+        "got": "t͡ʃ",
+        "expected": "t",
+        "count": 33
+      },
+      {
         "got": "e",
-        "expected": "i",
-        "count": 31
+        "expected": "ɛ",
+        "count": 30
       },
       {
         "got": "o",
@@ -437,29 +447,34 @@
         "count": 30
       },
       {
-        "got": "e",
-        "expected": "ɛ",
-        "count": 29
-      },
-      {
         "got": "ɐ",
         "expected": "jə",
         "count": 25
       },
       {
-        "got": "ɾ",
-        "expected": "ɽ",
+        "got": "e",
+        "expected": "i",
+        "count": 24
+      },
+      {
+        "got": "ĩ",
+        "expected": "i",
         "count": 23
       },
       {
-        "got": "iɐ",
-        "expected": "jə",
-        "count": 21
+        "got": "ɾ",
+        "expected": "ɽ",
+        "count": 22
       },
       {
         "got": "iu",
         "expected": "jʊ",
         "count": 19
+      },
+      {
+        "got": "iɐ",
+        "expected": "jə",
+        "count": 18
       },
       {
         "got": "i",
@@ -472,34 +487,19 @@
         "count": 14
       },
       {
-        "got": "w",
-        "expected": "",
-        "count": 14
-      },
-      {
         "got": "ɣ",
         "expected": "x",
         "count": 13
       },
       {
-        "got": "ɣ",
-        "expected": "ʁ",
-        "count": 12
+        "got": "w",
+        "expected": "",
+        "count": 13
       },
       {
         "got": "u",
         "expected": "w",
         "count": 11
-      },
-      {
-        "got": "̃j̃",
-        "expected": "ɲ",
-        "count": 10
-      },
-      {
-        "got": "ɾ",
-        "expected": "r",
-        "count": 10
       }
     ],
     "harness_version": "3.9"
@@ -522,12 +522,12 @@
       {
         "got": "e",
         "expected": "ɛ",
-        "count": 184
+        "count": 180
       },
       {
         "got": "e",
         "expected": "ɨ",
-        "count": 151
+        "count": 155
       },
       {
         "got": "o",
@@ -545,14 +545,14 @@
         "count": 91
       },
       {
-        "got": "̃",
-        "expected": "",
+        "got": "w̃",
+        "expected": "w",
         "count": 71
       },
       {
         "got": "ɔ",
         "expected": "o",
-        "count": 47
+        "count": 46
       },
       {
         "got": "ɐ",
@@ -582,17 +582,22 @@
       {
         "got": "u",
         "expected": "w",
-        "count": 14
-      },
-      {
-        "got": "a",
-        "expected": "ɐ",
-        "count": 14
+        "count": 13
       },
       {
         "got": "io",
         "expected": "jɔ",
         "count": 11
+      },
+      {
+        "got": "a",
+        "expected": "ɐ",
+        "count": 11
+      },
+      {
+        "got": "r",
+        "expected": "ɾ",
+        "count": 9
       },
       {
         "got": "ɐs",
@@ -607,11 +612,6 @@
       {
         "got": "",
         "expected": "ŋ",
-        "count": 8
-      },
-      {
-        "got": "r",
-        "expected": "ɾ",
         "count": 8
       },
       {
@@ -709,7 +709,7 @@
       {
         "got": "ʃ",
         "expected": "",
-        "count": 5
+        "count": 4
       },
       {
         "got": "ʃ",
@@ -774,9 +774,9 @@
         "count": 92
       },
       {
-        "got": "̃",
-        "expected": "",
-        "count": 69
+        "got": "w̃",
+        "expected": "w",
+        "count": 60
       },
       {
         "got": "u",
@@ -819,6 +819,11 @@
         "count": 11
       },
       {
+        "got": "j̃",
+        "expected": "j",
+        "count": 9
+      },
+      {
         "got": "ʃ",
         "expected": "s",
         "count": 8
@@ -857,11 +862,6 @@
         "got": "uj",
         "expected": "wi",
         "count": 3
-      },
-      {
-        "got": "j",
-        "expected": "i",
-        "count": 3
       }
     ],
     "harness_version": "3.9"
@@ -889,7 +889,7 @@
       {
         "got": "e",
         "expected": "ɨ",
-        "count": 293
+        "count": 292
       },
       {
         "got": "o",
@@ -899,31 +899,26 @@
       {
         "got": "",
         "expected": "n",
-        "count": 219
+        "count": 136
       },
       {
         "got": "r",
         "expected": "ɾ",
-        "count": 129
+        "count": 126
       },
       {
-        "got": "e",
-        "expected": "ʰ",
-        "count": 96
-      },
-      {
-        "got": "̃",
-        "expected": "",
+        "got": "te",
+        "expected": "ntʰ",
         "count": 82
       },
       {
         "got": "s",
         "expected": "ʃ",
-        "count": 76
+        "count": 75
       },
       {
-        "got": "ɐ",
-        "expected": "ə",
+        "got": "ɐ̃w̃",
+        "expected": "ə̃w",
         "count": 66
       },
       {
@@ -934,11 +929,6 @@
       {
         "got": "i",
         "expected": "j",
-        "count": 43
-      },
-      {
-        "got": "e",
-        "expected": "ɐ",
         "count": 43
       },
       {
@@ -968,6 +958,11 @@
       },
       {
         "got": "e",
+        "expected": "ɐ",
+        "count": 32
+      },
+      {
+        "got": "e",
         "expected": "ɛ",
         "count": 30
       },
@@ -980,6 +975,11 @@
         "got": "es",
         "expected": "ʃ",
         "count": 25
+      },
+      {
+        "got": "er",
+        "expected": "ɨɾ",
+        "count": 24
       }
     ],
     "harness_version": "3.9"
