@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.10a1](https://github.com/TigreGotico/tugaphone/tree/3.6.10a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.9a1...3.6.10a1)
+
+**Merged pull requests:**
+
+- fix: require text2spoken 0.0.2a203, drop the last t2s \#789 xfails [\#528](https://github.com/TigreGotico/tugaphone/pull/528) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.9a1](https://github.com/TigreGotico/tugaphone/tree/3.6.9a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.8a2...3.6.9a1)
@@ -377,10 +385,6 @@
 ## [2.0.0a1](https://github.com/TigreGotico/tugaphone/tree/2.0.0a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/1.12.1a2...2.0.0a1)
-
-**Breaking changes:**
-
-- feat!: remove the deprecated tokenizer and dialects modules [\#407](https://github.com/TigreGotico/tugaphone/pull/407) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.12.1a2](https://github.com/TigreGotico/tugaphone/tree/1.12.1a2) (2026-11-26)
 
