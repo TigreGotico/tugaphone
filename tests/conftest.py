@@ -42,7 +42,8 @@ _T2S_789_GENDER = {
 
 
 def pytest_collection_modifyitems(items):
+    # The nodeid depends on the rootdir; a consumer CI runs pytest under another project.
     for item in items:
-        if item.nodeid in _T2S_789_GENDER:
+        if f"tests/{item.path.name}::{item.nodeid.split('::', 1)[1]}" in _T2S_789_GENDER:
             item.add_marker(pytest.mark.xfail(
                 strict=True, reason="text2spoken #789 dropped tugalex noun genders"))
