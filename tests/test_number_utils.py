@@ -30,6 +30,19 @@ class TestNormalizeNumbers:
     def test_number_gender_follows_tugalex(self, text, expected):
         assert normalize_numbers(text, "pt-PT") == expected
 
+    @pytest.mark.parametrize("text,expected", [
+        # a counted noun before the next number keeps its gender (#520)
+        ("1 mãe 2 filhos", "uma mãe dois filhos"),
+        ("1 mãe, 2 filhos", "uma mãe, dois filhos"),
+        ("2 mães 3 filhos", "duas mães três filhos"),
+        # "vezes" between two numbers is multiplication: "dois vezes dois são
+        # quatro" (Priberam DLPO, "vezes")
+        ("2 vezes 2", "dois vezes dois"),
+        ("2 vezes 2 são 4", "dois vezes dois são quatro"),
+    ])
+    def test_noun_before_a_number(self, text, expected):
+        assert normalize_numbers(text, "pt-PT") == expected
+
     def test_cardinal_pt_vs_br_nineteen(self):
         assert normalize_numbers("tem 19 anos", lang="pt-PT") == "tem dezanove anos"
         assert normalize_numbers("tem 19 anos", lang="pt-BR") == "tem dezenove anos"
