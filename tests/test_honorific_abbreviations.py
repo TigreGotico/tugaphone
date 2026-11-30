@@ -101,8 +101,10 @@ def test_d_before_an_article_in_capitals_stays_a_letter(text):
 
 
 @pytest.mark.parametrize("text, expected", [
-    ("D. ANA chegou.", "Dom ANA chegou."),
-    ("D. MARIA chegou.", "Dom MARIA chegou."),
+    ("D. ANA chegou.", "Dona ANA chegou."),
+    ("D. MARIA chegou.", "Dona MARIA chegou."),
+    ("D. JOÃO chegou.", "Dom JOÃO chegou."),
+    ("A D. ANA E O D. JOÃO", "A Dona ANA E O Dom JOÃO"),
 ])
-def test_d_before_a_name_in_capitals_is_unchanged(text, expected):
+def test_d_before_a_name_in_capitals_takes_the_name_gender(text, expected):
     assert expand_abbreviations(text) == expected
