@@ -337,7 +337,7 @@ def _drop_epenthesis(word: str, ipa: str) -> str:
         spelled = len(re.findall(f"{_FIRST_SPELLED[first]}[iíeéê]{_second_spelled(second)}",
                                  lower[written:m.start()]))
         written = m.end()
-        read = re.compile(f"{first}(?:\u0361[ʃʒ])?([aɐeɛiɪɨoɔuʊə])\u0303?(?={second})")
+        read = re.compile(f"{first}(?:\u0361[ʃʒ])?([aɐeɛiɪɨoɔuʊə])\u0303?(?=[ˈˌ]?{second})")
         lexical, cursor = 0, pos
         for _ in range(spelled):
             vowel = read.search(ipa, cursor)
