@@ -500,6 +500,16 @@ class TestBrazilianAcceptedScope:
         assert self.score("adˈmitu", "adĩˈmitu", "admito") == (0, 6)
         assert self.score("kɐɾɐkˈtɛɾis", "kɐɾɐkɪˈtɛɾis", "caracteres") == (0, 10)
 
+    def test_a_written_vowel_read_e_or_after_s_zh_is_not_lexical(self):
+        # #468: made-up words; ⟨e⟩ reads [e], ⟨g c⟩ before ⟨e⟩ read [ʒ s].
+        assert benchmark._drop_epenthesis("guetegto", "ɡeteɡitu") == "ɡeteɡtu"
+        assert benchmark._drop_epenthesis("getegto", "ʒeteɡitu") == "ʒeteɡtu"
+        assert benchmark._drop_epenthesis("cetecto", "seteˈkitu") == "seteˈktu"
+
+    def test_a_written_vowel_read_i_stays_lexical(self):
+        assert benchmark._drop_epenthesis("arquitecto", "aɾkitɛkitu") == "aɾkitɛktu"
+        assert benchmark._drop_epenthesis("guitegto", "ɡiteɡitu") == "ɡiteɡtu"
+
     def test_the_labial_nasal_triggers_epenthesis(self):
         # Collischonn (2004: 66): "e a nasal labial", amnésia.
         assert self.score("amˈnɛzjɐ", "amiˈnɛzjɐ", "amnésia") == (0, 7)
