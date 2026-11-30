@@ -42,7 +42,10 @@ _DATA = Path(__file__).parent / "data"
 
 def _name_gender(word: str) -> str:
     """The gender a name gives a title or an ordinal, from tugalex: a name of
-    both genders, or a word that is not a name, gives masculine."""
+    both genders, or a word that is not a name, gives masculine. A name in
+    capitals ("ANA") has the gender of the name ("Ana")."""
+    if word.isupper():
+        word = word.title()
     return "feminine" if TugaLexicon.get_given_name_gender(word) == "f" else "masculine"
 
 
