@@ -107,7 +107,7 @@ emptied against the unified pronunciation lexicon. A benchmark code that
 is not a tugaphone lect goes through `resolve_lect` (`pt-BR-x-sao-paulo` is
 `pt-BR-x-sp`, `pt-BR-x-rio-janeiro` is `pt-BR-x-rj`).
 
-## Gold source
+## Reference source
 
 [TigreGotico/portuguese-unified-pronunciation-lexicon](https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon)
 (CC BY-SA 4.0) merges three sources into one convention-normalized
@@ -142,13 +142,13 @@ rows:
 
 ## Rules-only mode, and why it is non-circular
 
-A lexicon built from the same sources as the gold would make a
+A lexicon built from the same sources as the reference would make a
 lookup-first score measure *lexicon coverage*: a word found in the
 lexicon scores perfectly by construction, and the score says nothing
 about the grapheme rules that handle every out-of-vocabulary word.
 
 The harness empties the lexicon of a copy of the lect's
-`tugaphone.lattice_core.pipeline`, so **every** gold word takes the
+`tugaphone.lattice_core.pipeline`, so **every** reference word takes the
 orthography2ipa rule path. The shipped pipeline keeps its lexicon. The number is then a per-word honest
 measurement: the rules never saw the answer.
 
@@ -156,7 +156,7 @@ measurement: the rules never saw the answer.
 
 CI never touches the network. `tests/data/gold/<dialect>.tsv` holds a
 fixed-seed sample (seed `20260713`, up to 1000 words per region, all
-pronunciation variants of each sampled word) drawn from the gold, each
+pronunciation variants of each sampled word) drawn from the reference, each
 fixture header records the SHA-256 of the exact dataset file it was
 drawn from. Refreshing the sample is a maintainer action:
 
@@ -192,7 +192,7 @@ Phoneme PER adds the merge of the phones of one rhotic phoneme:
 
 | ⟨ɪ ʊ⟩ | ⟨i u⟩ in the Wiktionary and Michaelis rows of pt-BR | the rows' own usage: in pt-BR rows from Wiktionary only (single words with no ⟨á é í ó ú â ê ô⟩ in the last three letters, ⟨-e⟩ not after ⟨e i u⟩ and ⟨-o⟩ not after ⟨o i u⟩), Wiktionary writes final unstressed ⟨-e⟩ as [i] 258 times and [ɪ] 44 times, and ⟨-o⟩ as [u] 606 times and [ʊ] 139 times; Michaelis writes [ɪ ʊ] in 0 of 20,580 rows (`portuguese-unified-pronunciation-lexicon@23898e1`, `ipa_narrow`) |
 
-A fold applies by the source of the gold row, which the third column of each
+A fold applies by the source of the reference row, which the third column of each
 fixture names. A row that several sources attest takes the folds of all of
 them. A fold needs evidence that its source writes the two symbols for one
 sound. Barbosa & Albano (2004: 229) plot [ʊ ɪ] apart from [u i], so no source
@@ -207,7 +207,7 @@ attested variant, so a word with several valid pronunciations is not penalised
 for the variants it did not choose. Reported per dialect:
 
 - **PER** (`per`): phone PER, the summed segment edits divided by the summed
-  gold segments. Each report gives it beside the accepted PER.
+  reference segments. Each report gives it beside the accepted PER.
 - **phoneme PER** (`per_phoneme`): the same sum with the rhotic merge.
 - **PER, variants accepted** (`per_accepted`, pt-PT and pt-BR dialects): the
   same PER, with cited optional processes scored as one reading on both sides.
@@ -265,7 +265,7 @@ for the variants it did not choose. Reported per dialect:
   its source first.
 - **word accuracy**: exact matches after normalization.
 - **stress accuracy** (`stress_acc`, with its word count `n_stress`): the share
-  of stress-eligible gold words whose primary stress lands on the gold's
+  of stress-eligible reference words whose primary stress lands on the reference's
   syllable. See [Stress accuracy](#stress-accuracy).
 - the top-20 phone-confusion pairs (in `benchmarks/results.json`), which drive
   the accuracy campaign: fix the biggest confusion with a cited rule, re-run,
@@ -280,10 +280,10 @@ the stress on the wrong syllable scores a perfect PER. Stress accuracy measures
 that one choice. orthography2ipa's board reports the same column with the same
 definition, so the two numbers compare.
 
-A gold word is eligible when it is one word, its transcription carries exactly
-one primary stress mark `ˈ` (an ASCII apostrophe in the gold counts as `ˈ`), and
+A reference word is eligible when it is one word, its transcription carries exactly
+one primary stress mark `ˈ` (an ASCII apostrophe in the reference counts as `ˈ`), and
 it has two syllables or more. `n_stress` counts the eligible words. Below 20
-eligible words `stress_acc` is null. A word with several gold variants scores a
+eligible words `stress_acc` is null. A word with several reference variants scores a
 hit when the hypothesis matches any eligible variant.
 
 The hypothesis misses when it has no primary mark, more than one, or its mark
@@ -292,16 +292,16 @@ stress-stripped segment strings with the edit-distance alignment PER uses. A
 segment is a character with its diacritics, and a tie bar joins the two
 characters it links (`t͡ʃ`, `e͡ɪ`) into one segment.
 When several alignments have the same minimum cost, the harness takes the one
-that pairs the fewest nuclei with non-nuclei. The hit condition is that the gold's stressed nucleus aligns with the hypothesis's
+that pairs the fewest nuclei with non-nuclei. The hit condition is that the reference's stressed nucleus aligns with the hypothesis's
 stressed nucleus. A nucleus is a vowel that is not marked non-syllabic (`◌̯`)
 and is not a glide letter (`j w ɥ ɰ`). A syllabic consonant (`◌̩`) is also a
 nucleus. The stressed nucleus is the first nucleus after the primary mark.
 Secondary marks `ˌ` are ignored.
 
-The alignment keeps the two failure modes apart. `saída` with gold `sɐˈidɐ`
+The alignment keeps the two failure modes apart. `saída` with reference `sɐˈidɐ`
 and hypothesis `ˈsajdɐ` is a miss: the hiatus became a diphthong and the stress
 moved to `a`. Counting nuclei from the end of the word would call it a hit.
-`texto` with gold `ˈtɐjʃtu` and hypothesis `ˈtɐʃtu` is a hit: the lost glide is
+`texto` with reference `ˈtɐjʃtu` and hypothesis `ˈtɐʃtu` is a hit: the lost glide is
 a segment error, and PER already counts it.
 
 ## Regression gate
