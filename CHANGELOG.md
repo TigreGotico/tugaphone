@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.11a1](https://github.com/TigreGotico/tugaphone/tree/3.6.11a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.10a1...3.6.11a1)
+
+**Merged pull requests:**
+
+- fix: a feminine noun before a number keeps its gender [\#530](https://github.com/TigreGotico/tugaphone/pull/530) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.10a1](https://github.com/TigreGotico/tugaphone/tree/3.6.10a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.9a1...3.6.10a1)
@@ -370,17 +378,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.0.0a1...3.0.0a2)
 
-**Merged pull requests:**
-
-- docs: README, docs index, navigation and agent hints [\#411](https://github.com/TigreGotico/tugaphone/pull/411) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [3.0.0a1](https://github.com/TigreGotico/tugaphone/tree/3.0.0a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/2.0.0a1...3.0.0a1)
-
-**Breaking changes:**
-
-- feat!: remove the deprecated shims and NumberParser [\#410](https://github.com/TigreGotico/tugaphone/pull/410) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [2.0.0a1](https://github.com/TigreGotico/tugaphone/tree/2.0.0a1) (2026-11-26)
 
