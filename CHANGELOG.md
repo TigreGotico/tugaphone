@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.14a1](https://github.com/TigreGotico/tugaphone/tree/3.6.14a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.13a1...3.6.14a1)
+
+**Merged pull requests:**
+
+- fix: D. before a name in capitals takes the name's gender [\#540](https://github.com/TigreGotico/tugaphone/pull/540) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.13a1](https://github.com/TigreGotico/tugaphone/tree/3.6.13a1) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.12a1...3.6.13a1)
@@ -377,10 +385,6 @@
 ## [3.0.0a4](https://github.com/TigreGotico/tugaphone/tree/3.0.0a4) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.0.0a3...3.0.0a4)
-
-**Merged pull requests:**
-
-- test: strict xfails for the pt-PT decimal unit dispute \(text2spoken \#650\) [\#420](https://github.com/TigreGotico/tugaphone/pull/420) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.0.0a3](https://github.com/TigreGotico/tugaphone/tree/3.0.0a3) (2026-11-26)
 
