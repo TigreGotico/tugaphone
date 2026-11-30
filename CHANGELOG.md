@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.11a2](https://github.com/TigreGotico/tugaphone/tree/3.6.11a2) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.11a1...3.6.11a2)
+
+**Merged pull requests:**
+
+- refactor: send text2spoken only the noun genders it reads [\#533](https://github.com/TigreGotico/tugaphone/pull/533) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.11a1](https://github.com/TigreGotico/tugaphone/tree/3.6.11a1) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.10a1...3.6.11a1)
@@ -369,10 +377,6 @@
 ## [3.0.0a3](https://github.com/TigreGotico/tugaphone/tree/3.0.0a3) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.0.0a2...3.0.0a3)
-
-**Merged pull requests:**
-
-- chore: pin orthography2ipa\>=7.131.1a2 for the «equitativo» lexicon fix [\#412](https://github.com/TigreGotico/tugaphone/pull/412) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.0.0a2](https://github.com/TigreGotico/tugaphone/tree/3.0.0a2) (2026-11-26)
 
