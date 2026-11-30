@@ -314,8 +314,9 @@ _SECOND = {"b": "b", "c": "[ks]", "ç": "s", "d": "d", "f": "f", "g": "[ɡʒ]", 
            "z": "z"}
 
 
-#: The spellings of each first consonant, for a written vowel after it.
-_FIRST_SPELLED = {"p": "p", "b": "b", "t": "t", "d": "d", "k": "(?:c|qu|k)", "ɡ": "(?:g|gu)",
+#: The spellings of each first consonant before a written ⟨i e⟩. There ⟨c g⟩
+#: read [s ʒ], so only ⟨qu k gu⟩ spell [k ɡ].
+_FIRST_SPELLED = {"p": "p", "b": "b", "t": "t", "d": "d", "k": "(?:qu|k)", "ɡ": "gu",
                   "f": "f", "v": "v", "m": "m"}
 
 
@@ -328,13 +329,22 @@ def _second_spelled(second: str) -> str:
 def _drop_epenthesis(word: str, ipa: str) -> str:
     """``ipa`` with no [i] between the consonants of each written cluster.
     Each written first consonant + ⟨i e⟩ + second consonant between the last
-    cluster and this one is a lexical vowel, so that many IPA matches are kept."""
+    cluster and this one is a lexical [i] when the IPA reads that vowel [i ɪ],
+    so that many IPA matches are kept."""
     lower, pos, written = word.lower(), 0, 0
     for m in _CLUSTER.finditer(lower):
         first, second = _FIRST[m.group(m.lastindex)], _SECOND[lower[m.end()]]
-        lexical = len(re.findall(f"{_FIRST_SPELLED[first]}[iíeéê]{_second_spelled(second)}",
+        spelled = len(re.findall(f"{_FIRST_SPELLED[first]}[iíeéê]{_second_spelled(second)}",
                                  lower[written:m.start()]))
         written = m.end()
+        read = re.compile(f"{first}(?:\u0361[ʃʒ])?([aɐeɛiɪɨoɔuʊə])\u0303?(?={second})")
+        lexical, cursor = 0, pos
+        for _ in range(spelled):
+            vowel = read.search(ipa, cursor)
+            if not vowel:
+                break
+            lexical += vowel.group(1) in "iɪ"
+            cursor = vowel.end()
         hits = list(re.compile(f"({first})(?:\u0361[ʃʒ])?[iɪ]\u0303?(?={second})").finditer(ipa, pos))
         if len(hits) > lexical:
             hit = hits[lexical]
