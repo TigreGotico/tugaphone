@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.6.16a1](https://github.com/TigreGotico/tugaphone/tree/3.6.16a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.15a1...3.6.16a1)
+
+**Merged pull requests:**
+
+- fix: Flores, Corvo and Santa Maria tags are supported pt-PT-x-acores aliases [\#548](https://github.com/TigreGotico/tugaphone/pull/548) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: the epenthesis drop skips a stress mark [\#547](https://github.com/TigreGotico/tugaphone/pull/547) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.15a1](https://github.com/TigreGotico/tugaphone/tree/3.6.15a1) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.14a2...3.6.15a1)
@@ -368,10 +377,6 @@
 ## [3.0.1a5](https://github.com/TigreGotico/tugaphone/tree/3.0.1a5) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.0.1a4...3.0.1a5)
-
-**Merged pull requests:**
-
-- test: pt-PT decimal units take the plural, text2spoken\>=0.0.2a149 [\#426](https://github.com/TigreGotico/tugaphone/pull/426) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.0.1a4](https://github.com/TigreGotico/tugaphone/tree/3.0.1a4) (2026-11-26)
 
