@@ -2,8 +2,6 @@
 
 import warnings
 
-import pytest
-
 from tugaphone import is_supported
 from tugaphone.registry import resolve_lect
 
@@ -13,13 +11,12 @@ _ISLAND_TAGS = [
     "pt-PT-x-acores-flores",
     "pt-PT-x-acores-corvo",
     "pt-PT-x-acores-santa-maria",
+    "pt-PT-x-azores-flores",
+    "pt-PT-x-azores-corvo",
+    "pt-PT-x-azores-santa-maria",
 ]
 
 
-@pytest.mark.xfail(raises=AssertionError, 
-    strict=True,
-    reason="https://github.com/TigreGotico/tugaphone/issues/376: the Flores, "
-           "Corvo and Santa Maria tags warn and are unsupported")
 def test_island_tags_resolve_to_the_acores_lect_without_a_warning():
     for tag in _ISLAND_TAGS:
         with warnings.catch_warnings(record=True) as caught:
