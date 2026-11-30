@@ -53,17 +53,20 @@ def text2spoken_reading(text: str, lang: str, scale: Optional[str] = None,
                                          noun_gender=noun_genders(text)))
 
 
+_WORD_BEFORE_NUMBER = re.compile(r"([^\W\d_]+)\b(?=(\s+\d)?(?:\S*\s+([^\W\d_]+))?)")
 _NOUN_GENDERS = {"m": GrammaticalGender.MASCULINE, "f": GrammaticalGender.FEMININE}
 
 
 def noun_genders(text: str) -> FrozenMap:
     """The tugalex gender of each noun in ``text`` with one gender, as the
-    text2spoken ``noun_gender`` map. A word between two numbers ("2 vezes 2")
-    is an operator, not a counted noun, so it gets no gender."""
+    text2spoken ``noun_gender`` map. A word before a number that counts no
+    noun ("2 vezes 2", "2 vezes 2 são 4") is an operator or a verb, so it gets
+    no gender: a gender there hides the multiplication from text2spoken.
+    A word before a number that counts a noun ("1 mãe 2 filhos") keeps it."""
     genders = {}
-    for word in set(re.findall(r"[^\W\d_]+(?!\s+\d)\b", text.lower())):
+    for word, number, counted in _WORD_BEFORE_NUMBER.findall(text.lower()):
         gender = _NOUN_GENDERS.get(TugaLexicon.get_noun_gender(word))
-        if gender:
+        if gender and (not number or TugaLexicon.get_noun_gender(counted)):
             genders[word] = gender
     return FrozenMap({"pt": FrozenMap(genders)})
 
