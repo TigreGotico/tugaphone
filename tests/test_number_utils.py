@@ -37,6 +37,11 @@ class TestNormalizeNumbers:
         ("1 mãe 2 filhos", "uma mãe dois filhos"),
         ("1 mãe, 2 filhos", "uma mãe, dois filhos"),
         ("2 mães 3 filhos", "duas mães três filhos"),
+        # a feminine noun before a final number, or before a number that
+        # counts a noun of the other gender (#531)
+        ("1 mãe 2", "uma mãe dois"),
+        ("1 mãe 2 1 filho", "uma mãe dois um filho"),
+        ("2 vezes 3 maçãs", "duas vezes três maçãs"),
         # "vezes" between two numbers is multiplication: "dois vezes dois são
         # quatro" (Priberam DLPO, "vezes")
         ("2 vezes 2", "dois vezes dois"),
@@ -53,6 +58,8 @@ class TestNormalizeNumbers:
         ("as 3 casas", {"casas": "f"}),
         ("1 mãe 2 filhos", {"mãe": "f", "filhos": "m"}),
         ("2 mil pessoas", {"pessoas": "f"}),
+        ("1 mãe 2", {"mãe": "f"}),
+        ("1 mãe 2 1 filho", {"mãe": "f", "filho": "m"}),
         ("São 3 horas e as crianças comem 2 maçãs", {"horas": "f", "maçãs": "f"}),
     ])
     def test_noun_genders_only_counted_words(self, text, expected):
