@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.15a1](https://github.com/TigreGotico/tugaphone/tree/3.6.15a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.14a2...3.6.15a1)
+
+**Merged pull requests:**
+
+- fix: the epenthesis count reads the vowel from the IPA [\#543](https://github.com/TigreGotico/tugaphone/pull/543) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.14a2](https://github.com/TigreGotico/tugaphone/tree/3.6.14a2) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.14a1...3.6.14a2)
@@ -356,10 +364,6 @@
 ## [3.1.0a1](https://github.com/TigreGotico/tugaphone/tree/3.1.0a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.0.1a5...3.1.0a1)
-
-**Merged pull requests:**
-
-- feat\(bench\): harness 3.0, segment PER with cited folds only [\#424](https://github.com/TigreGotico/tugaphone/pull/424) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.0.1a5](https://github.com/TigreGotico/tugaphone/tree/3.0.1a5) (2026-11-26)
 
