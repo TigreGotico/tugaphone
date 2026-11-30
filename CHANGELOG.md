@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.13a1](https://github.com/TigreGotico/tugaphone/tree/3.6.13a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.12a1...3.6.13a1)
+
+**Merged pull requests:**
+
+- fix: only a number link makes the third word decide the count [\#538](https://github.com/TigreGotico/tugaphone/pull/538) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.12a1](https://github.com/TigreGotico/tugaphone/tree/3.6.12a1) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.11a2...3.6.12a1)
@@ -362,17 +370,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.0.1a1...3.0.1a2)
 
-**Merged pull requests:**
-
-- chore: pin orthography2ipa\>=7.131.2a5 for the equi- glide [\#419](https://github.com/TigreGotico/tugaphone/pull/419) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [3.0.1a1](https://github.com/TigreGotico/tugaphone/tree/3.0.1a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.0.0a4...3.0.1a1)
-
-**Merged pull requests:**
-
-- fix\(benchmark\): score a nasal glide as the bare glide \(harness 2.1\) [\#417](https://github.com/TigreGotico/tugaphone/pull/417) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.0.0a4](https://github.com/TigreGotico/tugaphone/tree/3.0.0a4) (2026-11-26)
 
