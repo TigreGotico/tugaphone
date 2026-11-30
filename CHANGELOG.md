@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.14a2](https://github.com/TigreGotico/tugaphone/tree/3.6.14a2) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.14a1...3.6.14a2)
+
+**Merged pull requests:**
+
+- docs: call machine-made fixtures references, not gold [\#542](https://github.com/TigreGotico/tugaphone/pull/542) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.14a1](https://github.com/TigreGotico/tugaphone/tree/3.6.14a1) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.13a1...3.6.14a1)
@@ -368,11 +376,6 @@
 ## [3.0.1a3](https://github.com/TigreGotico/tugaphone/tree/3.0.1a3) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.0.1a2...3.0.1a3)
-
-**Merged pull requests:**
-
-- test: settle three pt-PT xfails by the orthography2ipa rulings [\#423](https://github.com/TigreGotico/tugaphone/pull/423) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- test: count a hiatus as two syllables in the stress helpers [\#422](https://github.com/TigreGotico/tugaphone/pull/422) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.0.1a2](https://github.com/TigreGotico/tugaphone/tree/3.0.1a2) (2026-11-26)
 
