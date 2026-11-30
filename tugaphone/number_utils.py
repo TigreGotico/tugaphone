@@ -14,6 +14,7 @@ import warnings
 from typing import Optional
 
 from text2spoken import FrozenMap, GrammaticalGender, NormalizationParams, normalize
+from text2spoken.lang.pt import DATA as PT_DATA
 from tugalex import TugaLexicon
 
 from tugaphone.registry import resolve_lect, spelling_norm
@@ -55,6 +56,7 @@ def text2spoken_reading(text: str, lang: str, scale: Optional[str] = None,
 
 _TOKEN = re.compile(r"\S*\d\S*|[^\W\d_]+")
 _ROMAN = re.compile(r"[IVXLCDM]+\.?")
+_NUMBER_LINKS = frozenset(PT_DATA["number_links"])
 _NOUN_GENDERS = {"m": GrammaticalGender.MASCULINE, "f": GrammaticalGender.FEMININE}
 
 
@@ -62,7 +64,8 @@ def noun_genders(text: str) -> FrozenMap:
     """The tugalex gender of each word that text2spoken reads a gender from, as
     its ``noun_gender`` map: the word after a number ("2 casas", "2,5 horas",
     "2 mil pessoas"), and the word next to a Roman numeral ("Isabel II",
-    "D. Maria"). In "N vezes M X", text2spoken reads "vezes" as a counted
+    "D. Maria"). In "N vezes M X", with a word of text2spoken's
+    ``number_links`` between the numbers, text2spoken reads "vezes" as a counted
     noun when X has a gender, so X gets no gender when a number that counts
     no noun follows it ("2 vezes 2 são 4")."""
     tokens = _TOKEN.findall(text)
@@ -82,7 +85,7 @@ def noun_genders(text: str) -> FrozenMap:
         next_to_roman = i + 1 < len(words) and roman[i + 1]
         if not (after_number or next_to_roman):
             continue
-        third_of_product = i >= 3 and digits[i - 1] and not digits[i - 2] and digits[i - 3]
+        third_of_product = i >= 3 and digits[i - 1] and words[i - 2] in _NUMBER_LINKS and digits[i - 3]
         if third_of_product and i + 1 < len(words) and digits[i + 1] and (i + 2 >= len(words) or digits[i + 2] or not gender(i + 2)):
             continue
         if gender(i):

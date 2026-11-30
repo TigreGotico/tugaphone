@@ -50,6 +50,12 @@ class TestNormalizeNumbers:
     def test_noun_before_a_number(self, text, expected):
         assert normalize_numbers(text, "pt-PT") == expected
 
+    @pytest.mark.parametrize("lang", ["pt-PT", "pt-BR"])
+    def test_noun_between_numbers_without_link(self, lang):
+        # only a word of text2spoken's number_links joins two numbers (#536);
+        # "um"/"dois" agree with the noun they count (Cunha & Cintra 2017, p. 384)
+        assert normalize_numbers("1 pai 2 mães 3", lang) == "um pai duas mães três"
+
     @pytest.mark.parametrize("text,expected", [
         # "são" is a verb before a number that counts no noun
         ("2 vezes 2 são 4", {"vezes": "f"}),
