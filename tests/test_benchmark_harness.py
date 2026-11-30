@@ -510,6 +510,11 @@ class TestBrazilianAcceptedScope:
         assert benchmark._drop_epenthesis("arquitecto", "aɾkitɛkitu") == "aɾkitɛktu"
         assert benchmark._drop_epenthesis("guitegto", "ɡiteɡitu") == "ɡiteɡtu"
 
+    def test_a_stress_mark_after_the_written_vowel_is_skipped(self):
+        # #544: the stress mark sits between [e] and [t].
+        assert benchmark._drop_epenthesis("piquetecto", "pikeˈtɛkitu") == "pikeˈtɛktu"
+        assert benchmark._drop_epenthesis("guetegto", "ɡeˈteɡitu") == "ɡeˈteɡtu"
+
     def test_the_labial_nasal_triggers_epenthesis(self):
         # Collischonn (2004: 66): "e a nasal labial", amnésia.
         assert self.score("amˈnɛzjɐ", "amiˈnɛzjɐ", "amnésia") == (0, 7)
