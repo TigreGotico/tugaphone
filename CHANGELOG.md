@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.12a1](https://github.com/TigreGotico/tugaphone/tree/3.6.12a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.11a2...3.6.12a1)
+
+**Merged pull requests:**
+
+- fix: a feminine noun before a final or noun-less number keeps its gender [\#535](https://github.com/TigreGotico/tugaphone/pull/535) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.11a2](https://github.com/TigreGotico/tugaphone/tree/3.6.11a2) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.11a1...3.6.11a2)
