@@ -131,6 +131,9 @@ keeps as an alias.
 | `pt` | `pt-PT` |
 | `pt-PT-x-lisboa` | `pt-PT-x-lisbon` |
 | `pt-PT-x-azores` | `pt-PT-x-acores` |
+| `pt-PT-x-acores-flores`, `pt-PT-x-acores-corvo`, `pt-PT-x-acores-santa-maria` | `pt-PT-x-acores` |
+| `pt-PT-x-acores-terceira`, `-faial`, `-pico`, `-sao-jorge`, `-graciosa` | `pt-PT-x-terceira` |
+| `pt-PT-x-acores-sao-miguel` | `pt-PT-x-sao-miguel` |
 | `pt-PT-x-north`, `pt-PT-x-norte`, `pt-PT-x-fafe` | `pt-PT-x-minho` |
 | `pt-PT-x-famalicao` | `pt-PT-x-viana` |
 | `pt-PT-x-transmontano`, `pt-PT-x-trasosmontes` | `pt-PT-x-tras-os-montes` |

@@ -72,6 +72,16 @@ _ALIASES: Dict[str, str] = {
     "pt-PT-x-azores-pico": "pt-PT-x-terceira",
     "pt-PT-x-azores-sao-jorge": "pt-PT-x-terceira",
     "pt-PT-x-azores-graciosa": "pt-PT-x-terceira",
+    # Mikołajczak (2014: 420, 422) puts Flores and Corvo in the western group
+    # and Santa Maria in the eastern group. The [u] labialisation is "muito
+    # comum nos grupos ocidental e oriental" (2014: 417), and pt-PT-x-acores
+    # models it.
+    "pt-PT-x-acores-flores": "pt-PT-x-acores",
+    "pt-PT-x-acores-corvo": "pt-PT-x-acores",
+    "pt-PT-x-acores-santa-maria": "pt-PT-x-acores",
+    "pt-PT-x-azores-flores": "pt-PT-x-acores",
+    "pt-PT-x-azores-corvo": "pt-PT-x-acores",
+    "pt-PT-x-azores-santa-maria": "pt-PT-x-acores",
 }
 
 
