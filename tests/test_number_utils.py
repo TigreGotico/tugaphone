@@ -5,7 +5,9 @@ import warnings
 import pytest
 from text2spoken import normalize
 
-from tugaphone.number_utils import UnreadFormWarning, normalize_numbers, read_number_pairs
+from text2spoken import GrammaticalGender
+
+from tugaphone.number_utils import UnreadFormWarning, noun_genders, normalize_numbers, read_number_pairs
 
 from tests.text2spoken_gaps import SCALE_PAIR
 
@@ -42,6 +44,20 @@ class TestNormalizeNumbers:
     ])
     def test_noun_before_a_number(self, text, expected):
         assert normalize_numbers(text, "pt-PT") == expected
+
+    @pytest.mark.parametrize("text,expected", [
+        # "são" is a verb before a number that counts no noun
+        ("2 vezes 2 são 4", {"vezes": "f"}),
+        # "a" and "as" are determiners, which text2spoken reads from its own table
+        ("a 2 horas", {"horas": "f"}),
+        ("as 3 casas", {"casas": "f"}),
+        ("1 mãe 2 filhos", {"mãe": "f", "filhos": "m"}),
+        ("2 mil pessoas", {"pessoas": "f"}),
+        ("São 3 horas e as crianças comem 2 maçãs", {"horas": "f", "maçãs": "f"}),
+    ])
+    def test_noun_genders_only_counted_words(self, text, expected):
+        genders = {"m": GrammaticalGender.MASCULINE, "f": GrammaticalGender.FEMININE}
+        assert dict(noun_genders(text)["pt"]) == {w: genders[g] for w, g in expected.items()}
 
     def test_cardinal_pt_vs_br_nineteen(self):
         assert normalize_numbers("tem 19 anos", lang="pt-PT") == "tem dezanove anos"

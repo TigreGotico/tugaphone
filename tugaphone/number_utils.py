@@ -53,21 +53,39 @@ def text2spoken_reading(text: str, lang: str, scale: Optional[str] = None,
                                          noun_gender=noun_genders(text)))
 
 
-_WORD_BEFORE_NUMBER = re.compile(r"([^\W\d_]+)\b(?=(\s+\d)?(?:\S*\s+([^\W\d_]+))?)")
+_TOKEN = re.compile(r"\S*\d\S*|[^\W\d_]+")
+_ROMAN = re.compile(r"[IVXLCDM]+\.?")
 _NOUN_GENDERS = {"m": GrammaticalGender.MASCULINE, "f": GrammaticalGender.FEMININE}
 
 
 def noun_genders(text: str) -> FrozenMap:
-    """The tugalex gender of each noun in ``text`` with one gender, as the
-    text2spoken ``noun_gender`` map. A word before a number that counts no
-    noun ("2 vezes 2", "2 vezes 2 são 4") is an operator or a verb, so it gets
-    no gender: a gender there hides the multiplication from text2spoken.
-    A word before a number that counts a noun ("1 mãe 2 filhos") keeps it."""
+    """The tugalex gender of each word that text2spoken reads a gender from, as
+    its ``noun_gender`` map: the word after a number ("2 casas", "2,5 horas",
+    "2 mil pessoas"), and the word next to a Roman numeral ("Isabel II",
+    "D. Maria"). A word right before a number that counts no noun ("2 vezes
+    2 são 4") is an operator or a verb, so it gets no gender: a gender there
+    hides the multiplication from text2spoken."""
+    tokens = _TOKEN.findall(text)
+    words = [token.lower() for token in tokens]
+    digits = [any(c.isdigit() for c in token) for token in tokens]
+    roman = [bool(_ROMAN.fullmatch(token)) for token in tokens]
+
+    def gender(i):
+        return _NOUN_GENDERS.get(TugaLexicon.get_noun_gender(words[i])) if 0 <= i < len(words) else None
+
     genders = {}
-    for word, number, counted in _WORD_BEFORE_NUMBER.findall(text.lower()):
-        gender = _NOUN_GENDERS.get(TugaLexicon.get_noun_gender(word))
-        if gender and (not number or TugaLexicon.get_noun_gender(counted)):
-            genders[word] = gender
+    for i, word in enumerate(words):
+        if digits[i]:
+            continue
+        after_number = i >= 1 and (digits[i - 1] or roman[i - 1]) \
+            or i >= 2 and word != "mil" and words[i - 1] == "mil" and digits[i - 2]
+        next_to_roman = i + 1 < len(words) and roman[i + 1]
+        if not (after_number or next_to_roman):
+            continue
+        if i + 1 < len(words) and digits[i + 1] and (i + 2 >= len(words) or digits[i + 2] or not gender(i + 2)):
+            continue
+        if gender(i):
+            genders[word] = gender(i)
     return FrozenMap({"pt": FrozenMap(genders)})
 
 
