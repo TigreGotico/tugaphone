@@ -1,8 +1,20 @@
 # Changelog
 
+## [3.6.17a2](https://github.com/TigreGotico/tugaphone/tree/3.6.17a2) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.17a1...3.6.17a2)
+
+**Merged pull requests:**
+
+- test: entre outras. 300 reads trezentos with text2spoken 0.0.2a210 [\#554](https://github.com/TigreGotico/tugaphone/pull/554) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.17a1](https://github.com/TigreGotico/tugaphone/tree/3.6.17a1) (2026-11-30)
 
-[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.15a1...3.6.17a1)
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.16a1...3.6.17a1)
+
+## [3.6.16a1](https://github.com/TigreGotico/tugaphone/tree/3.6.16a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.15a1...3.6.16a1)
 
 **Merged pull requests:**
 
