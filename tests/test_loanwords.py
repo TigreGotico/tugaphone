@@ -142,3 +142,24 @@ def test_packaged_data_file_loads_with_expected_size():
     words = _loanwords()
     assert len(words) > 600
     assert "airbag" in words
+
+
+# ---------------------------------------------------------------------------
+# Dictionary vowels of nativised loans (tugaphone/data/loanword_vowels.json).
+# Priberam DLPO respellings, saved as priberam_<word>.html in the papers
+# library. Priberam gives no variety label; the entries apply to pt-PT.
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("word, expected", [
+    # |ècsabáite|: written <a> is [a], not [ɛ].
+    ("exabyte", "ɛksabajt"),
+    # |cunquáte|: stressed [a].
+    ("kumquat", "kumkwat"),
+    # |glucagóne|: the unstressed <a> is kept as [a].
+    ("glucagon", "ɡlukaɡɔn"),
+    # |passuôrde|: first syllable [a]; -word is [woɾ] with a closed ô.
+    ("password", "paswoɾd"),
+])
+def test_priberam_loan_vowels_pt_pt(word, expected):
+    from tugaphone import phonemize
+    assert phonemize(word, "pt-PT", contact="en") == expected

@@ -416,6 +416,35 @@ def _adapt_english(word: str, ipa: str, brazilian: bool) -> str:
     return "".join(out)
 
 
+#: Per-word Portuguese vowels of a nativised loan, from a dictionary respelling.
+#: Each lect key lists the vowel nuclei of the nativised reading in order;
+#: ``null`` keeps the computed vowel. Priberam does not label its respellings
+#: by variety; they apply to pt-PT, like the coda-r citations above.
+_LOANWORD_VOWEL_DATA = Path(__file__).parent / "data" / "loanword_vowels.json"
+_PT_NUCLEUS = re.compile(r"[aeiouɐɛɔɨ]\u0303?")
+
+
+@functools.lru_cache(maxsize=1)
+def _loanword_vowels() -> Dict[str, dict]:
+    return json.loads(_LOANWORD_VOWEL_DATA.read_text(encoding="utf-8"))
+
+
+def _override_vowels(word: str, ipa: str, lect: str) -> str:
+    """Put the dictionary vowels of *word* into its nativised *ipa*. Nothing
+    changes when the nucleus count differs from the entry."""
+    entry = _loanword_vowels().get(word.lower(), {})
+    vowels = next((v for k, v in entry.items() if k != "source" and lect.startswith(k)), None)
+    if vowels is None:
+        return ipa
+    nuclei = list(_PT_NUCLEUS.finditer(ipa))
+    if len(nuclei) != len(vowels):
+        return ipa
+    for m, v in reversed(list(zip(nuclei, vowels))):
+        if v is not None:
+            ipa = ipa[:m.start()] + v + ipa[m.end():]
+    return ipa
+
+
 def transcribe_contact(word: str, contact: str, lect: str = "pt-PT") -> str:
     """Transcribe a contact *word* and nativize it onto the Portuguese inventory
     of *lect*."""
@@ -426,7 +455,8 @@ def transcribe_contact(word: str, contact: str, lect: str = "pt-PT") -> str:
     if contact == "en" and brazilian:
         ipa = _ENGLISH_ONSET_R.sub(r"\g<1>" + _strong_r(lect), ipa)
         ipa = _ENGLISH_FINAL_THETA.sub("f", ipa)
-    return _nativize(ipa, english=(contact == "en"))
+    ipa = _nativize(ipa, english=(contact == "en"))
+    return _override_vowels(word, ipa, lect) if contact == "en" else ipa
 
 
 # ---------------------------------------------------------------------------
