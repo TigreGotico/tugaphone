@@ -154,9 +154,9 @@ def test_packaged_data_file_loads_with_expected_size():
     # |ècsabáite|: written <a> is [a], not [ɛ].
     ("exabyte", "ɛksabajt"),
     # |cunquáte|: stressed [a].
-    ("kumquat", "kamkwat"),
+    ("kumquat", "kumkwat"),
     # |glucagóne|: the unstressed <a> is kept as [a].
-    ("glucagon", "ɡlakaɡɐn"),
+    ("glucagon", "ɡlukaɡɔn"),
     # |passuôrde|: first syllable [a]; -word is [woɾ] with a closed ô.
     ("password", "paswoɾd"),
 ])
