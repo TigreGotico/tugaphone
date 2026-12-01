@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.20a2](https://github.com/TigreGotico/tugaphone/tree/3.6.20a2) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.20a1...3.6.20a2)
+
+**Merged pull requests:**
+
+- docs: cite sources for English loanword mappings in codeswitch [\#563](https://github.com/TigreGotico/tugaphone/pull/563) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.20a1](https://github.com/TigreGotico/tugaphone/tree/3.6.20a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.19a1...3.6.20a1)
@@ -377,10 +385,6 @@
 ## [3.4.0a3](https://github.com/TigreGotico/tugaphone/tree/3.4.0a3) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.4.0a2...3.4.0a3)
-
-**Merged pull requests:**
-
-- test: strict xfails for the English onset r and final θ against Assis 2007 [\#442](https://github.com/TigreGotico/tugaphone/pull/442) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.4.0a2](https://github.com/TigreGotico/tugaphone/tree/3.4.0a2) (2026-11-26)
 
