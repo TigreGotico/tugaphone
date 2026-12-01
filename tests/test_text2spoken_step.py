@@ -129,8 +129,12 @@ def test_each_lect_reads_the_variety_of_its_norm(lect):
     assert pipeline(lect).expand("Tem 19 anos.") == f"Tem {nineteen} anos."
 
 
+def test_full_stop_ends_the_count():
+    # text2spoken #602: "outras" before the full stop does not count 300.
+    assert normalize_text("entre outras. 300") == "entre outras. trezentos"
+
+
 @pytest.mark.parametrize("text,expected", [
-    pytest.param("entre outras. 300", "entre outras. trezentos", marks=COUNTED_NOUN_RESOLVER),
     pytest.param("Em 2014 algumas empresas", "Em dois mil e catorze algumas empresas",
                  marks=COUNTED_NOUN_RESOLVER),
     pytest.param("Ganhou 2 outra vez", "Ganhou dois outra vez", marks=COUNTED_NOUN_RESOLVER),
