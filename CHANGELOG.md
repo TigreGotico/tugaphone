@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.22a1](https://github.com/TigreGotico/tugaphone/tree/3.6.22a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.21a1...3.6.22a1)
+
+**Merged pull requests:**
+
+- fix: keep Portuguese-diacritic words off the English contact path [\#569](https://github.com/TigreGotico/tugaphone/pull/569) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.21a1](https://github.com/TigreGotico/tugaphone/tree/3.6.21a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.20a2...3.6.21a1)
@@ -362,10 +370,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.4.1a3...3.4.1a4)
 
-**Merged pull requests:**
-
-- test: strict xfails fail only on their assertion [\#448](https://github.com/TigreGotico/tugaphone/pull/448) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [3.4.1a3](https://github.com/TigreGotico/tugaphone/tree/3.4.1a3) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.4.1a2...3.4.1a3)
@@ -377,10 +381,6 @@
 ## [3.4.1a2](https://github.com/TigreGotico/tugaphone/tree/3.4.1a2) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.4.1a1...3.4.1a2)
-
-**Merged pull requests:**
-
-- test: expect the pinguins failure only while orthography2ipa drops the glide [\#449](https://github.com/TigreGotico/tugaphone/pull/449) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.4.1a1](https://github.com/TigreGotico/tugaphone/tree/3.4.1a1) (2026-11-26)
 
