@@ -2,9 +2,16 @@
 
 The Acordo Ortográfico 1990, Base X, 1.º writes the acute on a tonic ⟨i u⟩
 preceded by a vowel "com que não formam ditongo" (juízes, saída, baú), so the
-accent marks the stress and the hiatus at once. The stress mark therefore sits
-on the accented vowel, and the vowel before it is a pretonic nucleus that
-reduces (⟨o⟩ → [u], ⟨a⟩ → [ɐ], ⟨e⟩ → [ɨ]).
+accent marks the stress and the hiatus at once. The acute is a spelling rule
+and does not decide speech. The stress mark sits on the accented vowel. After
+⟨a o u⟩ the vowel before it is a pretonic nucleus that reduces (⟨o⟩ → [u],
+⟨a⟩ → [ɐ]). Before a stressed ⟨ú⟩, ⟨e i⟩ become the glide [j].
+
+Source: TigreGotico/infopedia-pt-ipa (Infopédia, pt-PT), dataset revision
+e8f7acad51983577baa894b589ca564251aa0979, rows: conteúdo kõˈtjudu,
+peúga ˈpjuɡɐ, miúdo ˈmjudu (glide); saúde sɐˈud(ə), saída sɐˈidɐ, baú baˈu
+(hiatus kept after a). The dataset has no reúne row; ˈʁjunɨ follows the
+conteúdo and peúga pattern.
 
 Unaccented ⟨ui oi⟩ are falling diphthongs and stay one syllable: Infopédia
 reads cuidado [kujˈdadu] and muito [ˈmũj̃tu].
@@ -27,15 +34,27 @@ HIATUS = [
     ("atribuído", "ɐtɾibuˈidu"),
     ("saída", "sɐˈidɐ"),
     ("baú", "bɐˈu"),
+]
+
+# Infopédia: ⟨e i⟩ before a stressed ⟨ú⟩ become [j] and the stress moves left.
+GLIDE = [
+    ("reúne", "ˈʁjunɨ"),
+    ("conteúdo", "kõˈtjudu"),
+    ("peúga", "ˈpjuɡɐ"),
     pytest.param(
-        "reúne", "ʁɨˈunɨ",
+        "miúdo", "ˈmjudu",
         marks=pytest.mark.xfail(
             strict=True,
-            reason="orthography2ipa#2910 glides pretonic e before the accented "
-            "hiatus vowel (ˈʁjunɨ); AO1990 Base X marks ú as a hiatus",
+            reason="tugaphone keeps the iú hiatus (miˈudu); Infopédia glides it",
         ),
     ),
 ]
+
+
+@pytest.mark.parametrize("lect", LECTS)
+@pytest.mark.parametrize("word,expected", GLIDE)
+def test_e_i_glide_before_stressed_u(ph, lect, word, expected):
+    assert ph.phonemize_sentence(word, lect) == expected
 
 
 @pytest.mark.parametrize("lect", LECTS)
