@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.23a1](https://github.com/TigreGotico/tugaphone/tree/3.6.23a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.22a1...3.6.23a1)
+
+**Merged pull requests:**
+
+- fix: keep full vowels in English compound loans on the contact path [\#571](https://github.com/TigreGotico/tugaphone/pull/571) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.22a1](https://github.com/TigreGotico/tugaphone/tree/3.6.22a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.21a1...3.6.22a1)
@@ -373,10 +381,6 @@
 ## [3.4.1a3](https://github.com/TigreGotico/tugaphone/tree/3.4.1a3) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.4.1a2...3.4.1a3)
-
-**Merged pull requests:**
-
-- test: expect the atonic nh hiatus failures only while orthography2ipa reads a glide [\#450](https://github.com/TigreGotico/tugaphone/pull/450) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.4.1a2](https://github.com/TigreGotico/tugaphone/tree/3.4.1a2) (2026-11-26)
 
