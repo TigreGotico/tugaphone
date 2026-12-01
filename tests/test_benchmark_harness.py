@@ -515,6 +515,12 @@ class TestBrazilianAcceptedScope:
         assert benchmark._drop_epenthesis("piquetecto", "pikeˈtɛkitu") == "pikeˈtɛktu"
         assert benchmark._drop_epenthesis("guetegto", "ɡeˈteɡitu") == "ɡeˈteɡtu"
 
+    def test_a_stress_mark_after_the_inserted_vowel_is_skipped(self):
+        # #549: the stress mark sits between the inserted [i] and the second consonant.
+        assert benchmark._drop_epenthesis("pneu", "piˈnew") == "pˈnew"
+        assert benchmark._drop_epenthesis("opção", "opiˈsɐ̃w") == "opˈsɐ̃w"
+        assert benchmark._drop_epenthesis("advogado", "adiˈvoɡadu") == "adˈvoɡadu"
+
     def test_the_labial_nasal_triggers_epenthesis(self):
         # Collischonn (2004: 66): "e a nasal labial", amnésia.
         assert self.score("amˈnɛzjɐ", "amiˈnɛzjɐ", "amnésia") == (0, 7)

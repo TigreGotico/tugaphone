@@ -345,7 +345,7 @@ def _drop_epenthesis(word: str, ipa: str) -> str:
                 break
             lexical += vowel.group(1) in "iɪ"
             cursor = vowel.end()
-        hits = list(re.compile(f"({first})(?:\u0361[ʃʒ])?[iɪ]\u0303?(?={second})").finditer(ipa, pos))
+        hits = list(re.compile(f"({first})(?:\u0361[ʃʒ])?[iɪ]\u0303?(?=[ˈˌ]?{second})").finditer(ipa, pos))
         if len(hits) > lexical:
             hit = hits[lexical]
             ipa = ipa[:hit.start()] + hit.group(1) + ipa[hit.end():]
