@@ -218,6 +218,7 @@ _DROP = ("ˈ", "ˌ", "‿", "ː", "ˑ")
 _NATIVIZE_COMMON = {
     "ɥ": "j",    # labial-palatal glide → palatal glide
     "ə": "ɐ",    # mid-central vowel → Portuguese /ɐ/
+    # Priberam pt-PT respellings: hardware |àrduére|, marketing |márqueting|.
     "ɑ": "a",    # back open → /a/
     "ɜ": "ɛ",
 }
@@ -245,11 +246,18 @@ _NATIVIZE_ENGLISH = {
     # diphthongs first (longest-first matching also handles this)
     "eɪ": "ej", "aɪ": "aj", "ɔɪ": "ɔj", "aʊ": "aw", "oʊ": "ow", "əʊ": "ow",
     # interdentals → stops (TH-stopping, the common Portuguese adaptation)
+    # θ→t: Assis 2007, p.189–190 §4.3.3: thriller [θrɪlər] → [triler], "a
+    # substiuição é feita por /t/". ð→d has no saved source.
     "θ": "t", "ð": "d",
     # rhotic / velar-nasal / dark-l substitutions
     "ɹ": "ɾ", "ɻ": "ɾ", "ɫ": "l", "ŋ": "n", "ʍ": "w",
     # /w j v z dʒ tʃ ʃ ʒ/ are all native Portuguese — kept, not remapped.
     # vowels to the Portuguese inventory (gentle: /ɔ ɛ/ already exist)
+    # ʌ→a: Assis 2007, p.192 §4.3.7: /ʌ/ "costuma ser adaptado para /a/".
+    # ɒ→ɔ (indirect, the source vowel is American /ɑ/): Assis 2007, p.188
+    # §4.3.1: /ɑ/, "grafado por <o>, é substituído pelo som /ɔ/" (pop, rock).
+    # ɪ→i: Assis 2007, p.191 §4.3.5: "o fonema /ɪ/ do IA passa a ser
+    # realizado como /i/ em PB".
     "æ": "a", "ʌ": "a", "ɒ": "ɔ",
     "ɪ": "i", "ʊ": "u", "ɝ": "ɛ",
 }
