@@ -322,31 +322,49 @@ def _is_coda_r(word: str, i: int) -> bool:
     return not rest or rest == "e" or rest[0] not in _VOWEL_LETTERS | {"r"}
 
 
-def _restore_english_coda_r(word: str, ipa: str) -> str:
-    """Put an ``ɹ`` back after each vowel slot whose spelling has a coda ``r``.
+#: Assis (2007), p.189 §4.3.2: /æ/ is replaced "pelo som semelhante /ɛ/"
+#: (fast food, jazz, rappers). p.192 §4.3.6: /ə/ "é substituído pelo som /e/
+#: pelos falantes de PB", but is read /a/ "por influência da letra <a> na forma
+#: gráfica" (megabytes, socialites, crystal). Brazilian data only. A schwa is
+#: unstressed, so the /a/ reading surfaces as unstressed [ɐ] (gold pt-BR-contact-16
+#: gives pizza ˈpitsɐ).
+_BR_SCHWA = re.compile(r"ə(?!ʊ)")
+
+
+def _brazilian_vowels(phone: str, letters: str) -> str:
+    """Apply the pt-BR /æ/ and /ə/ adaptations to one vowel slot."""
+    return _BR_SCHWA.sub("ɐ" if "a" in letters else "e", phone.replace("æ", "ɛ"))
+
+
+def _adapt_english(word: str, ipa: str, brazilian: bool) -> str:
+    """Put an ``ɹ`` back after each vowel slot whose spelling has a coda ``r``,
+    and for pt-BR apply the spelling-aware vowel adaptations.
 
     The slots come from the lattice of *word*. When the best lattice path
     differs from *ipa* (a lexicon entry or a rescorer chose another reading),
-    there is no alignment and *ipa* is returned unchanged. A centring
-    diphthong (``ɛə``) loses its ``ə`` offglide, which is the non-rhotic
-    reflex of the r.
+    there is no alignment: no ``r`` is restored and the pt-BR vowels take the
+    letter-blind reading (/ə/ → /e/). A centring diphthong (``ɛə``) loses its
+    ``ə`` offglide, which is the non-rhotic reflex of the r.
     """
     lower = word.lower()
-    if "r" not in lower:
-        return ipa
     slots = _contact_engine("en").ipa_lattice(word)
     phones = [min(slot.candidates, key=lambda c: c.cost).ipa if slot.candidates else ""
               for slot in slots]
     bare = ipa.replace("ˈ", "").replace("ˌ", "")
     if "".join(phones).replace("ˈ", "").replace("ˌ", "") != bare:
-        return ipa
+        # A double letter spells one phone (pizza ˈpɪzə): drop the repeat.
+        phones = [p if not p or i == 0 or p != phones[i - 1] else ""
+                  for i, p in enumerate(phones)]
+        if "".join(phones).replace("ˈ", "").replace("ˌ", "") != bare:
+            return _brazilian_vowels(ipa, "") if brazilian else ipa
     out = []
     for slot, phone in zip(slots, phones):
         start, end = slot.span
+        letters = lower[start:end]
         if ("ɹ" not in phone and phone.rstrip("ː")
                 and any(lower[i] == "r" and _is_coda_r(lower, i) for i in range(start, end))):
             phone = (phone[:-1] if len(phone) > 1 and phone.endswith("ə") else phone) + "ɹ"
-        out.append(phone)
+        out.append(_brazilian_vowels(phone, letters) if brazilian else phone)
     return "".join(out)
 
 
@@ -354,9 +372,10 @@ def transcribe_contact(word: str, contact: str, lect: str = "pt-PT") -> str:
     """Transcribe a contact *word* and nativize it onto the Portuguese inventory
     of *lect*."""
     ipa = _contact_engine(contact).transcribe(word)
+    brazilian = lect.startswith("pt-BR")
     if contact == "en":
-        ipa = _restore_english_coda_r(word, ipa)
-    if contact == "en" and lect.startswith("pt-BR"):
+        ipa = _adapt_english(word, ipa, brazilian)
+    if contact == "en" and brazilian:
         ipa = _ENGLISH_ONSET_R.sub(r"\g<1>" + _strong_r(lect), ipa)
         ipa = _ENGLISH_FINAL_THETA.sub("f", ipa)
     return _nativize(ipa, english=(contact == "en"))
