@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.19a1](https://github.com/TigreGotico/tugaphone/tree/3.6.19a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.18a2...3.6.19a1)
+
+**Merged pull requests:**
+
+- fix\(benchmark\): regenerate stale results and fail CI when they drift [\#556](https://github.com/TigreGotico/tugaphone/pull/556) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.18a2](https://github.com/TigreGotico/tugaphone/tree/3.6.18a2) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.18a1...3.6.18a2)
@@ -377,10 +385,6 @@
 ## [3.4.0a1](https://github.com/TigreGotico/tugaphone/tree/3.4.0a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.3.0a1...3.4.0a1)
-
-**Merged pull requests:**
-
-- feat\(bench\): notation folds by the source of each gold row [\#438](https://github.com/TigreGotico/tugaphone/pull/438) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.3.0a1](https://github.com/TigreGotico/tugaphone/tree/3.3.0a1) (2026-11-26)
 
