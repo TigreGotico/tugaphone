@@ -132,12 +132,13 @@ def test_each_lect_reads_the_variety_of_its_norm(lect):
 def test_full_stop_ends_the_count():
     # text2spoken #602: "outras" before the full stop does not count 300.
     assert normalize_text("entre outras. 300") == "entre outras. trezentos"
+    # text2spoken #602: "outra vez" is not a counted noun.
+    assert normalize_text("Ganhou 2 outra vez") == "Ganhou dois outra vez"
 
 
 @pytest.mark.parametrize("text,expected", [
     pytest.param("Em 2014 algumas empresas", "Em dois mil e catorze algumas empresas",
                  marks=COUNTED_NOUN_RESOLVER),
-    pytest.param("Ganhou 2 outra vez", "Ganhou dois outra vez", marks=COUNTED_NOUN_RESOLVER),
 ])
 def test_counted_noun_resolver_misreadings(text, expected):
     # A form that tugaphone sends whole to text2spoken. A noun counts the number
