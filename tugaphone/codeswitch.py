@@ -294,10 +294,60 @@ def _strong_r(lect: str) -> str:
     return G2P(lect).transcribe("rato").lstrip("ˈ")[0]
 
 
+#: Assis (2007), section 4.3.11 "Influência da grafia na leitura", p. 194:
+#: "verificou-se a influência da forma ortográfica da palavra original inglesa
+#: como fator direcionador da sua pronúncia no contexto de PB". The p. 143 table
+#: keeps the written coda r in the adapted forms: marketing /ˈmaR.ke.tɪN/,
+#: internet /iN.teR.ˈne.ti/, laser /ˈlej.zeR/. For pt-PT, Priberam respells
+#: these loans with the r kept: hardware |àrduére|, software |softuére|,
+#: sweater |suétèr|, marketing |márqueting|, airbag |erbegue|
+#: (priberam_*.html in the papers library). The en-GB lattice is non-rhotic,
+#: so the r is put back after the vowel slot that spells it.
+_VOWEL_LETTERS = frozenset("aeiouy")
+
+
+def _is_coda_r(word: str, i: int) -> bool:
+    """Whether the letter ``r`` at *i* closes a syllable: before a consonant
+    letter other than ``r``, at the word end, or before a silent final ``e``
+    (``hardware``)."""
+    rest = word[i + 1:]
+    return not rest or rest == "e" or rest[0] not in _VOWEL_LETTERS | {"r"}
+
+
+def _restore_english_coda_r(word: str, ipa: str) -> str:
+    """Put an ``ɹ`` back after each vowel slot whose spelling has a coda ``r``.
+
+    The slots come from the lattice of *word*. When the best lattice path
+    differs from *ipa* (a lexicon entry or a rescorer chose another reading),
+    there is no alignment and *ipa* is returned unchanged. A centring
+    diphthong (``ɛə``) loses its ``ə`` offglide, which is the non-rhotic
+    reflex of the r.
+    """
+    lower = word.lower()
+    if "r" not in lower:
+        return ipa
+    slots = _contact_engine("en").ipa_lattice(word)
+    phones = [min(slot.candidates, key=lambda c: c.cost).ipa if slot.candidates else ""
+              for slot in slots]
+    bare = ipa.replace("ˈ", "").replace("ˌ", "")
+    if "".join(phones).replace("ˈ", "").replace("ˌ", "") != bare:
+        return ipa
+    out = []
+    for slot, phone in zip(slots, phones):
+        start, end = slot.span
+        if ("ɹ" not in phone and phone.rstrip("ː")
+                and any(lower[i] == "r" and _is_coda_r(lower, i) for i in range(start, end))):
+            phone = (phone[:-1] if len(phone) > 1 and phone.endswith("ə") else phone) + "ɹ"
+        out.append(phone)
+    return "".join(out)
+
+
 def transcribe_contact(word: str, contact: str, lect: str = "pt-PT") -> str:
     """Transcribe a contact *word* and nativize it onto the Portuguese inventory
     of *lect*."""
     ipa = _contact_engine(contact).transcribe(word)
+    if contact == "en":
+        ipa = _restore_english_coda_r(word, ipa)
     if contact == "en" and lect.startswith("pt-BR"):
         ipa = _ENGLISH_ONSET_R.sub(r"\g<1>" + _strong_r(lect), ipa)
         ipa = _ENGLISH_FINAL_THETA.sub("f", ipa)
