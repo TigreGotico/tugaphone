@@ -1,0 +1,18 @@
+{
+  "exabyte": {
+    "pt-PT": [null, "a", null],
+    "source": "Priberam DLPO, 'exabyte': |ècsabáite| (priberam_exabyte.html)"
+  },
+  "glucagon": {
+    "pt-PT": [null, "a", null],
+    "source": "Priberam DLPO, 'glucagon': |glucagóne| (priberam_glucagon.html)"
+  },
+  "kumquat": {
+    "pt-PT": [null, "a"],
+    "source": "Priberam DLPO, 'kumquat': |cunquáte| (priberam_kumquat.html)"
+  },
+  "password": {
+    "pt-PT": ["a", "o"],
+    "source": "Priberam DLPO, 'password': |passuôrde| (priberam_password.html)"
+  }
+}
