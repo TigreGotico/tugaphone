@@ -89,6 +89,10 @@ _FRENCH_LETTERS = set("èëïîûùœæ")
 #: Deliberately excludes sequences that occur natively in Portuguese — ``nh``
 #: ``lh`` (native digraphs), ``oo`` (``voo``, ``coordenar``) — so the signal
 #: never fires on a Portuguese word.
+#: Portuguese diacritics. English spelling has none of them, so a token that
+#: carries one never takes the English path ("karaokê").
+_PT_DIACRITICS = set("ãõçâêôáéíóúà")
+
 _ENGLISH_DIGRAPHS = ("th", "sh", "wh", "ck", "gh", "ght", "ph", "ww", "yy")
 
 # Portuguese is the matrix language, so it wins every homograph: a token that is
@@ -188,19 +192,23 @@ def contact_language(token: str, default_side: str = "en") -> str:
     language-specific signal falls back to ``default_side`` (the dialect's
     contact side — English for most lects, Spanish for the Uruguayan border).
     A Portuguese keep-list wordform returns ``"pt"``: it is not contact material,
-    whichever contact stopword list also lists it.
+    whichever contact stopword list also lists it. A token with a Portuguese
+    diacritic that would otherwise go to English also returns ``"pt"``.
     """
     core = _strip(token)
     if is_keep_word(core):
         return "pt"
     if core in _loanwords():
         return "en"
-    if _has_english_signal(core):
+    pt_marked = any(ch in _PT_DIACRITICS for ch in core)
+    if _has_english_signal(core) and not pt_marked:
         return "en"
     if any(ch in _FRENCH_LETTERS for ch in core) or core in _FRENCH_STOPWORDS:
         return "fr"
     if any(ch in _SPANISH_LETTERS for ch in core) or core in _SPANISH_STOPWORDS:
         return "es"
+    if default_side == "en" and pt_marked:
+        return "pt"
     return default_side
 
 
