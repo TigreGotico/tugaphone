@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.26a1](https://github.com/TigreGotico/tugaphone/tree/3.6.26a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.25a1...3.6.26a1)
+
+**Merged pull requests:**
+
+- fix\(test\): reúne glides in pt-PT per Infopédia [\#583](https://github.com/TigreGotico/tugaphone/pull/583) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.25a1](https://github.com/TigreGotico/tugaphone/tree/3.6.25a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.24a2...3.6.25a1)
