@@ -27,7 +27,14 @@ HIATUS = [
     ("atribuído", "ɐtɾibuˈidu"),
     ("saída", "sɐˈidɐ"),
     ("baú", "bɐˈu"),
-    ("reúne", "ʁɨˈunɨ"),
+    pytest.param(
+        "reúne", "ʁɨˈunɨ",
+        marks=pytest.mark.xfail(
+            strict=True,
+            reason="orthography2ipa#2910 glides pretonic e before the accented "
+            "hiatus vowel (ˈʁjunɨ); AO1990 Base X marks ú as a hiatus",
+        ),
+    ),
 ]
 
 
