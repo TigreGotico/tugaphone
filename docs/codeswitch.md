@@ -40,7 +40,7 @@ ph.phonemize_sentence("fiz o download do app", "pt-BR")
 
 # English words routed to the English lattice
 ph.phonemize_sentence("fiz o download do app", "pt-BR", contact="auto")
-# 'ˈfiz u dawnlowd du ap'
+# 'ˈfiz u dawnlowd du ɛp'
 
 # Spanish words in pt-UY
 ph.phonemize_sentence("fui ao ayuntamiento", "pt-UY", contact="auto")
