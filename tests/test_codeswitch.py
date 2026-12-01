@@ -318,3 +318,26 @@ def test_brazilian_english_vowels(word, expected):
 ])
 def test_european_english_vowels_unchanged(word, expected):
     assert transcribe_contact(word, "en", "pt-PT") == expected
+
+
+# The second part of a compound or clipping keeps its full vowel. Assis 2007
+# p.192 §4.3.7: /ʌ/ "costuma ser adaptado para /a/"; p.188 §4.3.1: /ɑ/,
+# "grafado por <o>, é substituído pelo som /ɔ/"; p.189 §4.3.2: /æ/ → /ɛ/ in PB.
+@pytest.mark.parametrize("word, lang, expected", [
+    ("backup", "pt-BR", "bɛkap"),
+    ("laptop", "pt-BR", "lɛptɔp"),
+    ("desktop", "pt-BR", "dɛsktɔp"),
+    ("startup", "pt-BR", "staɾtap"),
+    ("pickup", "pt-BR", "pikap"),
+    ("backup", "pt-PT", "bakap"),
+    ("laptop", "pt-PT", "laptɔp"),
+    # <e> keeps the spelling reading: Assis 2007 p.192 §4.3.6, /ə/ → /e/.
+    ("ticket", "pt-BR", "tiket"),
+    ("closet", "pt-BR", "klɔzet"),
+])
+def test_compound_part_keeps_full_vowel(word, lang, expected):
+    assert phonemize(word, lang, contact="en") == expected
+
+
+def test_smartphone_second_part_not_reduced():
+    assert phonemize("smartphone", "pt-BR", contact="en") == "smaɾtfown"
