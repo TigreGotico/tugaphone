@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.24a1](https://github.com/TigreGotico/tugaphone/tree/3.6.24a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.23a1...3.6.24a1)
+
+**Merged pull requests:**
+
+- fix: dictionary vowels for nativised English loans [\#574](https://github.com/TigreGotico/tugaphone/pull/574) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.23a1](https://github.com/TigreGotico/tugaphone/tree/3.6.23a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.22a1...3.6.23a1)
