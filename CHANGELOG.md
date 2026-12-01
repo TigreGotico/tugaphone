@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.20a1](https://github.com/TigreGotico/tugaphone/tree/3.6.20a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.19a1...3.6.20a1)
+
+**Merged pull requests:**
+
+- fix: keep the written coda r of English loans under contact=auto [\#561](https://github.com/TigreGotico/tugaphone/pull/561) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.19a1](https://github.com/TigreGotico/tugaphone/tree/3.6.19a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.18a2...3.6.19a1)
@@ -377,10 +385,6 @@
 ## [3.4.0a2](https://github.com/TigreGotico/tugaphone/tree/3.4.0a2) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.4.0a1...3.4.0a2)
-
-**Merged pull requests:**
-
-- docs\(bench\): name the exact accent letters of the usage count [\#440](https://github.com/TigreGotico/tugaphone/pull/440) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.4.0a1](https://github.com/TigreGotico/tugaphone/tree/3.4.0a1) (2026-11-26)
 
