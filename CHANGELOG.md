@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.18a2](https://github.com/TigreGotico/tugaphone/tree/3.6.18a2) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.18a1...3.6.18a2)
+
+**Merged pull requests:**
+
+- test: Ganhou 2 outra vez reads dois with text2spoken 0.0.2a216 [\#558](https://github.com/TigreGotico/tugaphone/pull/558) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.18a1](https://github.com/TigreGotico/tugaphone/tree/3.6.18a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.17a2...3.6.18a1)
@@ -377,10 +385,6 @@
 ## [3.3.0a1](https://github.com/TigreGotico/tugaphone/tree/3.3.0a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.2.0a1...3.3.0a1)
-
-**Merged pull requests:**
-
-- feat\(bench\): fold the Infopédia tap ⟨r⟩ to ⟨ɾ⟩ in phone PER [\#435](https://github.com/TigreGotico/tugaphone/pull/435) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.2.0a1](https://github.com/TigreGotico/tugaphone/tree/3.2.0a1) (2026-11-26)
 
