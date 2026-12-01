@@ -358,8 +358,9 @@ def _full_vowels_from_lexicon(word: str, slots, phones: List[str]) -> List[str]:
     smˈɑːtfəʊn). The rule engine reduces the second part of a compound or
     clipping, but speakers keep the full vowel: Assis 2007 p.192 §4.3.7
     maps /ʌ/ to /a/, and p.188 §4.3.1 maps /ɑ/ spelled <o> to /ɔ/.
-    The lexicon writes /æ/ as [a]. Nothing changes when the nucleus counts
-    do not align."""
+    The lexicon writes /æ/ as [a]. A lexicon [ɪ] spelled <e> stays [ə]:
+    speakers follow the letter (p.192 §4.3.6, /ə/ → /e/). Nothing changes
+    when the nucleus counts do not align."""
     reading = _loanword_readings().get(word)
     if reading is None:
         return phones
@@ -370,10 +371,12 @@ def _full_vowels_from_lexicon(word: str, slots, phones: List[str]) -> List[str]:
     out, k = [], 0
     for slot, phone, nuclei in zip(slots, phones, per_slot):
         start, end = slot.span
-        one_letter = (sum(c in _VOWEL_LETTERS for c in word[start:end]) == 1
+        letters = word[start:end]
+        one_letter = (sum(c in _VOWEL_LETTERS for c in letters) == 1
                       and word[end:end + 1] not in _VOWEL_LETTERS)
         for nucleus in nuclei:
-            if nucleus == "ə" and full[k] != "ə" and one_letter:
+            if (nucleus == "ə" and full[k] != "ə" and one_letter
+                    and not (full[k] == "ɪ" and "e" in letters)):
                 phone = phone.replace("ə", "æ" if full[k] == "a" else full[k], 1)
             k += 1
         out.append(phone)

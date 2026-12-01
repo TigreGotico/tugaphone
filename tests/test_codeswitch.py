@@ -331,6 +331,9 @@ def test_european_english_vowels_unchanged(word, expected):
     ("pickup", "pt-BR", "pikap"),
     ("backup", "pt-PT", "bakap"),
     ("laptop", "pt-PT", "laptɔp"),
+    # <e> keeps the spelling reading: Assis 2007 p.192 §4.3.6, /ə/ → /e/.
+    ("ticket", "pt-BR", "tiket"),
+    ("closet", "pt-BR", "klɔzet"),
 ])
 def test_compound_part_keeps_full_vowel(word, lang, expected):
     assert phonemize(word, lang, contact="en") == expected
