@@ -12,8 +12,10 @@ stress-eligible words vanished. Improvements are reported and never
 fail; commit the regenerated baseline alongside the improving change so
 the new level becomes the floor.
 
-The committed results.json and docs/scoreboard.md must also equal the
-files a fresh run writes, so an unrelated change cannot leave them stale.
+A GitHub Actions warning names the committed results.json and
+docs/scoreboard.md when they differ from the files a fresh run writes.
+The warning does not fail the job: orthography2ipa alphas move the
+scores, and its downstream smoke job runs this check.
 
 Usage::
 
@@ -77,11 +79,11 @@ def main() -> None:
 
     stale = stale_reports(rows)
     if stale:
-        sys.exit(
-            f"{', '.join(stale)} differ from a fresh run with orthography2ipa "
-            f"{version('orthography2ipa')}: run scripts/benchmark.py and "
-            f"commit the result.")
-    print("committed reports match a fresh run")
+        print(f"::warning::{', '.join(stale)} differ from a fresh run with "
+              f"orthography2ipa {version('orthography2ipa')}: run "
+              f"scripts/benchmark.py and commit the result.")
+    else:
+        print("committed reports match a fresh run")
 
 
 def stale_reports(rows) -> list:
