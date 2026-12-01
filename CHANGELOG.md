@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.21a1](https://github.com/TigreGotico/tugaphone/tree/3.6.21a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.20a2...3.6.21a1)
+
+**Merged pull requests:**
+
+- fix: adapt English æ and ə for pt-BR contact words [\#564](https://github.com/TigreGotico/tugaphone/pull/564) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.20a2](https://github.com/TigreGotico/tugaphone/tree/3.6.20a2) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.20a1...3.6.20a2)
@@ -377,10 +385,6 @@
 ## [3.4.1a1](https://github.com/TigreGotico/tugaphone/tree/3.4.1a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.4.0a3...3.4.1a1)
-
-**Merged pull requests:**
-
-- fix: pt-BR reads an English onset r as the strong r and a final θ as f [\#444](https://github.com/TigreGotico/tugaphone/pull/444) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.4.0a3](https://github.com/TigreGotico/tugaphone/tree/3.4.0a3) (2026-11-26)
 
