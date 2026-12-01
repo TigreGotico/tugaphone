@@ -82,8 +82,10 @@ _NON_PT_LETTERS = set("kwyñ")
 _SPANISH_LETTERS = set("ñ")
 
 #: Letters/accents that point specifically at French (excluding ``ç``, ``ê``,
-#: ``ô``, ``â``, ``à`` which Portuguese also uses).
-_FRENCH_LETTERS = set("èëïîûùœæ")
+#: ``ô``, ``â``, ``à`` which Portuguese also uses, and ``è``: pre-1973 Portuguese
+#: spelling and Priberam respellings mark an open unstressed vowel with the grave
+#: accent, e.g. "cafèzinho", "|pósstèr|").
+_FRENCH_LETTERS = set("ëïîûùœæ")
 
 #: English orthographic digraphs absent from native Portuguese spelling.
 #: Deliberately excludes sequences that occur natively in Portuguese — ``nh``
@@ -91,7 +93,7 @@ _FRENCH_LETTERS = set("èëïîûùœæ")
 #: never fires on a Portuguese word.
 #: Portuguese diacritics. English spelling has none of them, so a token that
 #: carries one never takes the English path ("karaokê").
-_PT_DIACRITICS = set("ãõçâêôáéíóúà")
+_PT_DIACRITICS = set("ãõçâêôáéíóúàèò")
 
 _ENGLISH_DIGRAPHS = ("th", "sh", "wh", "ck", "gh", "ght", "ph", "ww", "yy")
 
