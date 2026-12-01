@@ -868,11 +868,15 @@ def _table(rows: List[dict], region_head: str, rate_head: str, match_head: str) 
     return lines
 
 
+def results_text(rows: List[dict]) -> str:
+    """The text of benchmarks/results.json for the result ``rows``."""
+    return json.dumps(rows, indent=2, ensure_ascii=False) + "\n"
+
+
 def write_reports(rows: List[dict]) -> None:
     os.makedirs(os.path.dirname(RESULTS_JSON), exist_ok=True)
     with open(RESULTS_JSON, "w", encoding="utf-8") as fh:
-        json.dump(rows, fh, indent=2, ensure_ascii=False)
-        fh.write("\n")
+        fh.write(results_text(rows))
     with open(SCOREBOARD_MD, "w", encoding="utf-8") as fh:
         fh.write(render_scoreboard(rows))
 

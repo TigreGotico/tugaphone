@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 import benchmark  # noqa: E402
 from tugaphone import phonemize  # noqa: E402
 from tugaphone.lattice_core import pipeline  # noqa: E402
-from check_benchmark_regression import regression  # noqa: E402
+from check_benchmark_regression import regression, stale_reports  # noqa: E402
 
 
 class TestFixtures:
@@ -582,3 +582,9 @@ def test_confusions_pair_whole_segments():
     confusion = {}
     benchmark._count_confusions("\u0283a\u0250\u0303", ["t\u0361\u0283a\u0250"], confusion, ())
     assert confusion == {("\u0283", "t\u0361\u0283"): 1, ("\u0250\u0303", "\u0250"): 1}
+
+
+def test_the_committed_reports_round_trip_through_the_writers():
+    with open(benchmark.RESULTS_JSON, encoding="utf-8") as fh:
+        rows = json.load(fh)
+    assert stale_reports(rows) == []
