@@ -86,15 +86,16 @@ _SPANISH_LETTERS = set("ñ")
 #: through :func:`_has_french_letter`.
 _FRENCH_LETTERS = set("ëïîûùœæ")
 
-#: Accents that mark a word with ``è`` as Portuguese spelling: a Priberam
-#: respelling (|pósstèr|, |ècsabáite|, |suétèr|) also carries an acute.
-_PT_STRESS_ACCENTS = set("áéíóúâêôãõ")
+#: Accents that mark a word with ``è`` as Portuguese spelling. French spelling
+#: never uses them (it does use é â ê ô): |pósstèr|, |ècsabáite|.
+_PT_STRESS_ACCENTS = set("áíóúãõ")
 
-#: Suffixes after which the 1945 Acordo (Base XXIII) keeps a grave accent on
-#: the open vowel of the base: "sòmente", "sòzinho", "cafèzinho".
-_PT_GRAVE_SUFFIXES = ("zinho", "zinha", "zinhos", "zinhas", "mente",
-                      "íssimo", "íssima", "íssimos", "íssimas",
-                      "ista", "istas", "ismo", "ismos")
+#: Suffixes after which a grave accent marks the open vowel of the base
+#: (Acordo Ortográfico 1945, Base XXIII, portal-acordo-ortografico-1945.md):
+#: "sòmente", "sòzinho", "cafèzeiro", "pèzito", "chàzada", "santa-fèzal".
+_PT_GRAVE_SUFFIXES = ("mente", "zinho", "zinha", "zinhos", "zinhas",
+                      "zito", "zita", "zitos", "zitas", "zeiro", "zada",
+                      "zona", "zorro", "zudo", "zal")
 
 #: English orthographic digraphs absent from native Portuguese spelling.
 #: Deliberately excludes sequences that occur natively in Portuguese — ``nh``
