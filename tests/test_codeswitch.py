@@ -273,7 +273,6 @@ def test_pt_pt_keeps_the_tap_and_the_stop():
 @pytest.mark.parametrize("word,fragment", [
     ("software", "sɔftwɛɾ"),
     ("hardware", "aɾdwɛɾ"),
-    ("sweater", "tɐɾ"),
     ("marketing", "maɾk"),
     ("internet", "ɾn"),
 ])
@@ -281,5 +280,33 @@ def test_an_english_loan_keeps_its_written_coda_r(lect, word, fragment):
     assert fragment in transcribe_contact(word, "en", lect)
 
 
+@pytest.mark.parametrize("lect,fragment", [("pt-PT", "tɐɾ"), ("pt-BR", "teɾ")])
+def test_sweater_keeps_its_coda_r(lect, fragment):
+    assert fragment in transcribe_contact("sweater", "en", lect)
+
+
 def test_a_double_r_before_a_vowel_is_an_onset():
     assert transcribe_contact("barrel", "en", "pt-PT") == "baɾɐl"
+
+
+# Assis (2007), p.189 §4.3.2: /æ/ is replaced "pelo som semelhante /ɛ/" (jazz);
+# p.192 §4.3.6: /ə/ "é substituído pelo som /e/ pelos falantes de PB"
+# (thriller, laser), and read /a/ "por influência da letra <a>" (megabytes).
+# Gold pt-BR-contact-16 gives pizza ˈpitsɐ.
+@pytest.mark.parametrize("word,expected", [
+    ("jazz", "dʒɛz"),
+    ("freezer", "fɾizeɾ"),
+    ("pizza", "pizɐ"),
+    ("phone", "fown"),
+])
+def test_brazilian_english_vowels(word, expected):
+    assert transcribe_contact(word, "en", "pt-BR") == expected
+
+
+@pytest.mark.parametrize("word,expected", [
+    ("jazz", "dʒaz"),
+    ("freezer", "fɾizɐɾ"),
+    ("pizza", "pizɐ"),
+])
+def test_european_english_vowels_unchanged(word, expected):
+    assert transcribe_contact(word, "en", "pt-PT") == expected

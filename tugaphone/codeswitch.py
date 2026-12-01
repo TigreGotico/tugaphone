@@ -317,13 +317,15 @@ def _is_coda_r(word: str, i: int) -> bool:
 #: Assis (2007), p.189 §4.3.2: /æ/ is replaced "pelo som semelhante /ɛ/"
 #: (fast food, jazz, rappers). p.192 §4.3.6: /ə/ "é substituído pelo som /e/
 #: pelos falantes de PB", but is read /a/ "por influência da letra <a> na forma
-#: gráfica" (megabytes, socialites, crystal). Brazilian data only.
+#: gráfica" (megabytes, socialites, crystal). Brazilian data only. A schwa is
+#: unstressed, so the /a/ reading surfaces as unstressed [ɐ] (gold pt-BR-contact-16
+#: gives pizza ˈpitsɐ).
 _BR_SCHWA = re.compile(r"ə(?!ʊ)")
 
 
 def _brazilian_vowels(phone: str, letters: str) -> str:
     """Apply the pt-BR /æ/ and /ə/ adaptations to one vowel slot."""
-    return _BR_SCHWA.sub("a" if "a" in letters else "e", phone.replace("æ", "ɛ"))
+    return _BR_SCHWA.sub("ɐ" if "a" in letters else "e", phone.replace("æ", "ɛ"))
 
 
 def _adapt_english(word: str, ipa: str, brazilian: bool) -> str:
@@ -342,7 +344,11 @@ def _adapt_english(word: str, ipa: str, brazilian: bool) -> str:
               for slot in slots]
     bare = ipa.replace("ˈ", "").replace("ˌ", "")
     if "".join(phones).replace("ˈ", "").replace("ˌ", "") != bare:
-        return _brazilian_vowels(ipa, "") if brazilian else ipa
+        # A double letter spells one phone (pizza ˈpɪzə): drop the repeat.
+        phones = [p if not p or i == 0 or p != phones[i - 1] else ""
+                  for i, p in enumerate(phones)]
+        if "".join(phones).replace("ˈ", "").replace("ˌ", "") != bare:
+            return _brazilian_vowels(ipa, "") if brazilian else ipa
     out = []
     for slot, phone in zip(slots, phones):
         start, end = slot.span
