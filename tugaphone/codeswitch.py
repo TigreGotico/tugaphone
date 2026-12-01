@@ -298,10 +298,11 @@ def _strong_r(lect: str) -> str:
 #: "verificou-se a influência da forma ortográfica da palavra original inglesa
 #: como fator direcionador da sua pronúncia no contexto de PB". The p. 143 table
 #: keeps the written coda r in the adapted forms: marketing /ˈmaR.ke.tɪN/,
-#: internet /iN.teR.ˈne.ti/, laser /ˈlej.zeR/. The en-GB lattice is non-rhotic,
-#: For pt-PT, Priberam respells these loans with the r kept: hardware
-#: |àrduére|, software |softuére|, sweater |suétèr|, marketing |márqueting|,
-#: airbag |erbegue| (priberam_*.html in the papers library). So the r is put back after the vowel slot that spells it.
+#: internet /iN.teR.ˈne.ti/, laser /ˈlej.zeR/. For pt-PT, Priberam respells
+#: these loans with the r kept: hardware |àrduére|, software |softuére|,
+#: sweater |suétèr|, marketing |márqueting|, airbag |erbegue|
+#: (priberam_*.html in the papers library). The en-GB lattice is non-rhotic,
+#: so the r is put back after the vowel slot that spells it.
 _VOWEL_LETTERS = frozenset("aeiouy")
 
 
