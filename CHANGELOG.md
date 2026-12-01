@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.18a1](https://github.com/TigreGotico/tugaphone/tree/3.6.18a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.17a2...3.6.18a1)
+
+**Merged pull requests:**
+
+- fix\(benchmark\): drop an inserted \[i\] before a stress mark [\#552](https://github.com/TigreGotico/tugaphone/pull/552) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.17a2](https://github.com/TigreGotico/tugaphone/tree/3.6.17a2) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.17a1...3.6.17a2)
@@ -377,10 +385,6 @@
 ## [3.2.0a1](https://github.com/TigreGotico/tugaphone/tree/3.2.0a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.1.0a1...3.2.0a1)
-
-**Merged pull requests:**
-
-- feat\(bench\): accept the casual glide before a vowel in per\_accepted [\#433](https://github.com/TigreGotico/tugaphone/pull/433) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.1.0a1](https://github.com/TigreGotico/tugaphone/tree/3.1.0a1) (2026-11-26)
 
