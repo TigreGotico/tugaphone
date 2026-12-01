@@ -20,7 +20,7 @@ stress lands on the reference syllable. PER cannot see that choice.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/scoreboard-dark.svg">
-  <img alt="Rules-only PER against human gold: pt-PT 0.077, the lowest, and pt-BR 0.097, the highest." src="img/scoreboard.svg">
+  <img alt="Rules-only PER against human gold: pt-PT 0.075, the lowest, and pt-BR 0.096, the highest." src="img/scoreboard.svg">
 </picture>
 
 `img/plot_scoreboard.py` makes this figure from
@@ -47,8 +47,8 @@ vowel (Barbosa & Albano 2004: 228, 230), epenthesis in a written obstruent clust
 
 | Dialect | Gold region | Words | PER | PER, no notation folds | PER, variants accepted | Word accuracy | Stress words | Stress accuracy |
 |---|---|---|---|---|---|---|---|---|
-| pt-BR | pt-BR | 993 | 0.0973 | 0.1419 | 0.0526 | 0.4804 | 895 | 0.9765 |
-| pt-PT | pt-PT | 1000 | 0.0768 | 0.1912 | 0.0478 | 0.5130 | 995 | 0.9879 |
+| pt-BR | pt-BR | 993 | 0.0964 | 0.1410 | 0.0518 | 0.4864 | 895 | 0.9765 |
+| pt-PT | pt-PT | 1000 | 0.0753 | 0.1897 | 0.0466 | 0.5190 | 995 | 0.9879 |
 
 ## Edits that each accepted process absorbs
 
@@ -58,7 +58,7 @@ so a column does not add up to the gap between strict and accepted PER.
 
 | Process | Lects | Source | pt-BR | pt-PT |
 |---|---|---|---:|---:|
-| glide | pt-PT pt-BR | Mateus & Andrade 1998; Cruz-Ferreira 1999: 128; Barbosa & Albano 2004: 230 | 36 | 173 |
+| glide | pt-PT pt-BR | Mateus & Andrade 1998; Cruz-Ferreira 1999: 128; Barbosa & Albano 2004: 230 | 36 | 171 |
 | strong_r | pt-PT pt-BR | Pereira 2020: iii; Barbosa & Albano 2004: 228 | 19 | 89 |
 | initial_es | pt-PT | Vázquez Diéguez 2015: 250, 265 |  | 0 |
 | pretonic_a | pt-BR | Barbosa & Albano 2004: 229-230 | 48 |  |
@@ -80,12 +80,12 @@ always a tugaphone error.
 
 | Dialect | Reference region | Words | Disagreement | Disagreement, no notation folds | Disagreement, variants accepted | Word agreement | Stress words | Stress agreement |
 |---|---|---|---|---|---|---|---|---|
-| pt-AO | pt-AO | 1000 | 0.2395 | 0.2425 | n/a | 0.1010 | 993 | 0.9970 |
-| pt-BR-x-rio-janeiro | pt-BR-x-riodejaneiro | 1000 | 0.1721 | 0.2273 | 0.1318 | 0.1380 | 992 | 1.0000 |
-| pt-BR-x-sao-paulo | pt-BR-x-saopaulo | 1000 | 0.1535 | 0.1902 | 0.1086 | 0.1930 | 992 | 0.9980 |
-| pt-MZ | pt-MZ-x-maputo | 1000 | 0.1377 | 0.1554 | n/a | 0.2940 | 992 | 1.0000 |
-| pt-PT-x-lisbon | pt-PT-x-lisboa | 1000 | 0.0683 | 0.0683 | 0.0386 | 0.5750 | 994 | 0.9980 |
-| pt-TL | pt-TL-x-dili | 1000 | 0.3644 | 0.3738 | n/a | 0.0140 | 985 | 0.9970 |
+| pt-AO | pt-AO | 1000 | 0.2379 | 0.2408 | n/a | 0.1030 | 993 | 0.9970 |
+| pt-BR-x-rio-janeiro | pt-BR-x-riodejaneiro | 1000 | 0.1720 | 0.2271 | 0.1317 | 0.1380 | 992 | 1.0000 |
+| pt-BR-x-sao-paulo | pt-BR-x-saopaulo | 1000 | 0.1534 | 0.1901 | 0.1085 | 0.1930 | 992 | 0.9980 |
+| pt-MZ | pt-MZ-x-maputo | 1000 | 0.1361 | 0.1538 | n/a | 0.2970 | 992 | 1.0000 |
+| pt-PT-x-lisbon | pt-PT-x-lisboa | 1000 | 0.0672 | 0.0672 | 0.0382 | 0.5820 | 994 | 0.9980 |
+| pt-TL | pt-TL-x-dili | 1000 | 0.3621 | 0.3715 | n/a | 0.0150 | 985 | 0.9970 |
 
 
 ---
