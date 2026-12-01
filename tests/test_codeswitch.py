@@ -66,6 +66,14 @@ def test_contact_language_classification():
 # Nativization projection tables.
 # ---------------------------------------------------------------------------
 
+def test_portuguese_diacritic_blocks_english_side():
+    # "karaokê": the k flags it, but English spelling has no ê.
+    assert contact_language("karaokê") == "pt"
+    # A Romance contact side still keeps its accented words.
+    assert contact_language("kárate", default_side="es") == "es"
+    assert contact_language("karaoke") == "en"
+
+
 def test_english_projection_keeps_native_pt_phones():
     # /v z ʃ ʒ w j dʒ tʃ/ are Portuguese phones and must survive unremapped.
     for phone in ["v", "z", "ʃ", "ʒ", "w", "j", "dʒ", "tʃ"]:
