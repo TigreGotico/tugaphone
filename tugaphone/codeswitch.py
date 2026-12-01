@@ -132,10 +132,14 @@ _LOANWORD_DATA = Path(__file__).parent / "data" / "loanwords.json"
 
 
 @functools.lru_cache(maxsize=1)
+def _loanword_readings() -> Dict[str, str]:
+    return json.loads(_LOANWORD_DATA.read_text(encoding="utf-8"))
+
+
+@functools.lru_cache(maxsize=1)
 def _loanwords() -> FrozenSet[str]:
     """The curated English-loanword set (lower-case, whole-word keys)."""
-    data: Dict[str, str] = json.loads(_LOANWORD_DATA.read_text(encoding="utf-8"))
-    return frozenset(data)
+    return frozenset(_loanword_readings())
 
 
 def is_known_loanword(token: str) -> bool:
@@ -344,6 +348,38 @@ def _brazilian_vowels(phone: str, letters: str) -> str:
     return _BR_SCHWA.sub("ɐ" if "a" in letters else "e", phone.replace("æ", "ɛ"))
 
 
+_NUCLEUS = re.compile(r"[aeiouæɑɒɔəɛɜɪʊʌ]+ː?")
+
+
+def _full_vowels_from_lexicon(word: str, slots, phones: List[str]) -> List[str]:
+    """Replace each [ə] nucleus, in a slot spelled by one vowel letter with no
+    vowel letter after it, that
+    the curated loanword reading of *word* gives as a full vowel (backup bˈakʌp, laptop lˈaptɒp, smartphone
+    smˈɑːtfəʊn). The rule engine reduces the second part of a compound or
+    clipping, but speakers keep the full vowel: Assis 2007 p.192 §4.3.7
+    maps /ʌ/ to /a/, and p.188 §4.3.1 maps /ɑ/ spelled <o> to /ɔ/.
+    The lexicon writes /æ/ as [a]. Nothing changes when the nucleus counts
+    do not align."""
+    reading = _loanword_readings().get(word)
+    if reading is None:
+        return phones
+    full = _NUCLEUS.findall(reading)
+    per_slot = [_NUCLEUS.findall(p) for p in phones]
+    if sum(map(len, per_slot)) != len(full):
+        return phones
+    out, k = [], 0
+    for slot, phone, nuclei in zip(slots, phones, per_slot):
+        start, end = slot.span
+        one_letter = (sum(c in _VOWEL_LETTERS for c in word[start:end]) == 1
+                      and word[end:end + 1] not in _VOWEL_LETTERS)
+        for nucleus in nuclei:
+            if nucleus == "ə" and full[k] != "ə" and one_letter:
+                phone = phone.replace("ə", "æ" if full[k] == "a" else full[k], 1)
+            k += 1
+        out.append(phone)
+    return out
+
+
 def _adapt_english(word: str, ipa: str, brazilian: bool) -> str:
     """Put an ``ɹ`` back after each vowel slot whose spelling has a coda ``r``,
     and for pt-BR apply the spelling-aware vowel adaptations.
@@ -365,6 +401,7 @@ def _adapt_english(word: str, ipa: str, brazilian: bool) -> str:
                   for i, p in enumerate(phones)]
         if "".join(phones).replace("ˈ", "").replace("ˌ", "") != bare:
             return _brazilian_vowels(ipa, "") if brazilian else ipa
+    phones = _full_vowels_from_lexicon(lower, slots, phones)
     out = []
     for slot, phone in zip(slots, phones):
         start, end = slot.span
