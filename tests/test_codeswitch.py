@@ -47,7 +47,7 @@ def test_native_portuguese_not_flagged(word):
 
 def test_spanish_and_french_letters_flagged():
     assert is_contact_word("mañana")      # ñ → Spanish letter
-    assert is_contact_word("noël")        # ë → French letter
+    assert is_contact_word("crème")       # è → French letter
     assert is_contact_word("naïve")       # ï → French letter
     assert is_contact_word("york")        # y → English/foreign letter
 
@@ -56,7 +56,7 @@ def test_contact_language_classification():
     assert contact_language("download") == "en"
     assert contact_language("th") == "en"
     assert contact_language("mañana") == "es"
-    assert contact_language("noël") == "fr"
+    assert contact_language("crème") == "fr"
     # No language-specific signal → falls to the default side.
     assert contact_language("plaza", default_side="es") == "es"
     assert contact_language("plaza", default_side="en") == "en"

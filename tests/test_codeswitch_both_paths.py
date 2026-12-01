@@ -66,31 +66,22 @@ def test_keep_list_covers_the_future_subjunctive():
     assert {"for", "fores", "formos", "forem"} <= PORTUGUESE_KEEP
 
 
+
 # 1945 Acordo, Base XXIII: "sòmente", "sòzinho"; the grave accent is
-# «normalmente indicativo de abertura vocálica». Priberam respells loans with it:
-# |pósstèr|, |ècsabáite|. A grave-accented word is therefore Portuguese.
+# «normalmente indicativo de abertura vocálica». Priberam respells loans with it
+# beside an acute: |pósstèr|, |ècsabáite|, |suétèr|.
 @pytest.mark.parametrize("word", ["cafèzinho", "sòzinho", "sòmente",
                                   "pósstèr", "ècsabáite"])
 def test_grave_accent_word_stays_portuguese(classifier, word):
     assert _classify(word, "en") is None
 
 
-def test_tres_stays_french_by_stopword(classifier):
-    assert _classify("très", "en") == "fr"
-
-
-@pytest.mark.parametrize("word", ["mère", "crème", "première"])
-def test_french_grave_words_detector(word):
-    import tugaphone.langdetect as langdetect
-    if langdetect.get_detector() is None:
-        pytest.skip("markovonnx or bundled langdetect models unavailable")
-    assert _classify(word, "en") == "fr"
-
-
-@pytest.mark.xfail(strict=True, reason="#578: the orthographic fallback has no "
-                   "French cue left for these words once ⟨è⟩ is Portuguese")
-@pytest.mark.parametrize("word", ["mère", "crème", "première"])
-def test_french_grave_words_fallback(word, monkeypatch):
+def test_priberam_respelling_suetter_stays_portuguese_on_fallback(monkeypatch):
     import tugaphone.langdetect as langdetect
     monkeypatch.setattr(langdetect, "get_detector", lambda: None)
+    assert _classify("suétèr", "en") is None
+
+
+@pytest.mark.parametrize("word", ["mère", "crème", "première", "très"])
+def test_french_grave_words_stay_french(classifier, word):
     assert _classify(word, "en") == "fr"

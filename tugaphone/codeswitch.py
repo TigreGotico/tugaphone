@@ -82,10 +82,19 @@ _NON_PT_LETTERS = set("kwyñ")
 _SPANISH_LETTERS = set("ñ")
 
 #: Letters/accents that point specifically at French (excluding ``ç``, ``ê``,
-#: ``ô``, ``â``, ``à`` which Portuguese also uses, and ``è``: pre-1973 Portuguese
-#: spelling and Priberam respellings mark an open unstressed vowel with the grave
-#: accent, e.g. "cafèzinho", "|pósstèr|").
+#: ``ô``, ``â``, ``à`` which Portuguese also uses). ``è`` is a French cue only
+#: through :func:`_has_french_letter`.
 _FRENCH_LETTERS = set("ëïîûùœæ")
+
+#: Accents that mark a word with ``è`` as Portuguese spelling: a Priberam
+#: respelling (|pósstèr|, |ècsabáite|, |suétèr|) also carries an acute.
+_PT_STRESS_ACCENTS = set("áéíóúâêôãõ")
+
+#: Suffixes after which the 1945 Acordo (Base XXIII) keeps a grave accent on
+#: the open vowel of the base: "sòmente", "sòzinho", "cafèzinho".
+_PT_GRAVE_SUFFIXES = ("zinho", "zinha", "zinhos", "zinhas", "mente",
+                      "íssimo", "íssima", "íssimos", "íssimas",
+                      "ista", "istas", "ismo", "ismos")
 
 #: English orthographic digraphs absent from native Portuguese spelling.
 #: Deliberately excludes sequences that occur natively in Portuguese — ``nh``
@@ -93,7 +102,7 @@ _FRENCH_LETTERS = set("ëïîûùœæ")
 #: never fires on a Portuguese word.
 #: Portuguese diacritics. English spelling has none of them, so a token that
 #: carries one never takes the English path ("karaokê").
-_PT_DIACRITICS = set("ãõçâêôáéíóúàèò")
+_PT_DIACRITICS = set("ãõçâêôáéíóúàò")
 
 _ENGLISH_DIGRAPHS = ("th", "sh", "wh", "ck", "gh", "ght", "ph", "ww", "yy")
 
@@ -157,6 +166,17 @@ def _strip(token: str) -> str:
         c for c in token if not (c.isalpha() or c == "-"))).lower()
 
 
+def _has_french_letter(core: str) -> bool:
+    """Whether *core* has a French letter; ``è`` counts unless the word is
+    pre-1973 Portuguese spelling (Base XXIII) or a Priberam respelling."""
+    if any(ch in _FRENCH_LETTERS for ch in core):
+        return True
+    if "è" not in core:
+        return False
+    return not (any(ch in _PT_STRESS_ACCENTS for ch in core)
+                or core.endswith(_PT_GRAVE_SUFFIXES))
+
+
 def _has_english_signal(core: str) -> bool:
     """Whether *core* (a stripped lower-case token) looks English.
 
@@ -169,8 +189,7 @@ def _has_english_signal(core: str) -> bool:
         return True
     if any(dg in core for dg in _ENGLISH_DIGRAPHS):
         return True
-    return ("w" in core or core.endswith("y")) and not any(
-        ch in _FRENCH_LETTERS for ch in core)
+    return ("w" in core or core.endswith("y")) and not _has_french_letter(core)
 
 
 def is_contact_word(token: str) -> bool:
@@ -182,7 +201,7 @@ def is_contact_word(token: str) -> bool:
         return False
     if core in _loanwords():
         return True
-    if any(ch in _NON_PT_LETTERS or ch in _FRENCH_LETTERS for ch in core):
+    if any(ch in _NON_PT_LETTERS for ch in core) or _has_french_letter(core):
         return True
     if _has_english_signal(core):
         return True
@@ -209,7 +228,7 @@ def contact_language(token: str, default_side: str = "en") -> str:
     pt_marked = any(ch in _PT_DIACRITICS for ch in core)
     if _has_english_signal(core) and not pt_marked:
         return "en"
-    if any(ch in _FRENCH_LETTERS for ch in core) or core in _FRENCH_STOPWORDS:
+    if _has_french_letter(core) or core in _FRENCH_STOPWORDS:
         return "fr"
     if any(ch in _SPANISH_LETTERS for ch in core) or core in _SPANISH_STOPWORDS:
         return "es"
