@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.24a2](https://github.com/TigreGotico/tugaphone/tree/3.6.24a2) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.24a1...3.6.24a2)
+
+**Merged pull requests:**
+
+- chore\(deps\): raise orthography2ipa floor to 7.144.1a2 [\#576](https://github.com/TigreGotico/tugaphone/pull/576) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.24a1](https://github.com/TigreGotico/tugaphone/tree/3.6.24a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.23a1...3.6.24a1)
@@ -370,17 +378,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.4.1a5...3.4.1a6)
 
-**Merged pull requests:**
-
-- test: apply every matching orthography2ipa gold correction to the pt fixtures [\#455](https://github.com/TigreGotico/tugaphone/pull/455) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [3.4.1a5](https://github.com/TigreGotico/tugaphone/tree/3.4.1a5) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.4.1a4...3.4.1a5)
-
-**Merged pull requests:**
-
-- test: apply the cited a/ɐ gold corrections to the pt-BR fixture [\#454](https://github.com/TigreGotico/tugaphone/pull/454) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.4.1a4](https://github.com/TigreGotico/tugaphone/tree/3.4.1a4) (2026-11-26)
 
