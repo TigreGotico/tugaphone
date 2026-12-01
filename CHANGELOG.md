@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.25a1](https://github.com/TigreGotico/tugaphone/tree/3.6.25a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.24a2...3.6.25a1)
+
+**Merged pull requests:**
+
+- fix\(codeswitch\): keep è as a French cue except in Portuguese spellings [\#579](https://github.com/TigreGotico/tugaphone/pull/579) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.24a2](https://github.com/TigreGotico/tugaphone/tree/3.6.24a2) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.24a1...3.6.24a2)
@@ -369,10 +377,6 @@
 ## [3.5.0a1](https://github.com/TigreGotico/tugaphone/tree/3.5.0a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.4.1a6...3.5.0a1)
-
-**Merged pull requests:**
-
-- feat\(benchmark\): accepted PER for pt-BR with four cited optional processes \(harness 3.1\) [\#457](https://github.com/TigreGotico/tugaphone/pull/457) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.4.1a6](https://github.com/TigreGotico/tugaphone/tree/3.4.1a6) (2026-11-26)
 
