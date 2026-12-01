@@ -262,3 +262,24 @@ def test_pt_pt_keeps_the_tap_and_the_stop():
     # The source has no European data.
     assert phonemize("rock", "pt-PT", contact="en").lstrip("ˈ")[0] == "ɾ"
     assert phonemize("bluetooth", "pt-PT", contact="en").endswith("t")
+
+
+# Assis (2007: 194): "verificou-se a influência da forma ortográfica da palavra
+# original inglesa como fator direcionador da sua pronúncia no contexto de PB".
+# The forms below take the written coda r: Assis (2007: 143) marketing
+# /ˈmaR.ke.tɪN/ and internet /iN.teR.ˈne.ti/; the gold rows pt-PT-contact-03,
+# -04 and -25 give sɔˈftwɛɾ, aɾˈdwɛɾ and ˈswɛtɐɾ.
+@pytest.mark.parametrize("lect", ["pt-PT", "pt-BR"])
+@pytest.mark.parametrize("word,fragment", [
+    ("software", "sɔftwɛɾ"),
+    ("hardware", "aɾdwɛɾ"),
+    ("sweater", "tɐɾ"),
+    ("marketing", "maɾk"),
+    ("internet", "ɾn"),
+])
+def test_an_english_loan_keeps_its_written_coda_r(lect, word, fragment):
+    assert fragment in transcribe_contact(word, "en", lect)
+
+
+def test_a_double_r_before_a_vowel_is_an_onset():
+    assert transcribe_contact("barrel", "en", "pt-PT") == "baɾɐl"
