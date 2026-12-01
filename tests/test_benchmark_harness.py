@@ -584,7 +584,8 @@ def test_confusions_pair_whole_segments():
     assert confusion == {("\u0283", "t\u0361\u0283"): 1, ("\u0250\u0303", "\u0250"): 1}
 
 
-def test_the_committed_reports_round_trip_through_the_writers():
+def test_the_report_writers_reproduce_the_committed_files_from_their_rows():
+    # Writer consistency only: rows read back from results.json, not a fresh score.
     with open(benchmark.RESULTS_JSON, encoding="utf-8") as fh:
         rows = json.load(fh)
     assert stale_reports(rows) == []
