@@ -20,8 +20,7 @@ DATA = os.path.join(os.path.dirname(__file__), "data", "loanwords_infopedia.tsv"
 
 #: Words that read by letter rules today.
 LETTER_RULES = frozenset(
-    "email software internet online site design marketing hardware feedback workshop "
-    "stress jeans croissant boutique laptop hacker jazz password cowboy".split()
+    "email jazz".split()
 )
 
 
