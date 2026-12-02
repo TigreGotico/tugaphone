@@ -9,7 +9,6 @@ import re
 import unicodedata
 
 import pytest
-from silabificador import syllabify
 
 import orthography2ipa
 
@@ -25,6 +24,7 @@ def stressed_index(word, lect="pt-PT"):
 
     The syllables from the mark to the end of the word are its nuclei.
     """
+    syllabify = pytest.importorskip("silabificador").syllabify
     after = unicodedata.normalize("NFD", phonemize(word, lect)).partition("ˈ")[2]
     return len(syllabify(word)) - len(NUCLEUS.findall(after))
 

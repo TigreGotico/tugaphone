@@ -19,9 +19,10 @@ import re
 import unicodedata
 
 import pytest
-from silabificador import Syllabifier
 
 from tugaphone import phonemize
+
+Syllabifier = pytest.importorskip("silabificador").Syllabifier
 
 # A syllable nucleus: a run of vowel symbols. The glides [j w] are not nuclei.
 NUCLEUS = re.compile("[aɐeɛəɨioɔuʊɪ]\u0303?")
