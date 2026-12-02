@@ -26,7 +26,6 @@ classifiers = [
 ]
 dependencies = [
     "linguatag>=0.11.0a1",
-    "silabificador>=2.1.0a1",
     "tugalex>=2.5.7a1",
     "bifonia>=0.3.9a1",
     "orthography2ipa>=7.144.1a2",
@@ -46,6 +45,7 @@ test = [
     "pytest",
     "pytest-cov",
     "markovonnx>=1.0.1",
+    "silabificador>=2.1.0a1",
 ]
 
 [project.scripts]

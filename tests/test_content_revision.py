@@ -27,6 +27,7 @@ def expected() -> str:
             name = name.split(cut)[0]
         if "extra ==" not in line:
             names.add(canonical(name))
+    names |= {"numtag", "chronologia"}
     pins = [f"{metadata(n)['Name']}=={metadata(n)['Version']}" for n in sorted(names)]
     return ";".join([f"tugaphone=={metadata('tugaphone')['Version']}", *pins])
 
@@ -78,3 +79,10 @@ def test_a_dependency_that_is_not_installed_is_left_out(monkeypatch):
 
     monkeypatch.setattr(content_revision, "metadata", missing)
     assert revision() == ";".join(p for p in expected().split(";") if not p.startswith("bifonia=="))
+
+
+def test_the_revision_names_the_normalisation_packages_and_not_silabificador():
+    parts = revision().split(";")
+    for name in ("numtag", "chronologia"):
+        assert f"{name}=={importlib.metadata.version(name)}" in parts
+    assert not any(part.startswith("silabificador==") for part in parts)
