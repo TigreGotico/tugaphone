@@ -1,5 +1,7 @@
 """A numeral takes the gender of the noun after it, also when tugalex lists the noun as ``mf``.
 
+For an ``mf`` noun the gender map is empty and text2spoken guesses the gender.
+
 Genders are those of the nouns in Portuguese dictionaries: coração m, moto f, visão f.
 """
 import pytest
@@ -7,7 +9,7 @@ import pytest
 from tugaphone.text_normalization import normalize_text
 
 XFAIL = pytest.mark.xfail(strict=True, raises=AssertionError,
-                          reason="issue 592: tugalex gender mf reads as masculine")
+                          reason="issue 592: a noun that tugalex lists as mf gets a guessed gender")
 
 CASES = [
     pytest.param("Vi 2 corações.", "Vi dois corações.", marks=XFAIL),

@@ -3,8 +3,10 @@
 ``tests/data/loanwords_infopedia.tsv`` holds rows of the Hugging Face dataset
 TigreGotico/infopedia-pt-ipa at revision e8f7acad51983577baa894b589ca564251aa0979,
 ``ipa`` verbatim. A row compares with the Infopédia folds of ``scripts/benchmark.py``.
+A parenthesised optional segment, as in ``ˈsajt(ə)``, gives two readings: with and without it.
 """
 import os
+import re
 import sys
 
 import pytest
@@ -19,7 +21,7 @@ DATA = os.path.join(os.path.dirname(__file__), "data", "loanwords_infopedia.tsv"
 #: Words that read by letter rules today.
 LETTER_RULES = frozenset(
     "email software internet online site design marketing hardware feedback workshop "
-    "stress jeans croissant boutique laptop hacker blog jazz password cowboy".split()
+    "stress jeans croissant boutique laptop hacker jazz password cowboy".split()
 )
 
 
@@ -27,6 +29,10 @@ def _rows():
     with open(DATA, encoding="utf-8") as f:
         lines = [line.rstrip("\n").split("\t") for line in f if not line.startswith("#")]
     return [(word, ipa) for word, ipa, *_ in lines[1:]]
+
+
+def _readings(gold):
+    return [re.sub(r"\(([^)]*)\)", r"\1", gold), re.sub(r"\([^)]*\)", "", gold)]
 
 
 def _param(word, ipa):
@@ -40,5 +46,5 @@ def _param(word, ipa):
 
 @pytest.mark.parametrize("word,gold", [_param(w, i) for w, i in _rows()])
 def test_loanword_reading(word, gold):
-    distance, _ = benchmark.score_word(phonemize(word, "pt-PT"), [gold], word=word)
+    distance, _ = benchmark.score_word(phonemize(word, "pt-PT"), _readings(gold), word=word)
     assert distance == 0
