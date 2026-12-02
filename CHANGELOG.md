@@ -1,12 +1,23 @@
 # Changelog
 
-## [3.6.27a1](https://github.com/TigreGotico/tugaphone/tree/3.6.27a1) (2026-12-02)
+## [3.6.27a2](https://github.com/TigreGotico/tugaphone/tree/3.6.27a2) (2026-12-02)
 
-[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.26a2...3.6.27a1)
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.27a1...3.6.27a2)
 
 **Merged pull requests:**
 
 - test: strict xfails for default-path loanwords and number gender [\#594](https://github.com/TigreGotico/tugaphone/pull/594) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [3.6.27a1](https://github.com/TigreGotico/tugaphone/tree/3.6.27a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.26a3...3.6.27a1)
+
+## [3.6.26a3](https://github.com/TigreGotico/tugaphone/tree/3.6.26a3) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.26a2...3.6.26a3)
+
+**Merged pull requests:**
+
 - fix: revision\(\) names numtag and chronologia [\#588](https://github.com/TigreGotico/tugaphone/pull/588) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - test: the miúdo xfail names its issue [\#587](https://github.com/TigreGotico/tugaphone/pull/587) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
