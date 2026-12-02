@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.26a2](https://github.com/TigreGotico/tugaphone/tree/3.6.26a2) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.26a1...3.6.26a2)
+
+**Merged pull requests:**
+
+- test: strict xfails for pt-BR stressed open mid vowels and ⟨x⟩ on Michaelis rows [\#585](https://github.com/TigreGotico/tugaphone/pull/585) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.26a1](https://github.com/TigreGotico/tugaphone/tree/3.6.26a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.25a1...3.6.26a1)
@@ -377,10 +385,6 @@
 ## [3.5.1a1](https://github.com/TigreGotico/tugaphone/tree/3.5.1a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.5.0a1...3.5.1a1)
-
-**Merged pull requests:**
-
-- fix\(benchmark\): pt-BR accepted steps match their sources [\#461](https://github.com/TigreGotico/tugaphone/pull/461) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.5.0a1](https://github.com/TigreGotico/tugaphone/tree/3.5.0a1) (2026-11-26)
 
