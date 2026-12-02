@@ -20,7 +20,6 @@ HIATUS = re.compile("[aɐeɛəɨioɔuʊ]̃?ˈ[aɐeɛəɨioɔuʊ]")
     "saída",   # sa.í.da
     "país",    # pa.ís
     "raiz",    # ra.iz
-    "ciúme",   # ci.ú.me
     "moinho",  # mo.i.nho
     "saúde",   # sa.ú.de
     "caiu",    # ca.iu: "a" and "i" straddle the split
@@ -29,6 +28,13 @@ HIATUS = re.compile("[aɐeɛəɨioɔuʊ]̃?ˈ[aɐeɛəɨioɔuʊ]")
 def test_hiatus_present(word):
     out = unicodedata.normalize("NFD", phonemize(word, "pt-PT"))
     assert HIATUS.search(out), f"expected a hiatus in {word!r}, got {out}"
+
+
+def test_ciume_glide():
+    # TigreGotico/infopedia-pt-ipa@e8f7acad51983577baa894b589ca564251aa0979:
+    # {"word": "ciúme", "ipa": "ˈsjum(ə)", "syllabification": "ci.ú.me"}
+    out = unicodedata.normalize("NFD", phonemize("ciúme", "pt-PT"))
+    assert out.startswith("ˈsjum") and not HIATUS.search(out), out
 
 
 @pytest.mark.parametrize("word", [
