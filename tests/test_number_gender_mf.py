@@ -12,11 +12,11 @@ XFAIL = pytest.mark.xfail(strict=True, raises=AssertionError,
                           reason="issue 592: a noun that tugalex lists as mf gets a guessed gender")
 
 CASES = [
-    pytest.param("Vi 2 corações.", "Vi dois corações.", marks=XFAIL),
+    ("Vi 2 corações.", "Vi dois corações."),
     pytest.param("Tenho 2 motos.", "Tenho duas motos.", marks=XFAIL),
-    pytest.param("2 visões", "duas visões", marks=XFAIL),
+    ("2 visões", "duas visões"),
     pytest.param("Tenho 21 motos.", "Tenho vinte e uma motos.", marks=XFAIL),
-    pytest.param("Comprei 1 coração.", "Comprei um coração.", marks=XFAIL),
+    ("Comprei 1 coração.", "Comprei um coração."),
     ("2 cabeças", "duas cabeças"),
     ("2 caixas", "duas caixas"),
     ("Tenho 2 malas.", "Tenho duas malas."),
