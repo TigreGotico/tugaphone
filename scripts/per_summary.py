@@ -50,7 +50,8 @@ def build_summary(results: list, harness: str) -> dict:
         "tugaphone": __version__,
         "harness": harness,
         "gold": {r["region"]: gold_pin(r["dialect"]) for r in rows},
-        "rows": [{"lect": r["dialect"], "set": r["region"], "n": r["n"],
+        "rows": [{"lect": r["dialect"], "set": r["region"],
+                  "reference_kind": r["reference_kind"], "n": r["n"],
                   "per_strict": r["per"], "per_accepted": r["per_accepted"]}
                  for r in rows],
     }

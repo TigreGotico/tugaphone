@@ -22,3 +22,11 @@ def test_every_row_has_a_pinned_set():
     assert len(committed["rows"]) == len(per_summary.DIALECT_TO_REGION)
     for row in committed["rows"]:
         assert "#sha256=" in committed["gold"][row["set"]]
+
+
+def test_reference_kind_is_copied_from_results():
+    with open(per_summary.RESULTS_JSON, encoding="utf-8") as fh:
+        kinds = {r["dialect"]: r["reference_kind"] for r in json.load(fh)}
+    with open(per_summary.SUMMARY_JSON, encoding="utf-8") as fh:
+        rows = json.load(fh)["rows"]
+    assert {r["lect"]: r["reference_kind"] for r in rows} == kinds

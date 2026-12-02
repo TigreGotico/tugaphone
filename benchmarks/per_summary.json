@@ -15,6 +15,7 @@
     {
       "lect": "pt-AO",
       "set": "pt-AO",
+      "reference_kind": "portal_lupo",
       "n": 1000,
       "per_strict": 0.2381,
       "per_accepted": null
@@ -22,6 +23,7 @@
     {
       "lect": "pt-BR",
       "set": "pt-BR",
+      "reference_kind": "human",
       "n": 993,
       "per_strict": 0.0968,
       "per_accepted": 0.0521
@@ -29,6 +31,7 @@
     {
       "lect": "pt-BR-x-rio-janeiro",
       "set": "pt-BR-x-riodejaneiro",
+      "reference_kind": "portal_lupo",
       "n": 1000,
       "per_strict": 0.1721,
       "per_accepted": 0.1318
@@ -36,6 +39,7 @@
     {
       "lect": "pt-BR-x-sao-paulo",
       "set": "pt-BR-x-saopaulo",
+      "reference_kind": "portal_lupo",
       "n": 1000,
       "per_strict": 0.1535,
       "per_accepted": 0.1086
@@ -43,6 +47,7 @@
     {
       "lect": "pt-MZ",
       "set": "pt-MZ-x-maputo",
+      "reference_kind": "portal_lupo",
       "n": 1000,
       "per_strict": 0.1362,
       "per_accepted": null
@@ -50,6 +55,7 @@
     {
       "lect": "pt-PT",
       "set": "pt-PT",
+      "reference_kind": "human",
       "n": 1000,
       "per_strict": 0.0723,
       "per_accepted": 0.0468
@@ -57,6 +63,7 @@
     {
       "lect": "pt-PT-x-lisbon",
       "set": "pt-PT-x-lisboa",
+      "reference_kind": "portal_lupo",
       "n": 1000,
       "per_strict": 0.0659,
       "per_accepted": 0.0386
@@ -64,6 +71,7 @@
     {
       "lect": "pt-TL",
       "set": "pt-TL-x-dili",
+      "reference_kind": "portal_lupo",
       "n": 1000,
       "per_strict": 0.3622,
       "per_accepted": null

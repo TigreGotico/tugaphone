@@ -313,7 +313,8 @@ tools to read. Its keys are:
 - `harness`: the last commit that changed `scripts/benchmark.py`.
 - `gold`: one pin per reference set, the dataset commit and the SHA-256 of the
   dataset file that the fixture sample comes from.
-- `rows`: for each lect, the reference set, the word count `n`, `per_strict`
+- `rows`: for each lect, the reference set, its `reference_kind` (`human` or
+  `portal_lupo`), the word count `n`, `per_strict`
   and `per_accepted`. `per_accepted` is null for a lect with no accepted
   processes.
 
