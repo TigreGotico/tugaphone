@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.27a3](https://github.com/TigreGotico/tugaphone/tree/3.6.27a3) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.27a2...3.6.27a3)
+
+**Merged pull requests:**
+
+- test: drop xfails the o2i-lexicons rows fixed [\#599](https://github.com/TigreGotico/tugaphone/pull/599) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.27a2](https://github.com/TigreGotico/tugaphone/tree/3.6.27a2) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.27a1...3.6.27a2)
@@ -372,15 +380,10 @@
 **Merged pull requests:**
 
 - fix\(benchmark\): harness 3.3, pt-BR nasal glide, nasal onset and unstressed ⟨a⟩ [\#475](https://github.com/TigreGotico/tugaphone/pull/475) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- test: pt-PT exception case alvíxaras [\#474](https://github.com/TigreGotico/tugaphone/pull/474) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.5.4a1](https://github.com/TigreGotico/tugaphone/tree/3.5.4a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.5.3a2...3.5.4a1)
-
-**Merged pull requests:**
-
-- fix\(benchmark\): harness 3.2, comma-joined Infopédia readings, \[ɨ\] glide, strong-R phones [\#472](https://github.com/TigreGotico/tugaphone/pull/472) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.5.3a2](https://github.com/TigreGotico/tugaphone/tree/3.5.3a2) (2026-11-26)
 
