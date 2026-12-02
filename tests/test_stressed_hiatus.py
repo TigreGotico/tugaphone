@@ -33,7 +33,14 @@ HIATUS = [
     ("juízes", "ʒuˈizɨʃ"),
     ("atribuído", "ɐtɾibuˈidu"),
     ("saída", "sɐˈidɐ"),
-    ("baú", "bɐˈu"),
+    pytest.param(
+        "baú", "baˈu",
+        marks=pytest.mark.xfail(
+            strict=True,
+            reason="tugaphone reduces the pretonic a (bɐˈu); Infopédia keeps it "
+            "(baˈu). https://github.com/TigreGotico/tugaphone/issues/586",
+        ),
+    ),
 ]
 
 # Infopédia: ⟨e i⟩ before a stressed ⟨ú⟩ become [j] and the stress moves left.
@@ -45,7 +52,8 @@ GLIDE = [
         "miúdo", "ˈmjudu",
         marks=pytest.mark.xfail(
             strict=True,
-            reason="tugaphone keeps the iú hiatus (miˈudu); Infopédia glides it",
+            reason="tugaphone keeps the iú hiatus (miˈudu); Infopédia glides it. "
+            "https://github.com/TigreGotico/tugaphone/issues/586",
         ),
     ),
 ]
