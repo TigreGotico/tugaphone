@@ -1,0 +1,72 @@
+{
+  "tugaphone": "3.6.27a4",
+  "harness": "38cd9fbfe50e6a7d7a005d3394688cc939cd16d9",
+  "gold": {
+    "pt-AO": "TigreGotico/portuguese-unified-pronunciation-lexicon@23898e1437dc77e84681bb7ce5580a9b3e2d04ba#sha256=0b4d5e86a94762fc9037f6b415f9100647acd5de2fefa3b47f57086233cc2027",
+    "pt-BR": "TigreGotico/portuguese-unified-pronunciation-lexicon@23898e1437dc77e84681bb7ce5580a9b3e2d04ba#sha256=0b4d5e86a94762fc9037f6b415f9100647acd5de2fefa3b47f57086233cc2027",
+    "pt-BR-x-riodejaneiro": "TigreGotico/portuguese-unified-pronunciation-lexicon@23898e1437dc77e84681bb7ce5580a9b3e2d04ba#sha256=0b4d5e86a94762fc9037f6b415f9100647acd5de2fefa3b47f57086233cc2027",
+    "pt-BR-x-saopaulo": "TigreGotico/portuguese-unified-pronunciation-lexicon@23898e1437dc77e84681bb7ce5580a9b3e2d04ba#sha256=0b4d5e86a94762fc9037f6b415f9100647acd5de2fefa3b47f57086233cc2027",
+    "pt-MZ-x-maputo": "TigreGotico/portuguese-unified-pronunciation-lexicon@23898e1437dc77e84681bb7ce5580a9b3e2d04ba#sha256=0b4d5e86a94762fc9037f6b415f9100647acd5de2fefa3b47f57086233cc2027",
+    "pt-PT": "TigreGotico/portuguese-unified-pronunciation-lexicon@23898e1437dc77e84681bb7ce5580a9b3e2d04ba#sha256=0b4d5e86a94762fc9037f6b415f9100647acd5de2fefa3b47f57086233cc2027",
+    "pt-PT-x-lisboa": "TigreGotico/portuguese-unified-pronunciation-lexicon@23898e1437dc77e84681bb7ce5580a9b3e2d04ba#sha256=0b4d5e86a94762fc9037f6b415f9100647acd5de2fefa3b47f57086233cc2027",
+    "pt-TL-x-dili": "TigreGotico/portuguese-unified-pronunciation-lexicon@23898e1437dc77e84681bb7ce5580a9b3e2d04ba#sha256=0b4d5e86a94762fc9037f6b415f9100647acd5de2fefa3b47f57086233cc2027"
+  },
+  "rows": [
+    {
+      "lect": "pt-AO",
+      "set": "pt-AO",
+      "n": 1000,
+      "per_strict": 0.2381,
+      "per_accepted": null
+    },
+    {
+      "lect": "pt-BR",
+      "set": "pt-BR",
+      "n": 993,
+      "per_strict": 0.0968,
+      "per_accepted": 0.0521
+    },
+    {
+      "lect": "pt-BR-x-rio-janeiro",
+      "set": "pt-BR-x-riodejaneiro",
+      "n": 1000,
+      "per_strict": 0.1721,
+      "per_accepted": 0.1318
+    },
+    {
+      "lect": "pt-BR-x-sao-paulo",
+      "set": "pt-BR-x-saopaulo",
+      "n": 1000,
+      "per_strict": 0.1535,
+      "per_accepted": 0.1086
+    },
+    {
+      "lect": "pt-MZ",
+      "set": "pt-MZ-x-maputo",
+      "n": 1000,
+      "per_strict": 0.1362,
+      "per_accepted": null
+    },
+    {
+      "lect": "pt-PT",
+      "set": "pt-PT",
+      "n": 1000,
+      "per_strict": 0.0723,
+      "per_accepted": 0.0468
+    },
+    {
+      "lect": "pt-PT-x-lisbon",
+      "set": "pt-PT-x-lisboa",
+      "n": 1000,
+      "per_strict": 0.0659,
+      "per_accepted": 0.0386
+    },
+    {
+      "lect": "pt-TL",
+      "set": "pt-TL-x-dili",
+      "n": 1000,
+      "per_strict": 0.3622,
+      "per_accepted": null
+    }
+  ]
+}
