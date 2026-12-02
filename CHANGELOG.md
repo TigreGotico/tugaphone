@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.6.26a3](https://github.com/TigreGotico/tugaphone/tree/3.6.26a3) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.26a2...3.6.26a3)
+
+**Merged pull requests:**
+
+- test: strict xfails for default-path loanwords and number gender [\#594](https://github.com/TigreGotico/tugaphone/pull/594) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: revision\(\) names numtag and chronologia [\#588](https://github.com/TigreGotico/tugaphone/pull/588) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- test: the miúdo xfail names its issue [\#587](https://github.com/TigreGotico/tugaphone/pull/587) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.26a2](https://github.com/TigreGotico/tugaphone/tree/3.6.26a2) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.26a1...3.6.26a2)
@@ -369,18 +379,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.5.2a1...3.5.3a1)
 
-**Merged pull requests:**
-
-- test: drop the pt-BR gold rows that the orthography2ipa overlay drops [\#469](https://github.com/TigreGotico/tugaphone/pull/469) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix\(benchmark\): keep a written vowel left of an epenthesis cluster [\#467](https://github.com/TigreGotico/tugaphone/pull/467) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [3.5.2a1](https://github.com/TigreGotico/tugaphone/tree/3.5.2a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.5.1a1...3.5.2a1)
-
-**Merged pull requests:**
-
-- fix: label Portal LUPo references apart from human gold [\#464](https://github.com/TigreGotico/tugaphone/pull/464) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.5.1a1](https://github.com/TigreGotico/tugaphone/tree/3.5.1a1) (2026-11-26)
 
