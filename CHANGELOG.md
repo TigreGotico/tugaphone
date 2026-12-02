@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.27a4](https://github.com/TigreGotico/tugaphone/tree/3.6.27a4) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.27a3...3.6.27a4)
+
+**Merged pull requests:**
+
+- test: cite AO1990 Base IX 7 for antedeem in the -eem hiatus test [\#601](https://github.com/TigreGotico/tugaphone/pull/601) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.27a3](https://github.com/TigreGotico/tugaphone/tree/3.6.27a3) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.27a2...3.6.27a3)
@@ -376,10 +384,6 @@
 ## [3.5.4a2](https://github.com/TigreGotico/tugaphone/tree/3.5.4a2) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.5.4a1...3.5.4a2)
-
-**Merged pull requests:**
-
-- fix\(benchmark\): harness 3.3, pt-BR nasal glide, nasal onset and unstressed ⟨a⟩ [\#475](https://github.com/TigreGotico/tugaphone/pull/475) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.5.4a1](https://github.com/TigreGotico/tugaphone/tree/3.5.4a1) (2026-11-26)
 
