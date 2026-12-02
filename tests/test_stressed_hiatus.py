@@ -9,9 +9,14 @@ and does not decide speech. The stress mark sits on the accented vowel. After
 
 Source: TigreGotico/infopedia-pt-ipa (Infopédia, pt-PT), dataset revision
 e8f7acad51983577baa894b589ca564251aa0979, rows: conteúdo kõˈtjudu,
-peúga ˈpjuɡɐ, miúdo ˈmjudu (glide); saúde sɐˈud(ə), saída sɐˈidɐ, baú baˈu
-(hiatus kept after a). The dataset has no reúne row; ˈʁjunɨ follows the
-conteúdo and peúga pattern.
+peúga ˈpjuɡɐ, miúdo ˈmjudu (glide); saúde sɐˈud(ə), saída sɐˈidɐ (hiatus
+kept after a). The dataset has no reúne row; ˈʁjunɨ follows the conteúdo and
+peúga pattern.
+
+Infopédia reduces the pretonic ⟨a⟩ before a stressed hiatus vowel in país
+pɐˈiʃ, saúde sɐˈud(ə), ataúde ɐtɐˈud(ə), aí ɐˈi, faísca fɐˈiʃkɐ, baía bɐˈiɐ,
+saída sɐˈidɐ and raiz ʀɐˈiʃ. It prints baú baˈu, and tugaphone gives bɐˈu.
+The baú row is not in these tests until a second source settles it.
 
 Unaccented ⟨ui oi⟩ are falling diphthongs and stay one syllable: Infopédia
 reads cuidado [kujˈdadu] and muito [ˈmũj̃tu].
@@ -33,14 +38,6 @@ HIATUS = [
     ("juízes", "ʒuˈizɨʃ"),
     ("atribuído", "ɐtɾibuˈidu"),
     ("saída", "sɐˈidɐ"),
-    pytest.param(
-        "baú", "baˈu",
-        marks=pytest.mark.xfail(
-            strict=True,
-            reason="tugaphone reduces the pretonic a (bɐˈu); Infopédia keeps it "
-            "(baˈu). https://github.com/TigreGotico/tugaphone/issues/586",
-        ),
-    ),
 ]
 
 # Infopédia: ⟨e i⟩ before a stressed ⟨ú⟩ become [j] and the stress moves left.
