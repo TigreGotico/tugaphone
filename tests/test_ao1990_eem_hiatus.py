@@ -2,8 +2,9 @@
 
 Acordo Ortográfico 1990, Base IX, item 7: "Prescinde-se de acento circunflexo nas
 formas verbais paroxítonas que contêm um e tónico/tônico oral fechado em hiato com
-a terminação -em da 3ª pessoa do plural" (creem, deem, leem, veem, ...). antedeem
-is a derivative of deem and is not in the list.
+a terminação -em da 3ª pessoa do plural" (creem, deem, leem, veem, ...). The rule
+names the closed e for every such form, so antedeem (a derivative of deem) reads
+closed [e] like the listed forms; the list is examples.
 """
 import pytest
 
