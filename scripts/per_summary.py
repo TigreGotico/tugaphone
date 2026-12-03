@@ -44,10 +44,10 @@ def harness_commit() -> str:
         cwd=REPO_ROOT, text=True).strip()
 
 
-def build_summary(results: list, harness: str) -> dict:
+def build_summary(results: list, harness: str, version: str) -> dict:
     rows = sorted(results, key=lambda r: r["dialect"])
     return {
-        "tugaphone": __version__,
+        "tugaphone": version,
         "harness": harness,
         "gold": {r["region"]: gold_pin(r["dialect"]) for r in rows},
         "rows": [{"lect": r["dialect"], "set": r["region"],
@@ -71,10 +71,11 @@ def main() -> None:
         results = json.load(fh)
     if args.check:
         with open(SUMMARY_JSON, encoding="utf-8") as fh:
-            harness = json.load(fh)["harness"]
+            committed = json.load(fh)
+        harness, version = committed["harness"], committed["tugaphone"]
     else:
-        harness = harness_commit()
-    text = summary_text(build_summary(results, harness))
+        harness, version = harness_commit(), __version__
+    text = summary_text(build_summary(results, harness, version))
     print(f"{len(results)} results in, {len(json.loads(text)['rows'])} rows out "
           f"({len(DIALECT_TO_REGION)} dialects registered)")
     if args.check:
