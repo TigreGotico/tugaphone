@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.28a1](https://github.com/TigreGotico/tugaphone/tree/3.6.28a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.27a5...3.6.28a1)
+
+**Merged pull requests:**
+
+- fix: per\_summary check reads the measured version from the committed file [\#605](https://github.com/TigreGotico/tugaphone/pull/605) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.27a5](https://github.com/TigreGotico/tugaphone/tree/3.6.27a5) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.27a4...3.6.27a5)
@@ -372,10 +380,6 @@
 ## [3.5.6a1](https://github.com/TigreGotico/tugaphone/tree/3.5.6a1) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.5.5a2...3.5.6a1)
-
-**Merged pull requests:**
-
-- fix\(benchmark\): harness 3.4, pt-BR word-final /R/ is optional [\#482](https://github.com/TigreGotico/tugaphone/pull/482) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.5.5a2](https://github.com/TigreGotico/tugaphone/tree/3.5.5a2) (2026-11-27)
 
