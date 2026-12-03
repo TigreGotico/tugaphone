@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.27a5](https://github.com/TigreGotico/tugaphone/tree/3.6.27a5) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.27a4...3.6.27a5)
+
+**Merged pull requests:**
+
+- feat: per\_summary.json lists strict and accepted PER per lect [\#603](https://github.com/TigreGotico/tugaphone/pull/603) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.27a4](https://github.com/TigreGotico/tugaphone/tree/3.6.27a4) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.27a3...3.6.27a4)
@@ -372,10 +380,6 @@
 ## [3.5.5a2](https://github.com/TigreGotico/tugaphone/tree/3.5.5a2) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.5.5a1...3.5.5a2)
-
-**Merged pull requests:**
-
-- docs: test the generated scoreboard page, Portuguese-only scope line [\#478](https://github.com/TigreGotico/tugaphone/pull/478) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.5.5a1](https://github.com/TigreGotico/tugaphone/tree/3.5.5a1) (2026-11-27)
 
