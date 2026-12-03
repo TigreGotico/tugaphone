@@ -13,7 +13,8 @@ def test_summary_matches_results():
         results = json.load(fh)
     with open(per_summary.SUMMARY_JSON, encoding="utf-8") as fh:
         committed = json.load(fh)
-    assert committed == per_summary.build_summary(results, committed["harness"])
+    assert committed == per_summary.build_summary(
+        results, committed["harness"], committed["tugaphone"])
 
 
 def test_every_row_has_a_pinned_set():
