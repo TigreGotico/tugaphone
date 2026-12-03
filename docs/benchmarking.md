@@ -1,9 +1,9 @@
 # Benchmarking
 <!-- agent-hint
 covers: how tugaphone measures accuracy and which scripts run each benchmark
-source: scripts/tts_gold_benchmark.py, scripts/pt_br_gold_benchmark.py, scripts/benchmark.py, scripts/check_benchmark_regression.py
+source: scripts/tts_gold_benchmark.py, scripts/pt_br_gold_benchmark.py, scripts/benchmark.py, scripts/check_benchmark_regression.py, scripts/per_summary.py
 generated: no
-verify: for s in tts_gold_benchmark pt_br_gold_benchmark benchmark check_benchmark_regression; do test -f scripts/$s.py || exit 1; done; grep -oE -- '--[a-z][a-z-]+' docs/benchmarking.md | sort -u | while read f; do grep -q -- "$f" scripts/*.py || { echo "unknown flag $f"; exit 1; }; done
+verify: python scripts/per_summary.py --check || exit 1; for s in tts_gold_benchmark pt_br_gold_benchmark benchmark check_benchmark_regression per_summary; do test -f scripts/$s.py || exit 1; done; grep -oE -- '--[a-z][a-z-]+' docs/benchmarking.md | sort -u | while read f; do grep -q -- "$f" scripts/*.py || { echo "unknown flag $f"; exit 1; }; done
 see: scoreboard.md, architecture.md
 -->
 
@@ -303,6 +303,31 @@ and hypothesis `ˈsajdɐ` is a miss: the hiatus became a diphthong and the stres
 moved to `a`. Counting nuclei from the end of the word would call it a hit.
 `texto` with reference `ˈtɐjʃtu` and hypothesis `ˈtɐʃtu` is a hit: the lost glide is
 a segment error, and PER already counts it.
+
+## PER summary file
+
+`benchmarks/per_summary.json` lists the rules-only PER of every lect for other
+tools to read. Its keys are:
+
+- `tugaphone`: the package version.
+- `harness`: the last commit that changed `scripts/benchmark.py`.
+- `gold`: one pin per reference set, the dataset commit and the SHA-256 of the
+  dataset file that the fixture sample comes from.
+- `rows`: for each lect, the reference set, its `reference_kind` (`human` or
+  `portal_lupo`), the word count `n`, `per_strict`
+  and `per_accepted`. `per_accepted` is null for a lect with no accepted
+  processes.
+
+`scripts/per_summary.py` derives the file from `benchmarks/results.json` and
+the fixture headers. It types no number. After `scripts/benchmark.py`, run
+`scripts/per_summary.py` and commit both files. `--check` fails when the
+committed file differs from the derivation, and `tests/test_per_summary.py`
+runs the same comparison.
+
+```bash
+python scripts/per_summary.py
+python scripts/per_summary.py --check
+```
 
 ## Regression gate
 
