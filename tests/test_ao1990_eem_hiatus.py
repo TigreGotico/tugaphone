@@ -10,8 +10,9 @@ import pytest
 
 from tugaphone import phonemize
 
-XFAIL = pytest.mark.xfail(strict=True, raises=AssertionError,
-                          reason="issue 593: unmarked -eem reads open [ɛ], circumflex reads closed [e]")
+XFAIL = pytest.mark.xfail(strict=False, raises=AssertionError,
+                          reason="issue 593: unmarked -eem reads open [ɛ], circumflex reads closed [e]. "
+                          "passes from the orthography2ipa #2947 alpha")
 
 PAIRS = ["deem dêem", "leem lêem", "veem vêem", "creem crêem", "antedeem antedêem"]
 
