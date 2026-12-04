@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.29a1](https://github.com/TigreGotico/tugaphone/tree/3.6.29a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.28a1...3.6.29a1)
+
+**Merged pull requests:**
+
+- fix: time with a written horas reads both units, as text2spoken 0.0.2a253 does [\#607](https://github.com/TigreGotico/tugaphone/pull/607) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.28a1](https://github.com/TigreGotico/tugaphone/tree/3.6.28a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.27a5...3.6.28a1)
@@ -372,10 +380,6 @@
 ## [3.5.7a1](https://github.com/TigreGotico/tugaphone/tree/3.5.7a1) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.5.6a1...3.5.7a1)
-
-**Merged pull requests:**
-
-- fix\(benchmark\): harness 3.5, pt-BR coda /S/ and a written final ⟨r⟩ [\#483](https://github.com/TigreGotico/tugaphone/pull/483) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.5.6a1](https://github.com/TigreGotico/tugaphone/tree/3.5.6a1) (2026-11-27)
 
