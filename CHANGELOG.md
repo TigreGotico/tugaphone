@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.29a2](https://github.com/TigreGotico/tugaphone/tree/3.6.29a2) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.29a1...3.6.29a2)
+
+**Merged pull requests:**
+
+- test: accept the orthography2ipa glide and -eem readings [\#609](https://github.com/TigreGotico/tugaphone/pull/609) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.29a1](https://github.com/TigreGotico/tugaphone/tree/3.6.29a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.28a1...3.6.29a1)
@@ -372,10 +380,6 @@
 ## [3.6.0a1](https://github.com/TigreGotico/tugaphone/tree/3.6.0a1) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.5.7a1...3.6.0a1)
-
-**Merged pull requests:**
-
-- feat\(benchmark\): harness 3.6, ledger of the edits each accepted process absorbs [\#485](https://github.com/TigreGotico/tugaphone/pull/485) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.5.7a1](https://github.com/TigreGotico/tugaphone/tree/3.5.7a1) (2026-11-27)
 
