@@ -45,14 +45,7 @@ GLIDE = [
     ("reúne", "ˈʁjunɨ"),
     ("conteúdo", "kõˈtjudu"),
     ("peúga", "ˈpjuɡɐ"),
-    pytest.param(
-        "miúdo", "ˈmjudu",
-        marks=pytest.mark.xfail(
-            strict=True,
-            reason="tugaphone keeps the iú hiatus (miˈudu); Infopédia glides it. "
-            "https://github.com/TigreGotico/tugaphone/issues/586",
-        ),
-    ),
+    ("miúdo", "ˈmjudu"),
 ]
 
 
