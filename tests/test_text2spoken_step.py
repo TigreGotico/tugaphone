@@ -52,9 +52,11 @@ FORMS = [
     ("pt-PT", "Fecha às 21:00 hoje.", "Fecha às vinte e uma horas hoje."),
     ("pt-BR", "Chego às 2h.", "Chego às duas horas."),
     # clock time with a full stop after "às", t2s pt-800, pt-801, pt-804 and
-    # pt-810 at 0.0.2a114 (Ciberdúvidas 14648: "Há quem prefira a notação 17.30 h")
-    ("pt-PT", "Chego às 10.30 horas.", "Chego às dez e trinta horas."),
-    ("pt-BR", "Chego às 16.30 horas.", "Chego às dezesseis e trinta horas."),
+    # pt-810 at 0.0.2a114 (Ciberdúvidas 14648: "Há quem prefira a notação 17.30 h").
+    # A written "horas" after the minutes reads both units, text2spoken 0.0.2a253
+    # (Ciberdúvidas 30030: "23:30 («vinte e três horas e trinta minutos»)")
+    ("pt-PT", "Chego às 10.30 horas.", "Chego às dez horas e trinta minutos."),
+    ("pt-BR", "Chego às 16.30 horas.", "Chego às dezesseis horas e trinta minutos."),
     ("pt-PT", "O comboio parte às 9.30h.", "O comboio parte às nove horas e trinta minutos."),
     ("pt-PT", "O bar fecha às 24.00.", "O bar fecha à meia-noite."),
     # year before a comma, t2s pt-856 and pt-857 at 0.0.2a113 (Ciberdúvidas
