@@ -32,9 +32,8 @@ from pathlib import Path
 
 from tugalex import TugaLexicon
 
-from tugaphone.number_utils import (  # noqa: F401  (also public from this module)
-    UNIT_NAMES, _SIGNED_NUMBER, expand_clock_times, is_number_word,
-    normalize_number_separators, read_multiplication_signs, read_numbers,
+from tugaphone.number_utils import (
+    UNIT_NAMES, _SIGNED_NUMBER, expand_clock_times, normalize_number_separators, read_numbers,
     separate_unit_symbols, split_number_ranges, text2spoken_reading, warn_unread_digits)
 
 _DATA = Path(__file__).parent / "data"
