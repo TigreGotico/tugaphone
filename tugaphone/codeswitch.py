@@ -97,14 +97,14 @@ _PT_GRAVE_SUFFIXES = ("mente", "zinho", "zinha", "zinhos", "zinhas",
                       "zito", "zita", "zitos", "zitas", "zeiro", "zada",
                       "zona", "zorro", "zudo", "zal")
 
-#: English orthographic digraphs absent from native Portuguese spelling.
-#: Deliberately excludes sequences that occur natively in Portuguese — ``nh``
-#: ``lh`` (native digraphs), ``oo`` (``voo``, ``coordenar``) — so the signal
-#: never fires on a Portuguese word.
 #: Portuguese diacritics. English spelling has none of them, so a token that
 #: carries one never takes the English path ("karaokê").
 _PT_DIACRITICS = set("ãõçâêôáéíóúàò")
 
+#: English orthographic digraphs absent from native Portuguese spelling.
+#: Deliberately excludes sequences that occur natively in Portuguese — ``nh``
+#: ``lh`` (native digraphs), ``oo`` (``voo``, ``coordenar``) — so the signal
+#: never fires on a Portuguese word.
 _ENGLISH_DIGRAPHS = ("th", "sh", "wh", "ck", "gh", "ght", "ph", "ww", "yy")
 
 # Portuguese is the matrix language, so it wins every homograph: a token that is

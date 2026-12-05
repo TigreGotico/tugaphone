@@ -5,14 +5,12 @@ tugaphone phonemizes by driving the shared orthography2ipa candidate lattice
 orthography2ipa deliberately does not own. Dialect selection *is* the choice of
 orthography2ipa lect spec: every ``pt-*`` variety ships an engine spec whose
 grapheme table, ``allophone_rules`` and ``sandhi_rules`` encode that variety's
-phonology, so the dialect phenomena that were once re-implemented as post-hoc
-string edits (betacism, Porto rising diphthongs, Madeiran ``/l/``
-palatalisation, Azorean ``/u/`` fronting, coda-sibilant sandhi, …) are produced
-by the lattice itself.
+phonology, so the lattice itself produces the dialect phenomena (betacism, Porto
+rising diphthongs, Madeiran ``/l/`` palatalisation, Azorean ``/u/`` fronting,
+coda-sibilant sandhi, …).
 
 What tugaphone adds sits in the stages orthography2ipa leaves to the caller,
-wired through orthography2ipa's own extension points rather than bolted on after
-the fact:
+wired through orthography2ipa's own extension points:
 
 * **expansion** — the spelling step (:mod:`desacordo_ortografico`), orthographic
   rewrites (:mod:`tugaphone.text_normalization`) and text2spoken, which reads

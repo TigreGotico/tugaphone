@@ -128,7 +128,7 @@ def respell_word(
     cur = lower
     best_d = _levenshtein(phonemize(cur, base_lect), target_ipa)
     if best_d == 0:
-        return word  # base already says it — leave spelling untouched
+        return word
     improved = True
     while improved:
         improved = False
