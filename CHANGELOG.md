@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.7.1a1](https://github.com/TigreGotico/tugaphone/tree/3.7.1a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.7.0a1...3.7.1a1)
+
+**Merged pull requests:**
+
+- fix: benchmark results record the versions that made them [\#624](https://github.com/TigreGotico/tugaphone/pull/624) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.7.0a1](https://github.com/TigreGotico/tugaphone/tree/3.7.0a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.30a2...3.7.0a1)
@@ -380,10 +388,6 @@
 ## [3.6.0a5](https://github.com/TigreGotico/tugaphone/tree/3.6.0a5) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.0a4...3.6.0a5)
-
-**Merged pull requests:**
-
-- test: the lect survives an unnamed subtag after linguatag\#69 [\#495](https://github.com/TigreGotico/tugaphone/pull/495) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.0a4](https://github.com/TigreGotico/tugaphone/tree/3.6.0a4) (2026-11-27)
 
