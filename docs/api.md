@@ -1,7 +1,7 @@
 # API Reference
 <!-- agent-hint
 covers: the public classes and functions of tugaphone with their signatures and defaults
-source: tugaphone/__init__.py, tugaphone/accent.py, tugaphone/registry.py, tugaphone/number_utils.py
+source: tugaphone/__init__.py, tugaphone/accent.py, tugaphone/inventory.py, tugaphone/registry.py, tugaphone/number_utils.py
 generated: no
 verify: .venv/bin/python scripts/check_docs_examples.py docs/api.md
 see: quickstart.md, architecture.md
@@ -209,6 +209,46 @@ import tugaphone
 
 revision = tugaphone.revision("pt-PT")
 print(revision.split(";")[0].split("==")[0])   # tugaphone
+```
+
+## `tugaphone.inventory`
+
+```text
+inventory(lect: str) -> frozenset[str]
+phones(lect: str) -> frozenset[str]
+marks(lect: str) -> frozenset[str]
+```
+
+`inventory` returns every Unicode code point that `phonemize(text, lect)` can
+write with `contact="none"`. A voice trainer uses it to make the symbol table of
+a lect before training. Input punctuation that passes through unchanged is not
+in the set. The set holds code points, not grapheme clusters: the combining
+tilde U+0303 and the tie bar U+0361 are items of their own.
+
+`phones` and `marks` divide the set into two parts that do not overlap. A mark
+is a sign that the engine writes between or across segments: a stress mark, the
+word space, the syllable dot, the linking tie or a tie bar. Every other code
+point is a phone. An alias takes the set of its lect. An unknown code gives a
+warning and takes the `resolve_lect` fallback, as `phonemize` does.
+
+`scripts/build_inventory.py` writes the sets to `tugaphone/data/inventory.json`.
+For each lect, it reads the code points of
+`orthography2ipa.emission_inventory` for the lect spec and the packaged lexicon,
+and adds the stress marks and the word space. The output is NFC, so the set also
+holds the one code point that NFC makes of a base and a combining mark of the
+set: a nasal vowel is `õ` where Unicode has one code point, else a base and
+U+0303 (`ɐ̃`). `--check` compares the build with
+the committed file.
+
+```python
+import tugaphone
+
+print(len(tugaphone.inventory("pt-PT")), len(tugaphone.phones("pt-PT")), len(tugaphone.marks("pt-PT")))
+# 53 50 3
+print(len(tugaphone.inventory("pt-BR")), len(tugaphone.phones("pt-BR")), len(tugaphone.marks("pt-BR")))
+# 54 50 4
+print(sorted(tugaphone.marks("pt-BR")))
+# [' ', 'ˈ', 'ˌ', '͡']
 ```
 
 ## `tugaphone.registry`

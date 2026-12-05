@@ -14,6 +14,7 @@ from tugaphone.version import __version__
 from tugaphone.lattice_core import phonemize, pipeline
 from tugaphone.registry import is_supported, list_dialects, resolve_lect
 from tugaphone.content_revision import revision
+from tugaphone.inventory import inventory, marks, phones
 from tugaphone.accent import (
     force_accent,
     respell,
@@ -84,6 +85,9 @@ __all__ = [
     "DEFAULT_RESPELL_RULES",
     "pipeline",
     "revision",
+    "inventory",
+    "phones",
+    "marks",
     "__version__",
 ]
 

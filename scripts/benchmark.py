@@ -112,6 +112,10 @@ _JOINERS = "·.|‿͜͡"
 #: become their tied forms; stress marks, syllable dots, joiners and spaces go;
 #: a segment is one base symbol with its combining marks and modifier letters,
 #: and a tie bar joins the next base into the same segment (t͡ʃ is one segment).
+#: The ligatures are withdrawn IPA symbols for the tied affricates: "the
+#: ligatured affricate symbols—previously used in the inkprint IPA, but now
+#: withdrawn in favor of non-ligatured affricates consisting of two glyphs"
+#: (Englebretson (ed.), IPA Braille, ICEB, p. 31).
 _LIGATURES = (("ʧ", "t͡ʃ"), ("ʤ", "d͡ʒ"), ("ʦ", "t͡s"), ("ʣ", "d͡z"))
 _SEG_TIES = "\u0361\u035c"
 _SEG_MODIFIERS = "ʰʲʷˠˤːˑ"
@@ -125,9 +129,12 @@ _SEG_DROP = "ˈˌ.·|‿'"
 #: necessary"). ⟨ⁿ⟩ is the transitional nasal before a stop: /N/ "also surfaces
 #: as a reduced nasal taking the place of articulation of a following,
 #: non-fricative sound" (Barbosa & Albano 2004: 229). It is a real phone, and
-#: the fold is a notation choice: the board does not write it, and 23 pt-BR
-#: gold rows do. Wiktionary writes an optional segment in parentheses
-#: (baˈʁe(j)ɾɐs); the fold keeps the segment. No source states that meaning.
+#: the fold is a notation choice with no source: the board does not write it,
+#: and 23 pt-BR gold rows do. Wiktionary writes an optional segment in
+#: parentheses (baˈʁe(j)ɾɐs); the fold keeps the segment. English Wiktionary,
+#: "Appendix:Portuguese pronunciation", section "Dropped and intrusive
+#: phonemes", gives "parentheses" as the standard treatment, with the row "sou
+#: → /ˈso(w)/"; no sentence there defines the parentheses.
 #: The unfolded PER (``per_unfolded``) scores with none of these folds.
 _NOTATION = (("ã", "ɐ̃"), ("tʃ", "t͡ʃ"), ("dʒ", "d͡ʒ"),
              ("ⁿ", ""), ("(", ""), (")", ""))
