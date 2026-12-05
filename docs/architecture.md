@@ -45,7 +45,7 @@ from orthography2ipa itself:
 
 The spelling step (`tugaphone.lattice_core.normalize_spelling`) rewrites old
 spellings in the AO1990 spelling of the lect (*pharmacia* → *farmácia*). Then
-orthographic rewrites (`tugaphone.text_normalization.normalize_orthography`:
+orthographic rewrites (`tugaphone.text_normalization.normalize_text`:
 abbreviations, acronyms, letter-digit codes, the multiplication sign), the
 reading of numbers, dates, clock times, money, measures and Roman numerals by
 text2spoken (`tugaphone.number_utils.normalize_numbers`) and sense-based

@@ -24,11 +24,17 @@ from pathlib import Path
 import pytest
 
 import tugaphone
-from tugaphone.text_normalization import expand_abbreviations, normalize_orthography, normalize_text
+from tugaphone.text_normalization import (expand_abbreviations, expand_acronyms,
+                                          expand_regnal_numerals, normalize_text)
 
 
 DATA = Path(tugaphone.__file__).parent / "data"
 ROMAN_RUN = re.compile(r"\b[IVXLCDM]+\b")
+
+
+def rewrite_words(text: str) -> str:
+    """The abbreviation, Roman numeral and acronym rewrites, with no number reader."""
+    return expand_acronyms(expand_regnal_numerals(expand_abbreviations(text)))
 
 
 def read(text: str, lang: str = "pt-PT") -> str:
@@ -102,7 +108,7 @@ class TestUnchanged:
         "eu vi X", "Vi o filme", "a Sala V", "o Anexo I",
     ])
     def test_not_a_numeral(self, text):
-        written = normalize_orthography(text)
+        written = rewrite_words(text)
         assert ROMAN_RUN.findall(read(text)) == ROMAN_RUN.findall(written)
 
     @pytest.mark.parametrize("text", ["220 V", "2 L"])
@@ -143,7 +149,7 @@ class TestGivenNameGender:
     ("ELE IA SAIR", "ELE IA SAIR"),
 ])
 def test_acronyms_that_spell_a_word(text, expected):
-    assert normalize_orthography(text) == expected
+    assert rewrite_words(text) == expected
 
     def test_letter_expressions_are_word_and_capital(self):
         data = json.loads((DATA / "letter_expressions.json").read_text(encoding="utf-8"))

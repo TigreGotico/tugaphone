@@ -158,22 +158,6 @@ def split_number_ranges(text: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# European number separators: "." groups thousands and is dropped;
-# "," is the decimal mark, read "vírgula". Both only between two digits, so
-# sentence-final periods, list commas and ordinal marks ("3.º") are unaffected.
-# text2spoken reads both, so normalize_numbers does not run this rewrite.
-# ---------------------------------------------------------------------------
-_THOUSANDS_DOT = re.compile(r"(?<=\d)\.(?=\d)")
-_DECIMAL_COMMA = re.compile(r"(?<=\d),(?=\d)")
-
-
-def normalize_number_separators(text: str) -> str:
-    """"92.073" -> "92073"; "10,4" -> "10 vírgula 4"."""
-    text = _THOUSANDS_DOT.sub("", text)
-    return _DECIMAL_COMMA.sub(" vírgula ", text)
-
-
-# ---------------------------------------------------------------------------
 # Unit symbols. The SI writes a space between a number and its unit symbol
 # (SI brochure, Inmetro/IPQ 2021, §5.4.3) and between a number and "%"
 # (same brochure, p. 28). Text often glues them ("7kg", "20%") or puts the
@@ -189,31 +173,16 @@ _SYMBOLS = "|".join(re.escape(s) for s in
                     sorted(UNIT_NAMES, key=len, reverse=True))
 _GLUED_UNIT = re.compile(rf"(?<![\w.,])({_NUMBER})({_SYMBOLS})(?![\w/²³])")
 _EURO_FIRST = re.compile(rf"€ ?({_NUMBER})(?!\w)")
-# "2,50 €" is read "dois euros e cinquenta cêntimos" (Ciberdúvidas 25561:
-# "cinquenta euros e trinta cêntimos"). Only one or two decimals are cents.
-_EURO_CENTS = re.compile(r"(?<![\w.,])(\d+(?:\.\d{3})*),(\d{1,2}) €")
 # A "x" or "×" between two numbers is multiplication, read "vezes": "dois
 # vezes dois são quatro" (Priberam DLPO, "vezes"). Hex literals ("0x1F")
 # and words ("o x da questão") have a letter on one side and are untouched.
 _TIMES = re.compile(r"(?<![\w.,])(\d+(?:,\d+)?) ?[x×] ?(?=\d+(?:,\d+)?(?:[x×]\d|(?!\w)))")
 
 
-def _euro_cents_repl(match: "re.Match[str]") -> str:
-    euros, cents = match.group(1), int(match.group(2).ljust(2, "0"))
-    if cents == 0:
-        return f"{euros} €"
-    cents_text = f"{cents} cêntimo" if cents == 1 else f"{cents} cêntimos"
-    if int(euros.replace(".", "")) == 0:
-        return cents_text
-    return f"{euros} € e {cents_text}"
-
-
 def separate_unit_symbols(text: str) -> str:
-    """"7kg" -> "7 kg"; "20%" -> "20 %"; "€20" -> "20 €";
-    "2,50 €" -> "2 € e 50 cêntimos"; "15x8" -> "15 vezes 8"."""
+    """"7kg" -> "7 kg"; "20%" -> "20 %"; "€20" -> "20 €"; "15x8" -> "15 vezes 8"."""
     text = _GLUED_UNIT.sub(r"\1 \2", text)
     text = _EURO_FIRST.sub(r"\1 €", text)
-    text = _EURO_CENTS.sub(_euro_cents_repl, text)
     while True:
         expanded = _TIMES.sub(r"\1 vezes ", text)
         if expanded == text:
@@ -474,16 +443,13 @@ def _say_label_digits(digits: str, lang: str) -> str:
 
 def read_dot_numbers(text: str, lang: str) -> str:
     """"secção 3.2" -> "secção três ponto dois"; "das 4.25 por cento" -> "das 4,25 por cento"."""
-    def say(digits):
-        return _say_label_digits(digits, lang)
-
     def read(m):
         whole, part = m.groups()
         if len(part) == 3:
             return m.group()
         if _CLOCK_WORD_BEFORE.search(text, max(0, m.start() - 16), m.start()):
             return f"{whole},{part}"
-        return f"{say(whole)} ponto {say(part)}"
+        return f"{_say_label_digits(whole, lang)} ponto {_say_label_digits(part, lang)}"
     return _DOT_NUMBER.sub(read, text)
 
 

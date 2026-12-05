@@ -97,13 +97,6 @@ DEFAULT_RESPELL_RULES: Tuple[RespellRule, ...] = (
 )
 
 
-def _restore_case(original: str, respelled: str) -> str:
-    """Re-apply the original word's leading capital to the respelling."""
-    if original[:1].isupper() and respelled:
-        return respelled[:1].upper() + respelled[1:]
-    return respelled
-
-
 def respell_word(
     word: str,
     target_lect: str,
@@ -128,7 +121,7 @@ def respell_word(
     cur = lower
     best_d = _levenshtein(phonemize(cur, base_lect), target_ipa)
     if best_d == 0:
-        return word  # base already says it — leave spelling untouched
+        return word
     improved = True
     while improved:
         improved = False
@@ -145,7 +138,7 @@ def respell_word(
             cur, improved = candidate, True
     if cur == lower:
         return word
-    return _restore_case(word, cur)
+    return cur[:1].upper() + cur[1:] if word[:1].isupper() else cur
 
 
 def respell(

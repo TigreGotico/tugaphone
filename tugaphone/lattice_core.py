@@ -5,14 +5,12 @@ tugaphone phonemizes by driving the shared orthography2ipa candidate lattice
 orthography2ipa deliberately does not own. Dialect selection *is* the choice of
 orthography2ipa lect spec: every ``pt-*`` variety ships an engine spec whose
 grapheme table, ``allophone_rules`` and ``sandhi_rules`` encode that variety's
-phonology, so the dialect phenomena that were once re-implemented as post-hoc
-string edits (betacism, Porto rising diphthongs, Madeiran ``/l/``
-palatalisation, Azorean ``/u/`` fronting, coda-sibilant sandhi, …) are produced
-by the lattice itself.
+phonology, so the lattice itself produces the dialect phenomena (betacism, Porto
+rising diphthongs, Madeiran ``/l/`` palatalisation, Azorean ``/u/`` fronting,
+coda-sibilant sandhi, …).
 
 What tugaphone adds sits in the stages orthography2ipa leaves to the caller,
-wired through orthography2ipa's own extension points rather than bolted on after
-the fact:
+wired through orthography2ipa's own extension points:
 
 * **expansion** — the spelling step (:mod:`desacordo_ortografico`), orthographic
   rewrites (:mod:`tugaphone.text_normalization`) and text2spoken, which reads
@@ -193,12 +191,6 @@ def engine(lect: str) -> G2P:
     return G2P(lect, pipeline=pipeline(lect))
 
 
-def _validate_contact(contact: str) -> None:
-    if contact not in _VALID_CONTACT:
-        raise ValueError(
-            f"unknown contact {contact!r}; expected one of {_VALID_CONTACT}")
-
-
 def phonemize(text: str, lang: str = "pt-PT", contact: str = "none") -> str:
     """Phonemize ``text`` for ``lang`` through the orthography2ipa lattice.
 
@@ -209,7 +201,8 @@ def phonemize(text: str, lang: str = "pt-PT", contact: str = "none") -> str:
     Any other ``contact`` raises ``ValueError``. Returns space-separated IPA per
     word, with ``ˈ`` before each stressed syllable.
     """
-    _validate_contact(contact)
+    if contact not in _VALID_CONTACT:
+        raise ValueError(f"unknown contact {contact!r}; expected one of {_VALID_CONTACT}")
     lect = resolve_lect(lang)
     if contact == "none":
         return engine(lect).transcribe(text)

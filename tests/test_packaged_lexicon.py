@@ -7,8 +7,7 @@ import textwrap
 
 import o2i_lexicons
 import pytest
-from orthography2ipa import G2P, clear_lexicons, register_lexicon
-from orthography2ipa import parse_lexicon_text
+from orthography2ipa import G2P, Pipeline, load_lexicon, parse_lexicon_text
 
 from tugaphone import lattice_core, list_dialects, phonemize
 
@@ -85,17 +84,15 @@ def test_every_other_lect_holds_an_empty_lexicon(lect):
     assert lattice_core.engine(lect).pipeline.lexicon == {}
 
 
-@pytest.mark.filterwarnings("ignore::DeprecationWarning")
-def test_a_process_wide_lexicon_does_not_reach_a_lect_without_one(tmp_path):
+def test_a_lexicon_of_another_engine_does_not_reach_a_lect_without_one(tmp_path):
     source = tmp_path / "pt-AO.tsv"
     source.write_text("gato\tˈzzz\n", encoding="utf-8")
-    register_lexicon("pt-AO", str(source))
+    own = G2P("pt-AO", pipeline=Pipeline(lexicon=load_lexicon(source)))
+    assert own.transcribe_word("gato") == "ˈzzz"
+    lattice_core.clear_caches()
     try:
-        assert G2P("pt-AO").transcribe_word("gato") == "ˈzzz"
-        lattice_core.clear_caches()
         assert phonemize("gato", "pt-AO") != "ˈzzz"
     finally:
-        clear_lexicons()
         lattice_core.clear_caches()
 
 
