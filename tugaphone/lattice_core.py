@@ -191,12 +191,6 @@ def engine(lect: str) -> G2P:
     return G2P(lect, pipeline=pipeline(lect))
 
 
-def _validate_contact(contact: str) -> None:
-    if contact not in _VALID_CONTACT:
-        raise ValueError(
-            f"unknown contact {contact!r}; expected one of {_VALID_CONTACT}")
-
-
 def phonemize(text: str, lang: str = "pt-PT", contact: str = "none") -> str:
     """Phonemize ``text`` for ``lang`` through the orthography2ipa lattice.
 
@@ -207,7 +201,8 @@ def phonemize(text: str, lang: str = "pt-PT", contact: str = "none") -> str:
     Any other ``contact`` raises ``ValueError``. Returns space-separated IPA per
     word, with ``ˈ`` before each stressed syllable.
     """
-    _validate_contact(contact)
+    if contact not in _VALID_CONTACT:
+        raise ValueError(f"unknown contact {contact!r}; expected one of {_VALID_CONTACT}")
     lect = resolve_lect(lang)
     if contact == "none":
         return engine(lect).transcribe(text)
