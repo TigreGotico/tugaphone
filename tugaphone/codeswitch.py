@@ -297,17 +297,18 @@ _NATIVIZE_ENGLISH = {
 }
 
 
-def _nativize(ipa: str, english: bool = False) -> str:
-    """Project a contact-language IPA string onto the Portuguese inventory.
+#: Each projection table as (source, target) pairs, longest source first.
+_NATIVIZE_PAIRS = {english: sorted(table.items(), key=lambda pair: len(pair[0]), reverse=True)
+                   for english, table in ((False, _NATIVIZE_ROMANCE), (True, _NATIVIZE_ENGLISH))}
 
-    ``english`` selects the English projection table; otherwise the Romance
-    (Spanish/French) table is used.
-    """
-    table = _NATIVIZE_ENGLISH if english else _NATIVIZE_ROMANCE
+
+def _nativize(ipa: str, english: bool = False) -> str:
+    """Project a contact-language IPA string onto the Portuguese inventory,
+    with the English table or the Romance (Spanish/French) table."""
     for d in _DROP:
         ipa = ipa.replace(d, "")
-    for src in sorted(table, key=len, reverse=True):
-        ipa = ipa.replace(src, table[src])
+    for src, dst in _NATIVIZE_PAIRS[english]:
+        ipa = ipa.replace(src, dst)
     return ipa
 
 
