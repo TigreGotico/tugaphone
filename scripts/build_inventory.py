@@ -3,11 +3,14 @@
 For each lect of ``tugaphone.list_dialects()``, the set is the code points of
 ``orthography2ipa.emission_inventory`` for the lect spec with the lexicon of
 ``tugaphone.pipeline(lect)``, plus the stress marks and the word space that
-the engine writes. ``--check`` compares the result with the committed file.
+the engine writes. The engine output is NFC, so the set also holds the one
+code point that NFC makes of a base and a combining mark of the set (y and the
+tilde give U+1EF9). ``--check`` compares the result with the committed file.
 """
 import argparse
 import json
 import sys
+import unicodedata
 import warnings
 from pathlib import Path
 
@@ -27,6 +30,9 @@ def build() -> dict:
         lexicon = pipeline(lect).lexicon
         emissions = emission_inventory(get(lect), lexicon=lexicon)
         points = set("".join(emissions)) | set(STRESS_MARKS) | {" "}
+        combining = [c for c in points if unicodedata.combining(c)]
+        joined = (unicodedata.normalize("NFC", base + mark) for base in points for mark in combining)
+        points |= {c for c in joined if len(c) == 1}
         data[lect] = {"phones": sorted(points - MARKS), "marks": sorted(points & MARKS)}
         print(f"{lect}: {len(lexicon)} lexicon words, {len(emissions)} emissions in, "
               f"{len(points)} code points out", file=sys.stderr)

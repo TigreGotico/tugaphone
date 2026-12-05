@@ -54,6 +54,12 @@ def test_combining_marks_are_own_code_points():
     assert "͡" in tugaphone.marks("pt-BR")
 
 
+def test_tilde_joined_to_its_base_is_in_the_set():
+    out = tugaphone.phonemize("juntos", "pt-PT-x-algarve")
+    assert "ỹ" in out
+    assert set(out) <= tugaphone.inventory("pt-PT-x-algarve")
+
+
 def test_alias_takes_its_lect():
     assert tugaphone.inventory("pt-BR-x-sao-paulo") == tugaphone.inventory("pt-BR-x-sp")
 

@@ -234,16 +234,19 @@ warning and takes the `resolve_lect` fallback, as `phonemize` does.
 `scripts/build_inventory.py` writes the sets to `tugaphone/data/inventory.json`.
 For each lect, it reads the code points of
 `orthography2ipa.emission_inventory` for the lect spec and the packaged lexicon,
-and adds the stress marks and the word space. `--check` compares the build with
+and adds the stress marks and the word space. The output is NFC, so the set also
+holds the one code point that NFC makes of a base and a combining mark of the
+set: a nasal vowel is `õ` where Unicode has one code point, else a base and
+U+0303 (`ɐ̃`). `--check` compares the build with
 the committed file.
 
 ```python
 import tugaphone
 
 print(len(tugaphone.inventory("pt-PT")), len(tugaphone.phones("pt-PT")), len(tugaphone.marks("pt-PT")))
-# 50 47 3
+# 53 50 3
 print(len(tugaphone.inventory("pt-BR")), len(tugaphone.phones("pt-BR")), len(tugaphone.marks("pt-BR")))
-# 51 47 4
+# 54 50 4
 print(sorted(tugaphone.marks("pt-BR")))
 # [' ', 'ˈ', 'ˌ', '͡']
 ```

@@ -30,7 +30,9 @@ def marks(lect: str) -> frozenset:
 def inventory(lect: str) -> frozenset:
     """Every code point that ``phonemize(text, lect)`` writes with ``contact="none"``.
 
-    Input punctuation that passes through unchanged is not in the set. An alias
+    Input punctuation that passes through unchanged is not in the set. The code
+    points are those of the output string, which is NFC: a nasal vowel is one
+    code point where Unicode has one (õ), else a base and U+0303 (ɐ̃). An alias
     takes the set of its lect, and an unknown code warns and takes the
     ``resolve_lect`` fallback, as ``phonemize`` does.
     """
