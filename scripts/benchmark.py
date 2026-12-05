@@ -35,6 +35,7 @@ from __future__ import annotations
 import argparse
 import functools
 import hashlib
+import importlib.metadata
 import json
 import os
 import random
@@ -99,6 +100,23 @@ SAMPLE_SEED = 20260713
 #: so a baseline produced by an older method is never compared against.
 HARNESS_VERSION = "3.9"
 
+#: Packages whose installed version changes the scored output. A package that is not installed is absent.
+VERSIONED_PACKAGES = ("tugaphone", "orthography2ipa", "tugalex", "silabificador",
+                      "bifonia", "desacordo-ortografico")
+
+
+def _installed_versions() -> Dict[str, str]:
+    found = {}
+    for name in VERSIONED_PACKAGES:
+        try:
+            found[name] = importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:
+            pass
+    return found
+
+
+INSTALLED_VERSIONS = _installed_versions()
+
 
 # ─── normalization + PER ────────────────────────────────────────────────────
 # PER routine adapted from orthography2ipa's benchmark harness
@@ -145,6 +163,8 @@ _FOLDS_ON = True
 
 #: Cruz-Ferreira (1999: 127) writes the European unstressed high vowel /ɯ/: "the
 #: vowel /ɯ/ … is often represented as /ə/". The board writes that vowel ⟨ɨ⟩.
+#: European Portuguese has a tap ɾ against a strong ʁ (Cruz-Ferreira 1999, Handbook of
+#: the IPA, pp. 126-127: ˈpiɾɐ pira, ˈʁatu rato).
 #: Infopédia writes the tap as ⟨r⟩: its readings contrast caro ˈkaru with carro
 #: ˈkaʀu, and ⟨r⟩ stands in a tap position in 28,162 of 28,183 words
 #: (TigreGotico/portuguese-unified-pronunciation-lexicon@23898e1, ipa_narrow).
@@ -826,6 +846,7 @@ def score_dialect(dialect: str, limit: Optional[int] = None) -> dict:
             for (a, b), c in top_confusions
         ],
         "harness_version": HARNESS_VERSION,
+        "versions": INSTALLED_VERSIONS,
     }
 
 

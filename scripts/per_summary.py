@@ -22,10 +22,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 from benchmark import DIALECT_TO_REGION, REPO_ROOT, RESULTS_JSON, fixture_path  # noqa: E402
 
-from tugaphone.version import __version__  # noqa: E402
-
 SUMMARY_JSON = os.path.join(REPO_ROOT, "benchmarks", "per_summary.json")
 GOLD_REPO = "TigreGotico/portuguese-unified-pronunciation-lexicon"
+NOT_RECORDED = "not recorded"
 
 
 def gold_pin(dialect: str) -> str:
@@ -44,10 +43,23 @@ def harness_commit() -> str:
         cwd=REPO_ROOT, text=True).strip()
 
 
-def build_summary(results: list, harness: str, version: str) -> dict:
+def run_versions(results: list):
+    """The package versions of the run that made ``results``, or None when no row records them."""
+    found = [r["versions"] for r in results if "versions" in r]
+    if not found:
+        return None
+    if len(found) != len(results) or any(v != found[0] for v in found):
+        raise ValueError("results.json rows disagree on the versions that made them; "
+                         "regenerate the file with scripts/benchmark.py")
+    return found[0]
+
+
+def build_summary(results: list, harness: str) -> dict:
     rows = sorted(results, key=lambda r: r["dialect"])
+    versions = run_versions(results)
     return {
-        "tugaphone": version,
+        "tugaphone": versions.get("tugaphone", NOT_RECORDED) if versions else NOT_RECORDED,
+        "versions": versions or NOT_RECORDED,
         "harness": harness,
         "gold": {r["region"]: gold_pin(r["dialect"]) for r in rows},
         "rows": [{"lect": r["dialect"], "set": r["region"],
@@ -71,11 +83,10 @@ def main() -> None:
         results = json.load(fh)
     if args.check:
         with open(SUMMARY_JSON, encoding="utf-8") as fh:
-            committed = json.load(fh)
-        harness, version = committed["harness"], committed["tugaphone"]
+            harness = json.load(fh)["harness"]
     else:
-        harness, version = harness_commit(), __version__
-    text = summary_text(build_summary(results, harness, version))
+        harness = harness_commit()
+    text = summary_text(build_summary(results, harness))
     print(f"{len(results)} results in, {len(json.loads(text)['rows'])} rows out "
           f"({len(DIALECT_TO_REGION)} dialects registered)")
     if args.check:
