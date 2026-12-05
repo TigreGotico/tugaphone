@@ -10,7 +10,7 @@ import pytest
 
 from tugaphone import phonemize
 
-XFAIL = pytest.mark.xfail(strict=False, raises=AssertionError,
+XFAIL = pytest.mark.xfail(strict=True, raises=AssertionError,
                           reason="issue 593: unmarked -eem reads open [ɛ], circumflex reads closed [e]. "
                           "passes from the orthography2ipa #2947 alpha")
 

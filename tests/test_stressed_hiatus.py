@@ -48,7 +48,7 @@ GLIDE = [
     pytest.param(
         "miúdo", "ˈmjudu",
         marks=pytest.mark.xfail(
-            strict=False,
+            strict=True,
             reason="tugaphone keeps the iú hiatus (miˈudu); Infopédia glides it. "
             "passes from the orthography2ipa alpha that has #2928. "
             "https://github.com/TigreGotico/tugaphone/issues/586",
