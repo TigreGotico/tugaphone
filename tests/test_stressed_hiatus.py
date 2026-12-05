@@ -21,7 +21,10 @@ The baú row is not in these tests until a second source settles it.
 Unaccented ⟨ui oi⟩ are falling diphthongs and stay one syllable: Infopédia
 reads cuidado [kujˈdadu] and muito [ˈmũj̃tu].
 """
+from importlib.metadata import version
+
 import pytest
+from packaging.version import Version
 
 from tugaphone import TugaPhonemizer
 
@@ -48,9 +51,10 @@ GLIDE = [
     pytest.param(
         "miúdo", "ˈmjudu",
         marks=pytest.mark.xfail(
+            Version(version("orthography2ipa")) < Version("7.148.1a1"),
             strict=True,
-            reason="tugaphone keeps the iú hiatus (miˈudu); Infopédia glides it. "
-            "passes from the orthography2ipa alpha that has #2928. "
+            reason="orthography2ipa before 7.148.1a1 keeps the iú hiatus (miˈudu); "
+            "Infopédia glides it. "
             "https://github.com/TigreGotico/tugaphone/issues/586",
         ),
     ),
