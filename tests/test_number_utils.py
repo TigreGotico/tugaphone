@@ -113,10 +113,7 @@ class TestNormalizeNumbers:
 
     def test_full_clock_pipeline_no_space_before_final_period(self):
         # Regression for #116: "16:54." must not become "16 e 54 ."
-        from tugaphone.text_normalization import normalize_orthography
-        result = normalize_numbers(
-            normalize_orthography("Reunião às 9:05, sala 2."), "pt-PT"
-        )
+        result = normalize_numbers("Reunião às 9:05, sala 2.", "pt-PT")
         assert result == "Reunião às nove e cinco, sala dois."
 
 

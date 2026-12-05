@@ -357,10 +357,9 @@ normalize_text("O Sr. presidente pagou 20%.")   # 'O Senhor presidente pagou vin
 
 ### The rewrites
 
-`normalize_orthography(text, lang="pt-PT")` runs the rewrites of tugaphone 1.7
-and leaves the digits for `normalize_numbers`. Each rewrite is public:
+Each rewrite is public:
 `separate_unit_symbols`, `split_number_ranges`, `expand_clock_times`,
-`normalize_number_separators`, `expand_abbreviations`,
+`expand_abbreviations`,
 `expand_regnal_numerals(text, lang)`, `expand_acronyms` and
 `expand_letter_digit_codes(text, lang)`. See
 [text_normalization.md](text_normalization.md) for each one.

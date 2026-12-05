@@ -15,7 +15,13 @@ import pytest
 from tugaphone import TugaPhonemizer
 import tugaphone.codeswitch as codeswitch
 from tugaphone.codeswitch import _classify, _is_contact, split_runs
-from tugaphone.text_normalization import normalize_orthography, normalize_text
+from tugaphone.text_normalization import (expand_abbreviations, expand_acronyms,
+                                          expand_regnal_numerals, normalize_text)
+
+def rewrite_words(text: str) -> str:
+    """The abbreviation, Roman numeral and acronym rewrites, with no number reader."""
+    return expand_acronyms(expand_regnal_numerals(expand_abbreviations(text)))
+
 
 SENTENCE = "Tenho 23 anos, Sr. Silva; li o Cap. XII."
 # The sentence as a reader says it, written out by hand.
@@ -162,7 +168,7 @@ def test_period_final_contact_word_routes(classifier, contact):
     ("Batman Vs. Superman", "Batman Vs. Superman"),
 ])
 def test_capitalised_abbreviation_expands(text, expected):
-    assert normalize_orthography(text) == expected
+    assert rewrite_words(text) == expected
 
 
 @pytest.mark.parametrize("text,expected", [

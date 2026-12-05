@@ -8,10 +8,8 @@ text2spoken first, and tugaphone's fallback rewrites for the forms that it
 leaves as written. Last, Roman numerals that text2spoken left are read.
 
 The digit rewrites (:func:`split_number_ranges`, :func:`expand_clock_times`,
-:func:`normalize_number_separators`, :func:`separate_unit_symbols`) live in
-:mod:`tugaphone.number_utils` and are importable from here too.
-:func:`normalize_orthography` runs every rewrite and leaves the digits for
-:func:`tugaphone.number_utils.normalize_numbers`.
+:func:`separate_unit_symbols`) live in :mod:`tugaphone.number_utils` and are
+importable from here too.
 
 The reading rules for ranges, clock times, separators, abbreviations, and
 regnal numerals are ported from the European-Portuguese TTS front-end
@@ -33,7 +31,7 @@ from pathlib import Path
 from tugalex import TugaLexicon
 
 from tugaphone.number_utils import (
-    UNIT_NAMES, _SIGNED_NUMBER, expand_clock_times, normalize_number_separators, read_numbers,
+    UNIT_NAMES, _SIGNED_NUMBER, expand_clock_times, read_numbers,
     separate_unit_symbols, split_number_ranges, text2spoken_reading, warn_unread_digits)
 
 _DATA = Path(__file__).parent / "data"
@@ -540,23 +538,6 @@ def expand_letter_digit_codes(text: str, lang: str = "pt-PT") -> str:
         number = text2spoken_reading(digits, lang, gender="masculine")
         out.append(f"{lead}{_spell_letters(letters.upper())} {number}{trail}")
     return " ".join(out)
-
-
-def normalize_orthography(text: str, lang: str = "pt-PT") -> str:
-    """Apply every rewrite, with the digits left for
-    :func:`tugaphone.number_utils.normalize_numbers`: unit symbols first (the
-    euro-cents rule needs the decimal comma), then separators and ranges
-    (digit-only), then clock times (also digit-only), then abbreviations,
-    regnal numerals, acronyms and letter-digit codes (word-token rules)."""
-    text = separate_unit_symbols(text)
-    text = normalize_number_separators(text)
-    text = split_number_ranges(text)
-    text = expand_clock_times(text)
-    text = expand_abbreviations(text)
-    text = expand_regnal_numerals(text, lang)
-    text = expand_acronyms(text)
-    text = expand_letter_digit_codes(text, lang)
-    return text
 
 
 def normalize_text(text: str, lang: str = "pt-PT") -> str:

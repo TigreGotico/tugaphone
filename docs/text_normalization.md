@@ -25,10 +25,6 @@ normalize_text("O Sr. presidente falou com o Dr.")
 3. The [fallback rewrites](#fallback-rewrites) read the forms that text2spoken leaves as written, and text2spoken reads the digits that they leave.
 4. The [Roman numeral rules](#roman-numerals) read the numerals that text2spoken leaves.
 
-`normalize_orthography(text, lang)` runs the rewrites alone, in the order of
-tugaphone 1.7, and leaves the digits for
-[`normalize_numbers`](numbers.md).
-
 ## Old spellings
 
 Before these rules run, the spelling step rewrites spellings from before the
@@ -231,25 +227,6 @@ expand_clock_times("A loja fecha às 24:00")
 # 'A loja fecha às 24 horas'
 expand_clock_times("São 12:00 horas.")
 # 'São 12 horas.'
-```
-
-### European separators
-
-A `.` between two digits groups thousands and is dropped; a `,` between two
-digits is the decimal mark, read "vírgula". Both only fire between two
-digits, so a sentence-final period, a list comma, or an ordinal mark like
-`3.º` are untouched. text2spoken reads both separators, so `normalize_text`
-does not run this rewrite; `normalize_orthography` does.
-
-```python
-from tugaphone.text_normalization import normalize_number_separators
-
-normalize_number_separators("O total foi 92.073 euros.")
-# 'O total foi 92073 euros.'
-normalize_number_separators("A nota foi 10,4 valores.")
-# 'A nota foi 10 vírgula 4 valores.'
-normalize_number_separators("Ele ficou em 3.º lugar.")
-# 'Ele ficou em 3.º lugar.'
 ```
 
 ## Abbreviations

@@ -25,7 +25,7 @@ orthography2ipa's own extension points, and takes syllabification from
 orthography2ipa:
 
 1. **Normalization**, orthographic rewrites
-   (`tugaphone.text_normalization.normalize_orthography`), the reading of
+   (`tugaphone.text_normalization.normalize_text`), the reading of
    numbers, dates and times by text2spoken
    (`tugaphone.number_utils.normalize_numbers`) and sense-based
    homograph marking (`bifonia.add_extra_diacritics`) run before the lattice

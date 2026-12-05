@@ -158,22 +158,6 @@ def split_number_ranges(text: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# European number separators: "." groups thousands and is dropped;
-# "," is the decimal mark, read "vírgula". Both only between two digits, so
-# sentence-final periods, list commas and ordinal marks ("3.º") are unaffected.
-# text2spoken reads both, so normalize_numbers does not run this rewrite.
-# ---------------------------------------------------------------------------
-_THOUSANDS_DOT = re.compile(r"(?<=\d)\.(?=\d)")
-_DECIMAL_COMMA = re.compile(r"(?<=\d),(?=\d)")
-
-
-def normalize_number_separators(text: str) -> str:
-    """"92.073" -> "92073"; "10,4" -> "10 vírgula 4"."""
-    text = _THOUSANDS_DOT.sub("", text)
-    return _DECIMAL_COMMA.sub(" vírgula ", text)
-
-
-# ---------------------------------------------------------------------------
 # Unit symbols. The SI writes a space between a number and its unit symbol
 # (SI brochure, Inmetro/IPQ 2021, §5.4.3) and between a number and "%"
 # (same brochure, p. 28). Text often glues them ("7kg", "20%") or puts the

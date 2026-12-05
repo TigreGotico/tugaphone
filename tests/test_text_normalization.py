@@ -14,7 +14,6 @@ from tugaphone.text_normalization import (
     expand_acronyms,
     expand_clock_times,
     expand_regnal_numerals,
-    normalize_number_separators,
     normalize_text,
     separate_unit_symbols,
     split_number_ranges,
@@ -47,11 +46,6 @@ class TestPublicRewrites:
     ])
     def test_expand_clock_times(self, text, expected):
         assert expand_clock_times(text) == expected
-
-    def test_normalize_number_separators(self):
-        assert normalize_number_separators("92.073") == "92073"
-        assert normalize_number_separators("10,4") == "10 vírgula 4"
-        assert normalize_number_separators("3.º lugar") == "3.º lugar"
 
     def test_separate_unit_symbols(self):
         assert separate_unit_symbols("Pesa 7kg e custa €20.") == "Pesa 7 kg e custa 20 €."
