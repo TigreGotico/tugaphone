@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.7.0a1](https://github.com/TigreGotico/tugaphone/tree/3.7.0a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.30a2...3.7.0a1)
+
+**Merged pull requests:**
+
+- feat: phone inventory for each lect [\#620](https://github.com/TigreGotico/tugaphone/pull/620) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.30a2](https://github.com/TigreGotico/tugaphone/tree/3.6.30a2) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.30a1...3.6.30a2)
@@ -380,10 +388,6 @@
 ## [3.6.0a4](https://github.com/TigreGotico/tugaphone/tree/3.6.0a4) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.0a3...3.6.0a4)
-
-**Merged pull requests:**
-
-- docs: link the demo Space from the README [\#493](https://github.com/TigreGotico/tugaphone/pull/493) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.0a3](https://github.com/TigreGotico/tugaphone/tree/3.6.0a3) (2026-11-27)
 
