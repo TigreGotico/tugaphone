@@ -1,6 +1,7 @@
 {
-  "tugaphone": "3.6.27a4",
-  "harness": "38cd9fbfe50e6a7d7a005d3394688cc939cd16d9",
+  "tugaphone": "not recorded",
+  "versions": "not recorded",
+  "harness": "ae47fc86d89cf849d9712eee10f92d3a086decd1",
   "gold": {
     "pt-AO": "TigreGotico/portuguese-unified-pronunciation-lexicon@23898e1437dc77e84681bb7ce5580a9b3e2d04ba#sha256=0b4d5e86a94762fc9037f6b415f9100647acd5de2fefa3b47f57086233cc2027",
     "pt-BR": "TigreGotico/portuguese-unified-pronunciation-lexicon@23898e1437dc77e84681bb7ce5580a9b3e2d04ba#sha256=0b4d5e86a94762fc9037f6b415f9100647acd5de2fefa3b47f57086233cc2027",

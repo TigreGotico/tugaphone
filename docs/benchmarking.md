@@ -119,6 +119,10 @@ and a narrow phonetic (`ipa_narrow`) transcription.
 The harness scores **`ipa_narrow`**, it matches tugaphone's
 transcription depth (explicit [ɐ ɨ ɾ ʀ ɫ]).
 
+Each row that `scripts/benchmark.py` writes to `benchmarks/results.json` carries a `versions` object: the installed
+versions of tugaphone, orthography2ipa, tugalex, silabificador, bifonia and
+desacordo-ortografico at benchmark time. A package that is not installed is absent.
+A row that lacks the `versions` key records no version.
 One reference region is scored per registered dialect code. The reference
 kind (`reference_kind` in `benchmarks/results.json`) tells the source of its
 rows:
@@ -309,7 +313,9 @@ a segment error, and PER already counts it.
 `benchmarks/per_summary.json` lists the rules-only PER of every lect for other
 tools to read. Its keys are:
 
-- `tugaphone`: the package version.
+- `tugaphone`: the tugaphone version in `versions`, or `not recorded`.
+- `versions`: the package versions of the results rows, or `not recorded` when
+  the rows carry none.
 - `harness`: the last commit that changed `scripts/benchmark.py`.
 - `gold`: one pin per reference set, the dataset commit and the SHA-256 of the
   dataset file that the fixture sample comes from.

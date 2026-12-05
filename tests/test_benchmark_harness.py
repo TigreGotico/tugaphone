@@ -6,6 +6,7 @@ source, scoring is deterministic and offline, rules-only mode really
 bypasses the lexicon, and multi-variant words score against their
 closest variant.
 """
+import importlib.metadata
 import json
 import os
 import sys
@@ -214,6 +215,11 @@ class TestStress:
         row = benchmark.score_dialect("pt-PT", limit=40)
         assert 20 <= row["n_stress"] <= row["n"]
         assert 0.0 <= row["stress_acc"] <= 1.0
+
+    def test_score_dialect_row_records_installed_versions(self):
+        row = benchmark.score_dialect("pt-PT", limit=2)
+        assert row["versions"]["tugaphone"] == importlib.metadata.version("tugaphone")
+        assert row["versions"]["orthography2ipa"] == importlib.metadata.version("orthography2ipa")
 
     def test_baseline_rows_carry_stress(self):
         with open(benchmark.RESULTS_JSON, encoding="utf-8") as fh:
