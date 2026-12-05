@@ -229,7 +229,7 @@ class TestAcronyms:
         assert expand_acronyms("motor TTS") == "motor tê tê ésse"
 
     def test_pt(self):
-        assert expand_acronyms("PT e BR") == "pê tê e BR"
+        assert expand_acronyms("PT e BR") == "pê tê e bê érre"
 
     def test_eu_uppercase(self):
         assert expand_acronyms("a EU decidiu") == "a e u decidiu"
@@ -247,6 +247,32 @@ class TestAcronyms:
     def test_punctuation_preserved(self):
         assert expand_acronyms("(IA)") == "(i á)"
         assert expand_acronyms("IA.") == "i á."
+
+    @pytest.mark.parametrize("text,expected", [
+        ("CTT", "cê tê tê"),
+        ("os CTT", "os cê tê tê"),
+        ("a RTP", "a érre tê pê"),
+        ("um BMW", "um bê éme dâblio"),
+        ("a CP", "a cê pê"),
+        ("a PSP", "a pê ésse pê"),
+        ("o GNR", "o gê éne érre"),
+        ("a TV", "a tê vê"),
+        ("o DVD", "o dê vê dê"),
+        ("a KFC", "a capa éfe cê"),
+        ("o HTML", "o agá tê éme éle"),
+    ])
+    def test_consonant_only_capitals_spelled(self, text, expected):
+        assert expand_acronyms(text) == expected
+
+    @pytest.mark.parametrize("text", [
+        "século XXI", "Luís XIV", "capítulo XL", "D. João VI", "MMXXIV", "CD",
+        "10 km", "5 kg", "20 ml", "3 cm", "100 KM", "5 KG",
+        "o plano B", "vitamina C", "D. Pedro",
+        "PARA TODOS OS CLIENTES DA CTT",
+        "B2B", "MP3", "H2O", "S.A.", "Sr.", "ONU",
+    ])
+    def test_untouched_by_consonant_rule(self, text):
+        assert expand_acronyms(text) == text
 
 
 class TestFullPipelineEndToEnd:
