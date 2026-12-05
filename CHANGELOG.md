@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.0.0a1](https://github.com/TigreGotico/tugaphone/tree/4.0.0a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.7.1a1...4.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: simplify the code [\#628](https://github.com/TigreGotico/tugaphone/pull/628) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.7.1a1](https://github.com/TigreGotico/tugaphone/tree/3.7.1a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.7.0a1...3.7.1a1)
@@ -380,10 +388,6 @@
 ## [3.6.0a6](https://github.com/TigreGotico/tugaphone/tree/3.6.0a6) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.0a5...3.6.0a6)
-
-**Merged pull requests:**
-
-- ci: check the docs standard on each pull request [\#498](https://github.com/TigreGotico/tugaphone/pull/498) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.0a5](https://github.com/TigreGotico/tugaphone/tree/3.6.0a5) (2026-11-27)
 
