@@ -173,31 +173,16 @@ _SYMBOLS = "|".join(re.escape(s) for s in
                     sorted(UNIT_NAMES, key=len, reverse=True))
 _GLUED_UNIT = re.compile(rf"(?<![\w.,])({_NUMBER})({_SYMBOLS})(?![\w/²³])")
 _EURO_FIRST = re.compile(rf"€ ?({_NUMBER})(?!\w)")
-# "2,50 €" is read "dois euros e cinquenta cêntimos" (Ciberdúvidas 25561:
-# "cinquenta euros e trinta cêntimos"). Only one or two decimals are cents.
-_EURO_CENTS = re.compile(r"(?<![\w.,])(\d+(?:\.\d{3})*),(\d{1,2}) €")
 # A "x" or "×" between two numbers is multiplication, read "vezes": "dois
 # vezes dois são quatro" (Priberam DLPO, "vezes"). Hex literals ("0x1F")
 # and words ("o x da questão") have a letter on one side and are untouched.
 _TIMES = re.compile(r"(?<![\w.,])(\d+(?:,\d+)?) ?[x×] ?(?=\d+(?:,\d+)?(?:[x×]\d|(?!\w)))")
 
 
-def _euro_cents_repl(match: "re.Match[str]") -> str:
-    euros, cents = match.group(1), int(match.group(2).ljust(2, "0"))
-    if cents == 0:
-        return f"{euros} €"
-    cents_text = f"{cents} cêntimo" if cents == 1 else f"{cents} cêntimos"
-    if int(euros.replace(".", "")) == 0:
-        return cents_text
-    return f"{euros} € e {cents_text}"
-
-
 def separate_unit_symbols(text: str) -> str:
-    """"7kg" -> "7 kg"; "20%" -> "20 %"; "€20" -> "20 €";
-    "2,50 €" -> "2 € e 50 cêntimos"; "15x8" -> "15 vezes 8"."""
+    """"7kg" -> "7 kg"; "20%" -> "20 %"; "€20" -> "20 €"; "15x8" -> "15 vezes 8"."""
     text = _GLUED_UNIT.sub(r"\1 \2", text)
     text = _EURO_FIRST.sub(r"\1 €", text)
-    text = _EURO_CENTS.sub(_euro_cents_repl, text)
     while True:
         expanded = _TIMES.sub(r"\1 vezes ", text)
         if expanded == text:

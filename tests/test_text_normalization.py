@@ -49,7 +49,6 @@ class TestPublicRewrites:
 
     def test_separate_unit_symbols(self):
         assert separate_unit_symbols("Pesa 7kg e custa €20.") == "Pesa 7 kg e custa 20 €."
-        assert separate_unit_symbols("Custa 2,50 €.") == "Custa 2 € e 50 cêntimos."
         assert separate_unit_symbols("15x8") == "15 vezes 8"
 
     @pytest.mark.parametrize("text,expected", [
