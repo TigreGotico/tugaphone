@@ -391,9 +391,11 @@ expand_letter_digit_codes("Vendo um T2 perto da A3.")
 
 Acronyms are matched case-sensitively against an explicit table, so ordinary
 lowercase words (`ia`, `eu`) are never touched. Matched acronyms are spelled
-out with Portuguese letter names (`IA` → "i á", `GPS` → "gê pê ésse").
-Acronyms that are read as words in Portuguese (NASA, UNESCO, FIFA, NATO/OTAN,
-SIDA, OVNI) simply aren't in the table, so they pass through unspelled.
+out with Portuguese letter names (`IA` → "i á", `GPS` → "gê pê ésse"). A
+capitalised token with no vowel letter is spelled by its letters too: `CTT`
+→ "cê tê tê". A Roman numeral (`CD`), a unit after a number (`5 KG`) and a token
+in a run of all-caps words stay as written. Acronyms with a vowel that are read
+as words (NASA, UNESCO, FIFA, NATO/OTAN, SIDA, OVNI) pass through unspelled.
 
 ```python
 from tugaphone.text_normalization import expand_acronyms
@@ -402,6 +404,8 @@ expand_acronyms("A IA venceu o jogo.")
 # 'A i á venceu o jogo.'
 expand_acronyms("Fui à ONU falar de IA.")
 # 'Fui à ONU falar de i á.'
+expand_acronyms("Os CTT fecharam.")
+# 'Os cê tê tê fecharam.'
 expand_acronyms("ia ao mercado")
 # 'ia ao mercado'
 ```

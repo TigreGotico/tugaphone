@@ -431,10 +431,10 @@ def expand_regnal_numerals(text: str, lang: str = "pt-PT") -> str:
 # Acronyms spoken as Portuguese letter names, matched case-SENSITIVELY so
 # ordinary lowercase words ("ia", "eu") are never touched.
 #
-# An explicit table, not a rule over every all-caps token: a rule that guesses
-# whether a token is pronounceable gets real proper nouns and all-caps brands
-# wrong. An acronym read as a word (NASA, UNESCO, FIFA, NATO, OTAN, SIDA, OVNI)
-# is not in the table, so it passes through unspelled.
+# A table holds the acronyms that spell a Portuguese word or need a fixed
+# reading. Any other capitalised token with no vowel letter is spelled by its
+# letters ("CTT", "BMW"). An acronym read as a word (NASA, UNESCO, FIFA, NATO,
+# OTAN, SIDA, OVNI) has a vowel, so it passes through unspelled.
 # ---------------------------------------------------------------------------
 _LETTER_NAMES = {
     "A": "á", "B": "bê", "C": "cê", "D": "dê", "E": "é", "F": "éfe", "G": "gê",
@@ -481,8 +481,22 @@ def _in_caps_text(cores: list[str], i: int) -> bool:
                for j in _caps_run(cores, i))
 
 
+_CONSONANT_ONLY = re.compile(r"[BCDFGHJKLMNPQRSTVWXZ]{2,}")
+
+
+def _is_consonant_acronym(core: str, prev_core: str, cores: list[str], i: int) -> bool:
+    """Whether an all-caps token with no vowel letter is spelled. A Roman
+    numeral ("CD", "MM") keeps its reading, and so does a unit symbol after a
+    number ("100 KM"). Headline text in capitals is not spelled."""
+    return (_CONSONANT_ONLY.fullmatch(core) is not None
+            and _roman_value(core) is None
+            and _SIGNED_NUMBER.fullmatch(prev_core) is None
+            and not _in_caps_text(cores, i))
+
+
 def expand_acronyms(text: str) -> str:
-    """"IA" -> "i á"; lowercase "ia"/"eu" (ordinary words) are untouched."""
+    """"IA" -> "i á"; lowercase "ia"/"eu" (ordinary words) are untouched;
+    "CTT" -> "cê tê tê"."""
     words = text.split()
     cores = [_split_edges(w)[1] for w in words]
     out = []
@@ -491,6 +505,8 @@ def expand_acronyms(text: str) -> str:
         repl = _ACRONYMS.get(core)
         if core in _WORD_ACRONYMS and _in_caps_text(cores, i):
             repl = None
+        if repl is None and _is_consonant_acronym(core, cores[i - 1] if i > 0 else "", cores, i):
+            repl = _spell_letters(core)
         out.append(lead + (repl if repl is not None else core) + trail)
     return " ".join(out)
 

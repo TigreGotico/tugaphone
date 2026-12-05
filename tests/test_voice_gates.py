@@ -7,10 +7,6 @@ import pytest
 
 from tugaphone import phonemize
 
-XFAIL_ACRONYM = pytest.mark.xfail(
-    strict=True, raises=AssertionError,
-    reason="#611: consonant-only acronyms are read as a word, not by letter name",
-)
 XFAIL_EMAIL = pytest.mark.xfail(
     strict=True, raises=AssertionError,
     reason="#612: hyphenated e-mail reads the prefix e as the word e",
@@ -19,13 +15,13 @@ XFAIL_EMAIL = pytest.mark.xfail(
 # The expected value is the phonemizer output for the spelled letter names.
 ACRONYM_ROWS = [
     pytest.param("Os CTT fecharam.", "uʃ ˈse ˈte ˈte fɨˈʃaɾɐ̃w̃",
-                 id="CTT", marks=XFAIL_ACRONYM),
+                 id="CTT"),
     pytest.param("Vi na RTP.", "ˈvi nɐ ˈɛʁɨ ˈte ˈpe",
-                 id="RTP", marks=XFAIL_ACRONYM),
+                 id="RTP"),
     pytest.param("Um BMW novo.", "ˈũ ˈbe ˈɛmɨ ˈdɐbliu ˈnovu",
-                 id="BMW", marks=XFAIL_ACRONYM),
+                 id="BMW"),
     pytest.param("O comboio da CP.", "u kõˈbɔju dɐ ˈse ˈpe",
-                 id="CP", marks=XFAIL_ACRONYM),
+                 id="CP"),
 ]
 
 # Dev readings: PSD and SNS are spelled, ONU is a word.
