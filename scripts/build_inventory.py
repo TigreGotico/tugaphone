@@ -1,0 +1,54 @@
+"""Write tugaphone/data/inventory.json: the code points each lect can emit.
+
+For each lect of ``tugaphone.list_dialects()``, the set is the code points of
+``orthography2ipa.emission_inventory`` for the lect spec with the lexicon of
+``tugaphone.pipeline(lect)``, plus the stress marks and the word space that
+the engine writes. ``--check`` compares the result with the committed file.
+"""
+import argparse
+import json
+import sys
+import warnings
+from pathlib import Path
+
+from orthography2ipa import STRESS_MARKS, emission_inventory, get
+
+from tugaphone import list_dialects, pipeline
+
+OUT = Path(__file__).resolve().parent.parent / "tugaphone" / "data" / "inventory.json"
+
+#: Signs that the engine puts between or across segments, never inside one.
+MARKS = frozenset(STRESS_MARKS) | {" ", ".", "‿", "͜", "͡"}
+
+
+def build() -> dict:
+    data = {}
+    for lect in list_dialects():
+        lexicon = pipeline(lect).lexicon
+        emissions = emission_inventory(get(lect), lexicon=lexicon)
+        points = set("".join(emissions)) | set(STRESS_MARKS) | {" "}
+        data[lect] = {"phones": sorted(points - MARKS), "marks": sorted(points & MARKS)}
+        print(f"{lect}: {len(lexicon)} lexicon words, {len(emissions)} emissions in, "
+              f"{len(points)} code points out", file=sys.stderr)
+    print(f"{len(data)} lects", file=sys.stderr)
+    return data
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--check", action="store_true",
+                        help="exit 1 if the committed file differs from the build")
+    args = parser.parse_args()
+    warnings.simplefilter("ignore")
+    text = json.dumps(build(), ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+    if args.check:
+        if OUT.read_text(encoding="utf-8") != text:
+            print(f"{OUT} is stale: run scripts/build_inventory.py", file=sys.stderr)
+            return 1
+        return 0
+    OUT.write_text(text, encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
