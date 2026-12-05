@@ -474,16 +474,13 @@ def _say_label_digits(digits: str, lang: str) -> str:
 
 def read_dot_numbers(text: str, lang: str) -> str:
     """"secção 3.2" -> "secção três ponto dois"; "das 4.25 por cento" -> "das 4,25 por cento"."""
-    def say(digits):
-        return _say_label_digits(digits, lang)
-
     def read(m):
         whole, part = m.groups()
         if len(part) == 3:
             return m.group()
         if _CLOCK_WORD_BEFORE.search(text, max(0, m.start() - 16), m.start()):
             return f"{whole},{part}"
-        return f"{say(whole)} ponto {say(part)}"
+        return f"{_say_label_digits(whole, lang)} ponto {_say_label_digits(part, lang)}"
     return _DOT_NUMBER.sub(read, text)
 
 

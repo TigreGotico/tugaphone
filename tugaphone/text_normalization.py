@@ -393,10 +393,6 @@ def _read_roman(value: int, prev_word: str | None, lang: str) -> str:
     return text2spoken_reading(str(value), lang, gender=gender)
 
 
-def _title(reading: str) -> str:
-    return " ".join(w if w == "e" else w.capitalize() for w in reading.split())
-
-
 def expand_regnal_numerals(text: str, lang: str = "pt-PT") -> str:
     """"Afonso I" -> "Afonso Primeiro"; "Isabel II" -> "Isabel Segunda";
     "o século XIX" -> "o século dezanove"; "a II Guerra Mundial" -> "a
@@ -422,7 +418,9 @@ def expand_regnal_numerals(text: str, lang: str = "pt-PT") -> str:
             capitalised = name is None or _is_capitalised(name)
         else:
             capitalised = prev_core[:1].isupper()
-        out.append((_title(reading) if capitalised else reading) + trail)
+        if capitalised:
+            reading = " ".join(w if w == "e" else w.capitalize() for w in reading.split())
+        out.append(reading + trail)
     return " ".join(out)
 
 
