@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.6.30a1](https://github.com/TigreGotico/tugaphone/tree/3.6.30a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.29a3...3.6.30a1)
+
+**Merged pull requests:**
+
+- test: the miúdo and motos xfails follow the dependency alphas [\#617](https://github.com/TigreGotico/tugaphone/pull/617) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: an acronym with no vowel is read by letter names [\#615](https://github.com/TigreGotico/tugaphone/pull/615) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.29a3](https://github.com/TigreGotico/tugaphone/tree/3.6.29a3) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.29a2...3.6.29a3)
@@ -372,10 +381,6 @@
 ## [3.6.0a3](https://github.com/TigreGotico/tugaphone/tree/3.6.0a3) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.0a2...3.6.0a3)
-
-**Merged pull requests:**
-
-- chore: floor orthography2ipa at 7.133.1a3 and drop the fixed pt xfails [\#491](https://github.com/TigreGotico/tugaphone/pull/491) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.0a2](https://github.com/TigreGotico/tugaphone/tree/3.6.0a2) (2026-11-27)
 
