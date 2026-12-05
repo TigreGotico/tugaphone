@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.6.29a3](https://github.com/TigreGotico/tugaphone/tree/3.6.29a3) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.29a2...3.6.29a3)
+
+**Merged pull requests:**
+
+- test: strict xfails for the voice gate rows [\#614](https://github.com/TigreGotico/tugaphone/pull/614) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.6.29a2](https://github.com/TigreGotico/tugaphone/tree/3.6.29a2) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.29a1...3.6.29a2)
@@ -372,10 +380,6 @@
 ## [3.6.0a2](https://github.com/TigreGotico/tugaphone/tree/3.6.0a2) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.0a1...3.6.0a2)
-
-**Merged pull requests:**
-
-- docs\(benchmark\): sources for the pt-BR coda /R/ process [\#488](https://github.com/TigreGotico/tugaphone/pull/488) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.0a1](https://github.com/TigreGotico/tugaphone/tree/3.6.0a1) (2026-11-27)
 
