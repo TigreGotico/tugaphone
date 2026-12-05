@@ -1,41 +1,27 @@
 """Code-switch handling: embedded Spanish / French / English routed and nativized.
 
-Real Portuguese text is bilingual, and in the modern register trilingual. The
-Brazilian tech/media register embeds **English** heavily (``download``, ``app``,
-``site``, ``feedback``, ``streaming``, product and band names); European and
-African writing embeds English loans too, and on the Uruguayan border
-(``pt-UY``, *portunhol*) Portuguese embeds **Spanish**; quoted French fragments
-and Gallicisms turn up throughout. A TTS frontend that hands such a word to the
-Portuguese lattice mispronounces it, and one that hands it to the raw
-Spanish/French/English lattice can emit phones outside the Portuguese inventory
-the voice was trained on.
+Portuguese text embeds English loans (``download``, ``site``, ``feedback``),
+Spanish on the Uruguayan border (``pt-UY``, *portunhol*) and French fragments.
+The Portuguese lattice mispronounces such a word, and the raw contact lattice
+can emit phones outside the Portuguese inventory the voice was trained on.
 
-tugaphone takes arbtok's **total-nativization** stance — *never drop a segment,
-always project it onto the target inventory* — but keeps the machinery simple: a
-word-level decision (the char-Markov detector in :mod:`tugaphone.langdetect`,
-with an orthographic heuristic as fallback) decides whether a token is Portuguese
-or contact-language and, if contact, which of es/fr/en; a detected contact word
-is transcribed through the orthography2ipa ``es-ES`` / ``fr-FR`` / ``en-US``
-lattice, and every phone in that result is projected onto the target Portuguese
-lect's phoneme inventory. There is no sub-word alignment.
+So a word-level decision (the char-Markov detector in :mod:`tugaphone.langdetect`,
+with an orthographic heuristic as fallback) routes each token to Portuguese or
+to one of es/fr/en. A contact word is transcribed through the orthography2ipa
+``es-ES`` / ``fr-FR`` / ``en-GB`` lattice, and each phone of the result is
+projected onto the Portuguese inventory (arbtok's total nativization: never
+drop a segment). There is no sub-word alignment. Portuguese already has
+``/v z ʃ ʒ ʁ ɲ ʎ w j/`` and the nasal vowels, so only the interdentals
+``/θ ð/``, French ``/y ø œ/``, English ``/ɹ/`` and ``/ŋ/`` move.
 
-Because Portuguese already has ``/v z ʃ ʒ ʁ/``, the palatal ``/ɲ ʎ/``, the glides
-``/w j/`` and a full set of **nasal vowels**, the projections are far gentler than
-Basque's — most contact phones are already Portuguese phones and pass through
-unchanged. Only the genuinely non-Portuguese segments move: the interdentals
-``/θ ð/``, French ``/y ø œ/``, the English rhotic ``/ɹ/`` and velar nasal ``/ŋ/``.
+The ``contact`` parameter selects the contact language:
 
-The contact language is chosen by the ``contact`` parameter:
-
-* ``"none"`` (default) — disable code-switching; every token is transcribed as
-  Portuguese. This is the default because Portuguese shares the Romance
-  character-shape with Spanish and French too tightly for statistical routing to
-  be safe unattended, so code-switching is opt-in and the out-of-the-box output
-  is unchanged by this feature;
-* ``"auto"`` — detect contact words and, *per word*, classify them as English,
-  French or Spanish; an unclassified contact word falls to the dialect's default
-  side (Uruguayan border → Spanish, everywhere else → English; see
-  :func:`tugaphone.registry.default_contact`);
+* ``"none"`` (default) — every token is Portuguese. Portuguese shares the
+  Romance character-shape with Spanish and French too tightly for statistical
+  routing to be safe unattended, so code-switching is opt-in;
+* ``"auto"`` — classify each contact word as English, French or Spanish; an
+  unclassified contact word falls to the dialect's default side
+  (:func:`tugaphone.registry.default_contact`);
 * ``"es"`` / ``"fr"`` / ``"en"`` — force that contact lattice for detected
   contact words.
 
@@ -50,34 +36,21 @@ claim. The per-table comments mark which is which.
 
 Curated loanword lexicon
 -------------------------
-``tugaphone/data/loanwords.json`` is a set of common-noun English loans
-(``online``, ``software``, ``site``, ``airbag``, ...) that a Portuguese speaker
-pronounces with (an approximation of) their English sound but that the
-orthographic heuristic and the Markov detector's conservative margin can miss,
-because they are spelled with Portuguese-legal letters and carry no non-native
-digraph. Membership routes the word onto the ``en`` contact path
-(:func:`is_known_loanword`, wired into :func:`is_contact_word`,
-:func:`contact_language` and the ``auto``-contact classifier), exactly as if
-the orthographic/statistical signal had flagged it; the word is still
-transcribed by the ordinary ``en-US`` lattice and nativized by
-:func:`_nativize` above, not by a stored pronunciation. Lookup is whole-word
-and case-insensitive, never on a substring.
+``tugaphone/data/loanwords.json`` holds common-noun English loans (``online``,
+``software``, ``airbag``, ...) that a Portuguese speaker says close to English
+but that the heuristic and the detector's margin miss, because they use only
+Portuguese letters. A whole-word, case-insensitive hit routes the word onto the
+``en`` path (:func:`is_known_loanword`); the ``en-GB`` lattice and
+:func:`_nativize` still give its pronunciation.
 
 The word list is ported from `logus2k/tts_eu_pt
 <https://github.com/logus2k/tts_eu_pt>`_ (Antonio Cruz, Apache-2.0), which
-curated it to common nouns only (proper nouns and acronyms excluded) and
-shipped each entry with an ``en-GB`` IPA transcription generated offline with
-espeak. tugaphone keeps that upstream IPA in the data file as documentation
-and NL-TDD test-gold material only — it is a raw-English-phonology
-transcription (``ə ɪ ɹ ɒ ʌ θ h ː``) and is never read at phonemization time;
-production pronunciation always comes from tugaphone's own ``en-US`` lattice
-projected through :func:`_nativize`. A further ~140 entries the upstream list
-carried were dropped before shipping here: entries that collide with an
-existing ``tugalex`` Portuguese pronunciation (``cover``, ``face``, ``for``,
-``media``, ..., where the word is already a lusophonized loan in the curated
-Portuguese lexicon and must keep that pronunciation, not the raw-English one),
-and proper nouns/brand names/personal names the upstream curation missed
-(``aberdeen``, ``batman``, ``google``, U.S. state and city names, ...).
+curated it to common nouns only. Its ``en-GB`` IPA (generated offline with
+espeak) stays in the data file as documentation and test gold, and is never
+read at phonemization time. About 140 upstream entries are left out: words that
+already have a lusophonized ``tugalex`` pronunciation (``cover``, ``face``,
+``for``, ``media``, ...) and proper nouns the upstream curation missed
+(``aberdeen``, ``batman``, ``google``, ...).
 """
 from __future__ import annotations
 
@@ -87,8 +60,11 @@ import re
 from pathlib import Path
 from typing import Dict, FrozenSet, List, Optional, Tuple
 
-from orthography2ipa.markup import parse_markup
+from linguatag import with_default_region
+from orthography2ipa import G2P
+from orthography2ipa import parse_markup
 
+from tugaphone import langdetect
 from tugaphone.langdetect import is_keep_word
 from tugaphone.text_normalization import stays_portuguese
 
@@ -106,13 +82,29 @@ _NON_PT_LETTERS = set("kwyñ")
 _SPANISH_LETTERS = set("ñ")
 
 #: Letters/accents that point specifically at French (excluding ``ç``, ``ê``,
-#: ``ô``, ``â``, ``à`` which Portuguese also uses).
-_FRENCH_LETTERS = set("èëïîûùœæ")
+#: ``ô``, ``â``, ``à`` which Portuguese also uses). ``è`` is a French cue only
+#: through :func:`_has_french_letter`.
+_FRENCH_LETTERS = set("ëïîûùœæ")
+
+#: Accents that mark a word with ``è`` as Portuguese spelling. French spelling
+#: never uses them (it does use é â ê ô): |pósstèr|, |ècsabáite|.
+_PT_STRESS_ACCENTS = set("áíóúãõ")
+
+#: Suffixes after which a grave accent marks the open vowel of the base
+#: (Acordo Ortográfico 1945, Base XXIII, portal-acordo-ortografico-1945.md):
+#: "sòmente", "sòzinho", "cafèzeiro", "pèzito", "chàzada", "santa-fèzal".
+_PT_GRAVE_SUFFIXES = ("mente", "zinho", "zinha", "zinhos", "zinhas",
+                      "zito", "zita", "zitos", "zitas", "zeiro", "zada",
+                      "zona", "zorro", "zudo", "zal")
 
 #: English orthographic digraphs absent from native Portuguese spelling.
 #: Deliberately excludes sequences that occur natively in Portuguese — ``nh``
 #: ``lh`` (native digraphs), ``oo`` (``voo``, ``coordenar``) — so the signal
 #: never fires on a Portuguese word.
+#: Portuguese diacritics. English spelling has none of them, so a token that
+#: carries one never takes the English path ("karaokê").
+_PT_DIACRITICS = set("ãõçâêôáéíóúàò")
+
 _ENGLISH_DIGRAPHS = ("th", "sh", "wh", "ck", "gh", "ght", "ph", "ww", "yy")
 
 # Portuguese is the matrix language, so it wins every homograph: a token that is
@@ -148,19 +140,18 @@ _ENGLISH_STOPWORDS = {
 #: Union of all contact stopwords, for the language-agnostic contact test.
 _CONTACT_STOPWORDS = _SPANISH_STOPWORDS | _FRENCH_STOPWORDS | _ENGLISH_STOPWORDS
 
-# Lookup is whole-word only (never a substring). A hit forces the token onto
-# the English contact route; the word is still transcribed and nativized by
-# the normal ``en-US`` lattice path (:func:`transcribe_contact`), not by a
-# stored pronunciation. See the module docstring for provenance/rationale.
-
 _LOANWORD_DATA = Path(__file__).parent / "data" / "loanwords.json"
+
+
+@functools.lru_cache(maxsize=1)
+def _loanword_readings() -> Dict[str, str]:
+    return json.loads(_LOANWORD_DATA.read_text(encoding="utf-8"))
 
 
 @functools.lru_cache(maxsize=1)
 def _loanwords() -> FrozenSet[str]:
     """The curated English-loanword set (lower-case, whole-word keys)."""
-    data: Dict[str, str] = json.loads(_LOANWORD_DATA.read_text(encoding="utf-8"))
-    return frozenset(data)
+    return frozenset(_loanword_readings())
 
 
 def is_known_loanword(token: str) -> bool:
@@ -176,6 +167,17 @@ def _strip(token: str) -> str:
         c for c in token if not (c.isalpha() or c == "-"))).lower()
 
 
+def _has_french_letter(core: str) -> bool:
+    """Whether *core* has a French letter; ``è`` counts unless the word is
+    pre-1973 Portuguese spelling (Base XXIII) or a Priberam respelling."""
+    if any(ch in _FRENCH_LETTERS for ch in core):
+        return True
+    if "è" not in core:
+        return False
+    return not (any(ch in _PT_STRESS_ACCENTS for ch in core)
+                or core.endswith(_PT_GRAVE_SUFFIXES))
+
+
 def _has_english_signal(core: str) -> bool:
     """Whether *core* (a stripped lower-case token) looks English.
 
@@ -188,8 +190,7 @@ def _has_english_signal(core: str) -> bool:
         return True
     if any(dg in core for dg in _ENGLISH_DIGRAPHS):
         return True
-    return ("w" in core or core.endswith("y")) and not any(
-        ch in _FRENCH_LETTERS for ch in core)
+    return ("w" in core or core.endswith("y")) and not _has_french_letter(core)
 
 
 def is_contact_word(token: str) -> bool:
@@ -201,7 +202,7 @@ def is_contact_word(token: str) -> bool:
         return False
     if core in _loanwords():
         return True
-    if any(ch in _NON_PT_LETTERS or ch in _FRENCH_LETTERS for ch in core):
+    if any(ch in _NON_PT_LETTERS for ch in core) or _has_french_letter(core):
         return True
     if _has_english_signal(core):
         return True
@@ -217,19 +218,23 @@ def contact_language(token: str, default_side: str = "en") -> str:
     language-specific signal falls back to ``default_side`` (the dialect's
     contact side — English for most lects, Spanish for the Uruguayan border).
     A Portuguese keep-list wordform returns ``"pt"``: it is not contact material,
-    whichever contact stopword list also lists it.
+    whichever contact stopword list also lists it. A token with a Portuguese
+    diacritic that would otherwise go to English also returns ``"pt"``.
     """
     core = _strip(token)
     if is_keep_word(core):
         return "pt"
     if core in _loanwords():
         return "en"
-    if _has_english_signal(core):
+    pt_marked = any(ch in _PT_DIACRITICS for ch in core)
+    if _has_english_signal(core) and not pt_marked:
         return "en"
-    if any(ch in _FRENCH_LETTERS for ch in core) or core in _FRENCH_STOPWORDS:
+    if _has_french_letter(core) or core in _FRENCH_STOPWORDS:
         return "fr"
     if any(ch in _SPANISH_LETTERS for ch in core) or core in _SPANISH_STOPWORDS:
         return "es"
+    if default_side == "en" and pt_marked:
+        return "pt"
     return default_side
 
 
@@ -247,8 +252,9 @@ _DROP = ("ˈ", "ˌ", "‿", "ː", "ˑ")
 _NATIVIZE_COMMON = {
     "ɥ": "j",    # labial-palatal glide → palatal glide
     "ə": "ɐ",    # mid-central vowel → Portuguese /ɐ/
+    # Priberam pt-PT respellings: hardware |àrduére|, marketing |márqueting|.
     "ɑ": "a",    # back open → /a/
-    "ɜ": "ɛ", "ɐ": "ɐ",
+    "ɜ": "ɛ",
 }
 
 #: Romance-specific projection (Spanish + French). Portuguese keeps ``/ʁ/``,
@@ -274,11 +280,18 @@ _NATIVIZE_ENGLISH = {
     # diphthongs first (longest-first matching also handles this)
     "eɪ": "ej", "aɪ": "aj", "ɔɪ": "ɔj", "aʊ": "aw", "oʊ": "ow", "əʊ": "ow",
     # interdentals → stops (TH-stopping, the common Portuguese adaptation)
+    # θ→t: Assis 2007, p.189–190 §4.3.3: thriller [θrɪlər] → [triler], "a
+    # substiuição é feita por /t/". ð→d has no saved source.
     "θ": "t", "ð": "d",
     # rhotic / velar-nasal / dark-l substitutions
     "ɹ": "ɾ", "ɻ": "ɾ", "ɫ": "l", "ŋ": "n", "ʍ": "w",
     # /w j v z dʒ tʃ ʃ ʒ/ are all native Portuguese — kept, not remapped.
     # vowels to the Portuguese inventory (gentle: /ɔ ɛ/ already exist)
+    # ʌ→a: Assis 2007, p.192 §4.3.7: /ʌ/ "costuma ser adaptado para /a/".
+    # ɒ→ɔ (indirect, the source vowel is American /ɑ/): Assis 2007, p.188
+    # §4.3.1: /ɑ/, "grafado por <o>, é substituído pelo som /ɔ/" (pop, rock).
+    # ɪ→i: Assis 2007, p.191 §4.3.5: "o fonema /ɪ/ do IA passa a ser
+    # realizado como /i/ em PB".
     "æ": "a", "ʌ": "a", "ɒ": "ɔ",
     "ɪ": "i", "ʊ": "u", "ɝ": "ɛ",
 }
@@ -302,20 +315,170 @@ def _nativize(ipa: str, english: bool = False) -> str:
 # The contact transcriber.
 # ---------------------------------------------------------------------------
 
-_CONTACT_CODE = {"es": "es-ES", "fr": "fr-FR", "en": "en-US"}
+@functools.lru_cache(maxsize=None)
+def _contact_engine(contact: str) -> G2P:
+    """A cached orthography2ipa engine for the contact lattice."""
+    return G2P(with_default_region(contact))
+
+
+#: Assis (2007), Adaptações fonológicas de estrangeirismos do inglês no PB,
+#: MA dissertation, UNESP: Brazilian speakers read an English word-initial /r/
+#: as the native strong r ("optam por [h]", p. 80, ranking and rock), and the
+#: final /θ/ of bluetooth as /f/ ("normalmente o substituem por /f/", p. 79).
+#: The source has Brazilian data only.
+_ENGLISH_ONSET_R = re.compile(r"^(ˈ?)ɹ")
+_ENGLISH_FINAL_THETA = re.compile(r"θ$")
 
 
 @functools.lru_cache(maxsize=None)
-def _contact_engine(contact: str):
-    """A cached orthography2ipa engine for the contact lattice."""
-    from orthography2ipa import G2P
-    return G2P(_CONTACT_CODE[contact])
+def _strong_r(lect: str) -> str:
+    """The lect's strong r: the onset of its reading of «rato»."""
+    return G2P(lect).transcribe("rato").lstrip("ˈ")[0]
 
 
-def transcribe_contact(word: str, contact: str) -> str:
-    """Transcribe a contact *word* and nativize it onto the Portuguese inventory."""
+#: Assis (2007), section 4.3.11 "Influência da grafia na leitura", p. 194:
+#: "verificou-se a influência da forma ortográfica da palavra original inglesa
+#: como fator direcionador da sua pronúncia no contexto de PB". The p. 143 table
+#: keeps the written coda r in the adapted forms: marketing /ˈmaR.ke.tɪN/,
+#: internet /iN.teR.ˈne.ti/, laser /ˈlej.zeR/. For pt-PT, Priberam respells
+#: these loans with the r kept: hardware |àrduére|, software |softuére|,
+#: sweater |suétèr|, marketing |márqueting|, airbag |erbegue|
+#: (priberam_*.html in the papers library). The en-GB lattice is non-rhotic,
+#: so the r is put back after the vowel slot that spells it.
+_VOWEL_LETTERS = frozenset("aeiouy")
+
+
+def _is_coda_r(word: str, i: int) -> bool:
+    """Whether the letter ``r`` at *i* closes a syllable: before a consonant
+    letter other than ``r``, at the word end, or before a silent final ``e``
+    (``hardware``)."""
+    rest = word[i + 1:]
+    return not rest or rest == "e" or rest[0] not in _VOWEL_LETTERS | {"r"}
+
+
+#: Assis (2007), p.189 §4.3.2: /æ/ is replaced "pelo som semelhante /ɛ/"
+#: (fast food, jazz, rappers). p.192 §4.3.6: /ə/ "é substituído pelo som /e/
+#: pelos falantes de PB", but is read /a/ "por influência da letra <a> na forma
+#: gráfica" (megabytes, socialites, crystal). Brazilian data only. A schwa is
+#: unstressed, so the /a/ reading surfaces as unstressed [ɐ] (gold pt-BR-contact-16
+#: gives pizza ˈpitsɐ).
+_BR_SCHWA = re.compile(r"ə(?!ʊ)")
+
+
+def _brazilian_vowels(phone: str, letters: str) -> str:
+    """Apply the pt-BR /æ/ and /ə/ adaptations to one vowel slot."""
+    return _BR_SCHWA.sub("ɐ" if "a" in letters else "e", phone.replace("æ", "ɛ"))
+
+
+_NUCLEUS = re.compile(r"[aeiouæɑɒɔəɛɜɪʊʌ]+ː?")
+
+
+def _full_vowels_from_lexicon(word: str, slots, phones: List[str]) -> List[str]:
+    """Replace each [ə] nucleus, in a slot spelled by one vowel letter with no
+    vowel letter after it, that
+    the curated loanword reading of *word* gives as a full vowel (backup bˈakʌp, laptop lˈaptɒp, smartphone
+    smˈɑːtfəʊn). The rule engine reduces the second part of a compound or
+    clipping, but speakers keep the full vowel: Assis 2007 p.192 §4.3.7
+    maps /ʌ/ to /a/, and p.188 §4.3.1 maps /ɑ/ spelled <o> to /ɔ/.
+    The lexicon writes /æ/ as [a]. A lexicon [ɪ] spelled <e> stays [ə]:
+    speakers follow the letter (p.192 §4.3.6, /ə/ → /e/). Nothing changes
+    when the nucleus counts do not align."""
+    reading = _loanword_readings().get(word)
+    if reading is None:
+        return phones
+    full = _NUCLEUS.findall(reading)
+    per_slot = [_NUCLEUS.findall(p) for p in phones]
+    if sum(map(len, per_slot)) != len(full):
+        return phones
+    out, k = [], 0
+    for slot, phone, nuclei in zip(slots, phones, per_slot):
+        start, end = slot.span
+        letters = word[start:end]
+        one_letter = (sum(c in _VOWEL_LETTERS for c in letters) == 1
+                      and word[end:end + 1] not in _VOWEL_LETTERS)
+        for nucleus in nuclei:
+            if (nucleus == "ə" and full[k] != "ə" and one_letter
+                    and not (full[k] == "ɪ" and "e" in letters)):
+                phone = phone.replace("ə", "æ" if full[k] == "a" else full[k], 1)
+            k += 1
+        out.append(phone)
+    return out
+
+
+def _adapt_english(word: str, ipa: str, brazilian: bool) -> str:
+    """Put an ``ɹ`` back after each vowel slot whose spelling has a coda ``r``,
+    and for pt-BR apply the spelling-aware vowel adaptations.
+
+    The slots come from the lattice of *word*. When the best lattice path
+    differs from *ipa* (a lexicon entry or a rescorer chose another reading),
+    there is no alignment: no ``r`` is restored and the pt-BR vowels take the
+    letter-blind reading (/ə/ → /e/). A centring diphthong (``ɛə``) loses its
+    ``ə`` offglide, which is the non-rhotic reflex of the r.
+    """
+    lower = word.lower()
+    slots = _contact_engine("en").ipa_lattice(word)
+    phones = [min(slot.candidates, key=lambda c: c.cost).ipa if slot.candidates else ""
+              for slot in slots]
+    bare = ipa.replace("ˈ", "").replace("ˌ", "")
+    if "".join(phones).replace("ˈ", "").replace("ˌ", "") != bare:
+        # A double letter spells one phone (pizza ˈpɪzə): drop the repeat.
+        phones = [p if not p or i == 0 or p != phones[i - 1] else ""
+                  for i, p in enumerate(phones)]
+        if "".join(phones).replace("ˈ", "").replace("ˌ", "") != bare:
+            return _brazilian_vowels(ipa, "") if brazilian else ipa
+    phones = _full_vowels_from_lexicon(lower, slots, phones)
+    out = []
+    for slot, phone in zip(slots, phones):
+        start, end = slot.span
+        letters = lower[start:end]
+        if ("ɹ" not in phone and phone.rstrip("ː")
+                and any(lower[i] == "r" and _is_coda_r(lower, i) for i in range(start, end))):
+            phone = (phone[:-1] if len(phone) > 1 and phone.endswith("ə") else phone) + "ɹ"
+        out.append(_brazilian_vowels(phone, letters) if brazilian else phone)
+    return "".join(out)
+
+
+#: Per-word Portuguese vowels of a nativised loan, from a dictionary respelling.
+#: Each lect key lists the vowel nuclei of the nativised reading in order;
+#: ``null`` keeps the computed vowel. Priberam does not label its respellings
+#: by variety; they apply to pt-PT, like the coda-r citations above.
+_LOANWORD_VOWEL_DATA = Path(__file__).parent / "data" / "loanword_vowels.json"
+_PT_NUCLEUS = re.compile(r"[aeiouɐɛɔɨ]\u0303?")
+
+
+@functools.lru_cache(maxsize=1)
+def _loanword_vowels() -> Dict[str, dict]:
+    return json.loads(_LOANWORD_VOWEL_DATA.read_text(encoding="utf-8"))
+
+
+def _override_vowels(word: str, ipa: str, lect: str) -> str:
+    """Put the dictionary vowels of *word* into its nativised *ipa*. Nothing
+    changes when the nucleus count differs from the entry."""
+    entry = _loanword_vowels().get(word.lower(), {})
+    vowels = next((v for k, v in entry.items() if k != "source" and lect.startswith(k)), None)
+    if vowels is None:
+        return ipa
+    nuclei = list(_PT_NUCLEUS.finditer(ipa))
+    if len(nuclei) != len(vowels):
+        return ipa
+    for m, v in reversed(list(zip(nuclei, vowels))):
+        if v is not None:
+            ipa = ipa[:m.start()] + v + ipa[m.end():]
+    return ipa
+
+
+def transcribe_contact(word: str, contact: str, lect: str = "pt-PT") -> str:
+    """Transcribe a contact *word* and nativize it onto the Portuguese inventory
+    of *lect*."""
     ipa = _contact_engine(contact).transcribe(word)
-    return _nativize(ipa, english=(contact == "en"))
+    brazilian = lect.startswith("pt-BR")
+    if contact == "en":
+        ipa = _adapt_english(word, ipa, brazilian)
+    if contact == "en" and brazilian:
+        ipa = _ENGLISH_ONSET_R.sub(r"\g<1>" + _strong_r(lect), ipa)
+        ipa = _ENGLISH_FINAL_THETA.sub("f", ipa)
+    ipa = _nativize(ipa, english=(contact == "en"))
+    return _override_vowels(word, ipa, lect) if contact == "en" else ipa
 
 
 # ---------------------------------------------------------------------------
@@ -335,9 +498,7 @@ def _classify(token: str, default_side: str) -> Optional[str]:
     """
     if is_known_loanword(token):
         return "en"
-    from tugaphone.langdetect import get_detector
-
-    detector = get_detector()
+    detector = langdetect.get_detector()
     if detector is not None:
         lang, _ = detector.detect(token, default_side=default_side)
         return None if lang == "pt" else lang
@@ -352,9 +513,7 @@ def _is_contact(token: str) -> bool:
     heuristic)."""
     if is_known_loanword(token):
         return True
-    from tugaphone.langdetect import get_detector
-
-    detector = get_detector()
+    detector = langdetect.get_detector()
     if detector is not None:
         return detector.is_contact(token)
     return is_contact_word(token)

@@ -25,12 +25,14 @@ classifiers = [
     "Topic :: Multimedia :: Sound/Audio :: Speech",
 ]
 dependencies = [
-    "ovos-number-parser>=0.19.13",
-    "silabificador>=2.1.0a1",
-    "tugalex>=2.2.0a1",
+    "linguatag>=0.11.0a1",
+    "tugalex>=3.10.1a1",
     "bifonia>=0.3.9a1",
-    "orthography2ipa>=7.122.11a4",
-    "o2i-lexicons>=0.7.0a1",
+    "orthography2ipa>=7.144.1a2",
+    "o2i-lexicons>=0.8.1a1",
+    "desacordo_ortografico>=0.3.25a1",
+    "text2spoken[pt]>=0.0.2a253",
+    "packaging",
 ]
 
 [project.optional-dependencies]
@@ -43,6 +45,7 @@ test = [
     "pytest",
     "pytest-cov",
     "markovonnx>=1.0.1",
+    "silabificador>=2.1.0a1",
 ]
 
 [project.scripts]
@@ -56,7 +59,7 @@ Repository = "https://github.com/TigreGotico/tugaphone"
 packages = ["tugaphone"]
 
 [tool.setuptools.package-data]
-tugaphone = ["data/langdetect/*.json.gz", "data/loanwords.json", "data/letter_expressions.json"]
+tugaphone = ["data/langdetect/*.json.gz", "data/loanwords.json", "data/loanword_vowels.json", "data/letter_expressions.json", "data/inventory.json"]
 
 [tool.setuptools.dynamic]
 version = {attr = "tugaphone.version.__version__"}

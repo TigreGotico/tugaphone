@@ -2,42 +2,32 @@
   {
     "dialect": "pt-AO",
     "region": "pt-AO",
+    "reference_kind": "portal_lupo",
     "n": 1000,
     "failed": 0,
-    "per": 0.2495,
-    "word_accuracy": 0.07,
-    "stress_acc": 0.995,
+    "per": 0.2381,
+    "per_unfolded": 0.2411,
+    "per_phoneme": 0.2381,
+    "per_accepted": null,
+    "word_accuracy": 0.102,
+    "stress_acc": 0.997,
     "n_stress": 993,
+    "accepted_edits": {},
     "top_confusions": [
       {
         "got": "a",
         "expected": "ɐ",
-        "count": 620
+        "count": 564
       },
       {
-        "got": "o",
-        "expected": "ʊ",
-        "count": 293
-      },
-      {
-        "got": "e",
-        "expected": "ɨ",
-        "count": 132
+        "got": "ʁ",
+        "expected": "ɾ",
+        "count": 242
       },
       {
         "got": "",
         "expected": "n",
-        "count": 109
-      },
-      {
-        "got": "s",
-        "expected": "ʃ",
-        "count": 106
-      },
-      {
-        "got": "o",
-        "expected": "ɔ",
-        "count": 93
+        "count": 122
       },
       {
         "got": "",
@@ -45,486 +35,529 @@
         "count": 87
       },
       {
-        "got": "r",
+        "got": "ɾ",
         "expected": "χ",
-        "count": 65
+        "count": 67
       },
       {
-        "got": "l",
+        "got": "i",
+        "expected": "j",
+        "count": 66
+      },
+      {
+        "got": "w̃",
+        "expected": "w",
+        "count": 61
+      },
+      {
+        "got": "o",
+        "expected": "ɔ",
+        "count": 59
+      },
+      {
+        "got": "ɫ",
         "expected": "ɾ",
         "count": 54
       },
       {
-        "got": "̃",
-        "expected": "",
-        "count": 40
-      },
-      {
-        "got": "e",
-        "expected": "ɛ",
-        "count": 38
+        "got": "ɔ",
+        "expected": "o",
+        "count": 53
       },
       {
         "got": "",
         "expected": "m",
-        "count": 37
+        "count": 38
       },
       {
         "got": "",
         "expected": "ŋ",
-        "count": 37
+        "count": 38
       },
       {
-        "got": "s",
-        "expected": "ʒ",
-        "count": 29
+        "got": "ʁa",
+        "expected": "ɾɐ",
+        "count": 35
       },
       {
-        "got": "l",
+        "got": "ia",
+        "expected": "jɐ",
+        "count": 34
+      },
+      {
+        "got": "ɛ",
+        "expected": "e",
+        "count": 34
+      },
+      {
+        "got": "ɫ",
         "expected": "w",
+        "count": 32
+      },
+      {
+        "got": "e",
+        "expected": "ɨ",
+        "count": 31
+      },
+      {
+        "got": "ʁ",
+        "expected": "r",
         "count": 29
       },
       {
-        "got": "es",
-        "expected": "ɨʃ",
-        "count": 24
+        "got": "e",
+        "expected": "ɛ",
+        "count": 25
       },
       {
-        "got": "el",
+        "got": "eɫ",
         "expected": "ɛw",
-        "count": 22
-      },
-      {
-        "got": "ɐ",
-        "expected": "a",
-        "count": 17
-      },
-      {
-        "got": "",
-        "expected": "j",
-        "count": 17
-      },
-      {
-        "got": "ɐ̃",
-        "expected": "ãn",
-        "count": 15
+        "count": 21
       }
     ],
-    "harness_version": "1.0"
+    "harness_version": "3.9"
   },
   {
     "dialect": "pt-BR",
     "region": "pt-BR",
-    "n": 1000,
+    "reference_kind": "human",
+    "n": 993,
     "failed": 0,
-    "per": 0.2448,
-    "word_accuracy": 0.08,
-    "stress_acc": 0.9754,
-    "n_stress": 893,
+    "per": 0.0968,
+    "per_unfolded": 0.1414,
+    "per_phoneme": 0.0934,
+    "per_accepted": 0.0521,
+    "word_accuracy": 0.4844,
+    "stress_acc": 0.9765,
+    "n_stress": 895,
+    "accepted_edits": {
+      "glide": 36,
+      "strong_r": 19,
+      "pretonic_a": 48,
+      "final_a": 26,
+      "nasal_onset": 48,
+      "coda_r": 124,
+      "final_r": 38,
+      "coda_s": 22,
+      "epenthesis": 29,
+      "final_glide_s": 8
+    },
     "top_confusions": [
       {
         "got": "a",
         "expected": "ɐ",
-        "count": 292
-      },
-      {
-        "got": "ʊ",
-        "expected": "u",
-        "count": 212
-      },
-      {
-        "got": "ɪ",
-        "expected": "i",
-        "count": 79
+        "count": 65
       },
       {
         "got": "e",
         "expected": "ɛ",
-        "count": 55
-      },
-      {
-        "got": "ɾ",
-        "expected": "ʁ",
-        "count": 49
-      },
-      {
-        "got": "j",
-        "expected": "i",
-        "count": 41
-      },
-      {
-        "got": "i",
-        "expected": "ɪ",
-        "count": 38
-      },
-      {
-        "got": "l",
-        "expected": "w",
-        "count": 36
-      },
-      {
-        "got": "o",
-        "expected": "ɔ",
-        "count": 35
-      },
-      {
-        "got": "e",
-        "expected": "i",
-        "count": 34
-      },
-      {
-        "got": "o",
-        "expected": "u",
-        "count": 28
-      },
-      {
-        "got": "",
-        "expected": "'",
-        "count": 27
-      },
-      {
-        "got": "",
-        "expected": "j",
-        "count": 24
-      },
-      {
-        "got": "h",
-        "expected": "ʁ",
-        "count": 23
-      },
-      {
-        "got": "i",
-        "expected": "ĩ",
-        "count": 22
-      },
-      {
-        "got": "s",
-        "expected": "z",
-        "count": 22
-      },
-      {
-        "got": "ɾ",
-        "expected": "χ",
-        "count": 20
-      },
-      {
-        "got": "ɐ̃",
-        "expected": "ã",
-        "count": 20
-      },
-      {
-        "got": "u",
-        "expected": "w",
-        "count": 17
-      },
-      {
-        "got": "jʊ",
-        "expected": "iu",
-        "count": 15
-      }
-    ],
-    "harness_version": "1.0"
-  },
-  {
-    "dialect": "pt-BR-x-rio-janeiro",
-    "region": "pt-BR-x-riodejaneiro",
-    "n": 1000,
-    "failed": 0,
-    "per": 0.1543,
-    "word_accuracy": 0.2,
-    "stress_acc": 1.0,
-    "n_stress": 992,
-    "top_confusions": [
-      {
-        "got": "a",
-        "expected": "ɐ",
-        "count": 207
-      },
-      {
-        "got": "s",
-        "expected": "ʃ",
-        "count": 109
-      },
-      {
-        "got": "a",
-        "expected": "ã",
-        "count": 101
-      },
-      {
-        "got": "h",
-        "expected": "ɦ",
-        "count": 92
-      },
-      {
-        "got": "i",
-        "expected": "ĩ",
-        "count": 79
-      },
-      {
-        "got": "o",
-        "expected": "õ",
-        "count": 57
-      },
-      {
-        "got": "̃",
-        "expected": "",
         "count": 50
       },
       {
-        "got": "l",
-        "expected": "w",
-        "count": 46
-      },
-      {
         "got": "ɾ",
-        "expected": "h",
-        "count": 45
-      },
-      {
-        "got": "e",
-        "expected": "ẽ",
-        "count": 43
-      },
-      {
-        "got": "ɾ",
-        "expected": "ɦ",
-        "count": 38
-      },
-      {
-        "got": "j",
-        "expected": "i",
-        "count": 36
-      },
-      {
-        "got": "e",
-        "expected": "ɛ",
-        "count": 28
-      },
-      {
-        "got": "o",
-        "expected": "ɔ",
-        "count": 28
-      },
-      {
-        "got": "s",
-        "expected": "ʒ",
-        "count": 27
-      },
-      {
-        "got": "es",
-        "expected": "iʃ",
-        "count": 25
-      },
-      {
-        "got": "u",
-        "expected": "ũ",
-        "count": 14
-      },
-      {
-        "got": "w",
-        "expected": "",
-        "count": 14
-      },
-      {
-        "got": "a",
-        "expected": "ɐ̃",
-        "count": 13
-      },
-      {
-        "got": "",
-        "expected": "j",
-        "count": 11
-      }
-    ],
-    "harness_version": "1.0"
-  },
-  {
-    "dialect": "pt-BR-x-sao-paulo",
-    "region": "pt-BR-x-saopaulo",
-    "n": 1000,
-    "failed": 0,
-    "per": 0.1577,
-    "word_accuracy": 0.196,
-    "stress_acc": 0.997,
-    "n_stress": 992,
-    "top_confusions": [
-      {
-        "got": "a",
-        "expected": "ə",
-        "count": 205
-      },
-      {
-        "got": "ɐ",
-        "expected": "ə",
-        "count": 155
-      },
-      {
-        "got": "ɪ",
-        "expected": "i",
-        "count": 154
-      },
-      {
-        "got": "ɾ",
-        "expected": "",
-        "count": 118
-      },
-      {
-        "got": "",
-        "expected": "j",
-        "count": 84
-      },
-      {
-        "got": "h",
-        "expected": "x",
-        "count": 52
-      },
-      {
-        "got": "̃",
-        "expected": "",
-        "count": 50
-      },
-      {
-        "got": "e",
-        "expected": "i",
-        "count": 49
-      },
-      {
-        "got": "h",
         "expected": "ʁ",
         "count": 47
       },
       {
-        "got": "l",
-        "expected": "w",
-        "count": 46
+        "got": "i",
+        "expected": "j",
+        "count": 35
       },
       {
-        "got": "j",
-        "expected": "i",
-        "count": 44
-      },
-      {
-        "got": "e",
-        "expected": "ɛ",
-        "count": 37
+        "got": "",
+        "expected": "j",
+        "count": 30
       },
       {
         "got": "o",
         "expected": "ɔ",
-        "count": 31
+        "count": 26
       },
       {
-        "got": "s",
-        "expected": "z",
-        "count": 28
+        "got": "i",
+        "expected": "",
+        "count": 24
       },
       {
-        "got": "a",
-        "expected": "jə",
-        "count": 25
+        "got": "ɐ",
+        "expected": "a",
+        "count": 23
       },
       {
-        "got": "u",
-        "expected": "w",
-        "count": 22
+        "got": "ɾ",
+        "expected": "χ",
+        "count": 15
       },
       {
         "got": "",
+        "expected": "ʁ",
+        "count": 15
+      },
+      {
+        "got": "ĩ",
         "expected": "i",
         "count": 15
       },
       {
-        "got": "w",
-        "expected": "",
+        "got": "õ",
+        "expected": "o",
         "count": 14
       },
       {
-        "got": "ẽ",
-        "expected": "ĩ",
+        "got": "",
+        "expected": "ɾ",
+        "count": 12
+      },
+      {
+        "got": "ɐ",
+        "expected": "ə",
+        "count": 12
+      },
+      {
+        "got": "s",
+        "expected": "ʃ",
+        "count": 12
+      },
+      {
+        "got": "",
+        "expected": "w",
+        "count": 11
+      },
+      {
+        "got": "ɾ",
+        "expected": "ɹ",
         "count": 11
       },
       {
         "got": "ɾ",
         "expected": "r",
         "count": 10
+      },
+      {
+        "got": "ʁ",
+        "expected": "χ",
+        "count": 10
+      },
+      {
+        "got": "i",
+        "expected": "e",
+        "count": 9
       }
     ],
-    "harness_version": "1.0"
+    "harness_version": "3.9"
   },
   {
-    "dialect": "pt-MZ",
-    "region": "pt-MZ-x-maputo",
+    "dialect": "pt-BR-x-rio-janeiro",
+    "region": "pt-BR-x-riodejaneiro",
+    "reference_kind": "portal_lupo",
     "n": 1000,
     "failed": 0,
-    "per": 0.2246,
-    "word_accuracy": 0.164,
+    "per": 0.1721,
+    "per_unfolded": 0.2273,
+    "per_phoneme": 0.1721,
+    "per_accepted": 0.1318,
+    "word_accuracy": 0.138,
     "stress_acc": 1.0,
     "n_stress": 992,
+    "accepted_edits": {
+      "glide": 68,
+      "strong_r": 0,
+      "pretonic_a": 0,
+      "final_a": 1,
+      "nasal_onset": 0,
+      "coda_r": 197,
+      "final_r": 4,
+      "coda_s": 14,
+      "epenthesis": 23,
+      "final_glide_s": 0
+    },
     "top_confusions": [
       {
-        "got": "ɾ",
-        "expected": "r",
-        "count": 163
-      },
-      {
-        "got": "e",
-        "expected": "ɨ",
-        "count": 146
-      },
-      {
-        "got": "ɐ̃",
-        "expected": "ã",
-        "count": 142
-      },
-      {
-        "got": "e",
-        "expected": "ɛ",
-        "count": 130
-      },
-      {
         "got": "u",
-        "expected": "o",
-        "count": 113
+        "expected": "ʊ",
+        "count": 274
       },
       {
-        "got": "s",
-        "expected": "ʃ",
-        "count": 105
+        "got": "i",
+        "expected": "ɪ",
+        "count": 157
       },
       {
-        "got": "u",
-        "expected": "ɔ",
-        "count": 104
-      },
-      {
-        "got": "̃",
+        "got": "h",
         "expected": "",
-        "count": 50
+        "count": 156
       },
       {
-        "got": "eɾ",
-        "expected": "ɛr",
+        "got": "a",
+        "expected": "ɐ̃",
+        "count": 102
+      },
+      {
+        "got": "χ",
+        "expected": "ɦ",
+        "count": 95
+      },
+      {
+        "got": "w̃",
+        "expected": "w",
+        "count": 71
+      },
+      {
+        "got": "i",
+        "expected": "ĩ",
+        "count": 59
+      },
+      {
+        "got": "x",
+        "expected": "h",
+        "count": 46
+      },
+      {
+        "got": "e",
+        "expected": "ẽ",
+        "count": 41
+      },
+      {
+        "got": "h",
+        "expected": "ɾ",
         "count": 39
       },
       {
-        "got": "el",
-        "expected": "ɛɫ",
-        "count": 34
+        "got": "x",
+        "expected": "ɦ",
+        "count": 38
       },
       {
-        "got": "l",
-        "expected": "ɫ",
-        "count": 33
+        "got": "o",
+        "expected": "õ",
+        "count": 37
+      },
+      {
+        "got": "i",
+        "expected": "j",
+        "count": 32
       },
       {
         "got": "o",
         "expected": "ɔ",
-        "count": 32
+        "count": 26
       },
       {
-        "got": "es",
-        "expected": "ɛʃ",
-        "count": 27
+        "got": "e",
+        "expected": "ɛ",
+        "count": 24
+      },
+      {
+        "got": "iu",
+        "expected": "jʊ",
+        "count": 19
+      },
+      {
+        "got": "io",
+        "expected": "jõ",
+        "count": 15
+      },
+      {
+        "got": "i",
+        "expected": "",
+        "count": 14
+      },
+      {
+        "got": "w",
+        "expected": "",
+        "count": 14
+      },
+      {
+        "got": "j̃",
+        "expected": "j",
+        "count": 11
+      }
+    ],
+    "harness_version": "3.9"
+  },
+  {
+    "dialect": "pt-BR-x-sao-paulo",
+    "region": "pt-BR-x-saopaulo",
+    "reference_kind": "portal_lupo",
+    "n": 1000,
+    "failed": 0,
+    "per": 0.1535,
+    "per_unfolded": 0.1902,
+    "per_phoneme": 0.1535,
+    "per_accepted": 0.1086,
+    "word_accuracy": 0.193,
+    "stress_acc": 0.998,
+    "n_stress": 992,
+    "accepted_edits": {
+      "glide": 91,
+      "strong_r": 1,
+      "pretonic_a": 0,
+      "final_a": 209,
+      "nasal_onset": 36,
+      "coda_r": 13,
+      "final_r": 13,
+      "coda_s": 0,
+      "epenthesis": 19,
+      "final_glide_s": 5
+    },
+    "top_confusions": [
+      {
+        "got": "u",
+        "expected": "ʊ",
+        "count": 272
+      },
+      {
+        "got": "ɐ",
+        "expected": "ə",
+        "count": 171
+      },
+      {
+        "got": "ɐ̃",
+        "expected": "ə̃",
+        "count": 81
+      },
+      {
+        "got": "ɐ̃w̃",
+        "expected": "ə̃w",
+        "count": 70
+      },
+      {
+        "got": "",
+        "expected": "j",
+        "count": 39
+      },
+      {
+        "got": "i",
+        "expected": "j",
+        "count": 36
+      },
+      {
+        "got": "t͡ʃ",
+        "expected": "t",
+        "count": 33
+      },
+      {
+        "got": "e",
+        "expected": "ɛ",
+        "count": 30
+      },
+      {
+        "got": "o",
+        "expected": "ɔ",
+        "count": 30
+      },
+      {
+        "got": "ɐ",
+        "expected": "jə",
+        "count": 25
+      },
+      {
+        "got": "e",
+        "expected": "i",
+        "count": 24
+      },
+      {
+        "got": "ĩ",
+        "expected": "i",
+        "count": 23
+      },
+      {
+        "got": "ɾ",
+        "expected": "ɽ",
+        "count": 22
+      },
+      {
+        "got": "iu",
+        "expected": "jʊ",
+        "count": 19
+      },
+      {
+        "got": "iɐ",
+        "expected": "jə",
+        "count": 18
+      },
+      {
+        "got": "i",
+        "expected": "",
+        "count": 16
+      },
+      {
+        "got": "ɐ̃",
+        "expected": "ə",
+        "count": 14
+      },
+      {
+        "got": "ɣ",
+        "expected": "x",
+        "count": 13
+      },
+      {
+        "got": "w",
+        "expected": "",
+        "count": 13
+      },
+      {
+        "got": "u",
+        "expected": "w",
+        "count": 11
+      }
+    ],
+    "harness_version": "3.9"
+  },
+  {
+    "dialect": "pt-MZ",
+    "region": "pt-MZ-x-maputo",
+    "reference_kind": "portal_lupo",
+    "n": 1000,
+    "failed": 0,
+    "per": 0.1362,
+    "per_unfolded": 0.1539,
+    "per_phoneme": 0.1362,
+    "per_accepted": null,
+    "word_accuracy": 0.296,
+    "stress_acc": 1.0,
+    "n_stress": 992,
+    "accepted_edits": {},
+    "top_confusions": [
+      {
+        "got": "e",
+        "expected": "ɛ",
+        "count": 182
+      },
+      {
+        "got": "e",
+        "expected": "ɨ",
+        "count": 155
+      },
+      {
+        "got": "o",
+        "expected": "ɔ",
+        "count": 136
+      },
+      {
+        "got": "s",
+        "expected": "ʃ",
+        "count": 110
+      },
+      {
+        "got": "i",
+        "expected": "j",
+        "count": 95
+      },
+      {
+        "got": "w̃",
+        "expected": "w",
+        "count": 71
+      },
+      {
+        "got": "ɔ",
+        "expected": "o",
+        "count": 47
+      },
+      {
+        "got": "ɐ",
+        "expected": "a",
+        "count": 36
       },
       {
         "got": "s",
@@ -532,375 +565,423 @@
         "count": 23
       },
       {
-        "got": "ɐl",
-        "expected": "aɫ",
+        "got": "es",
+        "expected": "ɛʃ",
+        "count": 21
+      },
+      {
+        "got": "ɛ",
+        "expected": "e",
         "count": 20
       },
       {
-        "got": "uɾ",
-        "expected": "ɔr",
-        "count": 18
+        "got": "e",
+        "expected": "i",
+        "count": 16
+      },
+      {
+        "got": "a",
+        "expected": "ɐ",
+        "count": 16
       },
       {
         "got": "u",
         "expected": "w",
-        "count": 17
-      },
-      {
-        "got": "ɾu",
-        "expected": "ro",
-        "count": 14
-      },
-      {
-        "got": "ɾu",
-        "expected": "rɔ",
         "count": 13
       },
       {
-        "got": "ɐ",
-        "expected": "a",
-        "count": 13
+        "got": "r",
+        "expected": "ɾ",
+        "count": 9
+      },
+      {
+        "got": "ɐs",
+        "expected": "aʃ",
+        "count": 9
+      },
+      {
+        "got": "",
+        "expected": "i",
+        "count": 8
+      },
+      {
+        "got": "",
+        "expected": "ŋ",
+        "count": 8
+      },
+      {
+        "got": "s",
+        "expected": "z",
+        "count": 7
+      },
+      {
+        "got": "es",
+        "expected": "ɛʒ",
+        "count": 7
       }
     ],
-    "harness_version": "1.0"
+    "harness_version": "3.9"
   },
   {
     "dialect": "pt-PT",
     "region": "pt-PT",
+    "reference_kind": "human",
     "n": 1000,
     "failed": 0,
-    "per": 0.2295,
-    "word_accuracy": 0.154,
-    "stress_acc": 0.9867,
-    "n_stress": 979,
+    "per": 0.0723,
+    "per_unfolded": 0.1867,
+    "per_phoneme": 0.0625,
+    "per_accepted": 0.0468,
+    "word_accuracy": 0.535,
+    "stress_acc": 0.9879,
+    "n_stress": 995,
+    "accepted_edits": {
+      "glide": 142,
+      "strong_r": 89,
+      "initial_es": 0
+    },
     "top_confusions": [
       {
-        "got": "ɾ",
-        "expected": "r",
-        "count": 497
-      },
-      {
-        "got": "ɨ",
-        "expected": "ə",
-        "count": 236
+        "got": "i",
+        "expected": "j",
+        "count": 108
       },
       {
         "got": "u",
         "expected": "ɔ",
-        "count": 83
+        "count": 93
       },
       {
-        "got": "ɨ",
-        "expected": "ɛ",
-        "count": 53
+        "got": "ʁ",
+        "expected": "ʀ",
+        "count": 80
       },
       {
         "got": "e",
         "expected": "ɐ",
-        "count": 47
-      },
-      {
-        "got": "ɨɾ",
-        "expected": "ər",
-        "count": 40
-      },
-      {
-        "got": "ɨ",
-        "expected": "j",
-        "count": 37
-      },
-      {
-        "got": "ɐl",
-        "expected": "aɫ",
-        "count": 30
-      },
-      {
-        "got": "u",
-        "expected": "w",
-        "count": 29
-      },
-      {
-        "got": "ɐ",
-        "expected": "a",
-        "count": 28
-      },
-      {
-        "got": "o",
-        "expected": "ɔ",
-        "count": 27
-      },
-      {
-        "got": "",
-        "expected": "̃",
-        "count": 25
-      },
-      {
-        "got": "s",
-        "expected": "ʒ",
-        "count": 22
-      },
-      {
-        "got": "ɨ",
-        "expected": "i",
-        "count": 22
-      },
-      {
-        "got": "ʁɨ",
-        "expected": "ʀə",
-        "count": 21
-      },
-      {
-        "got": "l",
-        "expected": "ɫ",
-        "count": 19
-      },
-      {
-        "got": "ʁ",
-        "expected": "ʀ",
-        "count": 19
-      },
-      {
-        "got": "s",
-        "expected": "ʃ",
-        "count": 18
-      },
-      {
-        "got": "e",
-        "expected": "ɛ",
-        "count": 16
-      },
-      {
-        "got": "ɾɨ",
-        "expected": "rə",
-        "count": 14
-      }
-    ],
-    "harness_version": "1.0"
-  },
-  {
-    "dialect": "pt-PT-x-lisbon",
-    "region": "pt-PT-x-lisboa",
-    "n": 1000,
-    "failed": 0,
-    "per": 0.0902,
-    "word_accuracy": 0.486,
-    "stress_acc": 0.998,
-    "n_stress": 994,
-    "top_confusions": [
-      {
-        "got": "ʁ",
-        "expected": "ʀ",
-        "count": 68
-      },
-      {
-        "got": "u",
-        "expected": "ɔ",
         "count": 65
       },
       {
         "got": "ɨ",
         "expected": "ɛ",
-        "count": 54
-      },
-      {
-        "got": "̃",
-        "expected": "",
-        "count": 39
-      },
-      {
-        "got": "ɨ",
-        "expected": "i",
-        "count": 39
-      },
-      {
-        "got": "e",
-        "expected": "ɐ",
-        "count": 36
-      },
-      {
-        "got": "u",
-        "expected": "w",
-        "count": 35
+        "count": 29
       },
       {
         "got": "ɐ",
         "expected": "a",
-        "count": 35
-      },
-      {
-        "got": "s",
-        "expected": "ʒ",
-        "count": 28
-      },
-      {
-        "got": "l",
-        "expected": "ɫ",
-        "count": 25
-      },
-      {
-        "got": "e",
-        "expected": "ɛ",
-        "count": 23
+        "count": 27
       },
       {
         "got": "u",
-        "expected": "o",
-        "count": 22
+        "expected": "w",
+        "count": 25
       },
       {
-        "got": "ɐl",
-        "expected": "aɫ",
-        "count": 20
-      },
-      {
-        "got": "o",
-        "expected": "ɔ",
-        "count": 19
-      },
-      {
-        "got": "s",
-        "expected": "ʃ",
-        "count": 19
+        "got": "ɛ",
+        "expected": "e",
+        "count": 21
       },
       {
         "got": "ɨ",
         "expected": "j",
+        "count": 18
+      },
+      {
+        "got": "ɔ",
+        "expected": "o",
         "count": 17
       },
       {
-        "got": "a",
-        "expected": "ɐ",
-        "count": 13
+        "got": "u",
+        "expected": "o",
+        "count": 6
       },
       {
-        "got": "ẽ",
-        "expected": "ɐ̃j",
-        "count": 8
+        "got": "iu",
+        "expected": "jɔ",
+        "count": 6
+      },
+      {
+        "got": "i",
+        "expected": "e",
+        "count": 6
+      },
+      {
+        "got": "ʃ",
+        "expected": "",
+        "count": 4
+      },
+      {
+        "got": "ʃ",
+        "expected": "ks",
+        "count": 4
       },
       {
         "got": "ɨ",
-        "expected": "ɐj",
-        "count": 8
+        "expected": "",
+        "count": 4
       },
       {
-        "got": "ɨl",
-        "expected": "ɛɫ",
-        "count": 7
+        "got": "ʒ",
+        "expected": "ʃ",
+        "count": 3
+      },
+      {
+        "got": "i",
+        "expected": "ɛ",
+        "count": 3
+      },
+      {
+        "got": "ʁe",
+        "expected": "ʀɐ",
+        "count": 2
+      },
+      {
+        "got": "ɨ",
+        "expected": "e",
+        "count": 2
       }
     ],
-    "harness_version": "1.0"
+    "harness_version": "3.9"
   },
   {
-    "dialect": "pt-TL",
-    "region": "pt-TL-x-dili",
+    "dialect": "pt-PT-x-lisbon",
+    "region": "pt-PT-x-lisboa",
+    "reference_kind": "portal_lupo",
     "n": 1000,
     "failed": 0,
-    "per": 0.2385,
-    "word_accuracy": 0.124,
-    "stress_acc": 1.0,
-    "n_stress": 985,
+    "per": 0.0659,
+    "per_unfolded": 0.0659,
+    "per_phoneme": 0.0531,
+    "per_accepted": 0.0386,
+    "word_accuracy": 0.585,
+    "stress_acc": 0.998,
+    "n_stress": 994,
+    "accepted_edits": {
+      "glide": 127,
+      "strong_r": 111,
+      "initial_es": 0
+    },
     "top_confusions": [
       {
-        "got": "e",
-        "expected": "ɨ",
-        "count": 356
+        "got": "ʁ",
+        "expected": "ʀ",
+        "count": 101
       },
       {
-        "got": "o",
-        "expected": "ʊ",
-        "count": 291
+        "got": "i",
+        "expected": "j",
+        "count": 93
       },
       {
-        "got": "",
-        "expected": "n",
-        "count": 166
+        "got": "w̃",
+        "expected": "w",
+        "count": 60
       },
       {
-        "got": "e",
-        "expected": "ʰ",
-        "count": 96
-      },
-      {
-        "got": "s",
-        "expected": "ʃ",
-        "count": 94
-      },
-      {
-        "got": "o",
+        "got": "u",
         "expected": "ɔ",
-        "count": 79
-      },
-      {
-        "got": "ɐ",
-        "expected": "ə",
-        "count": 75
-      },
-      {
-        "got": "ɐ̃",
-        "expected": "ãn",
-        "count": 51
-      },
-      {
-        "got": "̃",
-        "expected": "",
-        "count": 50
-      },
-      {
-        "got": "e",
-        "expected": "ɛ",
-        "count": 48
-      },
-      {
-        "got": "l",
-        "expected": "ɫ",
-        "count": 36
-      },
-      {
-        "got": "ə",
-        "expected": "a",
-        "count": 35
-      },
-      {
-        "got": "",
-        "expected": "m",
-        "count": 31
-      },
-      {
-        "got": "e",
-        "expected": "ɐ",
-        "count": 27
-      },
-      {
-        "got": "es",
-        "expected": "ʃ",
-        "count": 27
-      },
-      {
-        "got": "el",
-        "expected": "ɛw",
-        "count": 25
-      },
-      {
-        "got": "",
-        "expected": "ŋ",
-        "count": 23
-      },
-      {
-        "got": "es",
-        "expected": "ɨʃ",
-        "count": 22
-      },
-      {
-        "got": "s",
-        "expected": "ʒ",
-        "count": 21
+        "count": 49
       },
       {
         "got": "u",
         "expected": "w",
+        "count": 23
+      },
+      {
+        "got": "ɐ",
+        "expected": "a",
+        "count": 23
+      },
+      {
+        "got": "ɨ",
+        "expected": "ɛ",
+        "count": 22
+      },
+      {
+        "got": "u",
+        "expected": "o",
         "count": 21
+      },
+      {
+        "got": "ɛ",
+        "expected": "e",
+        "count": 16
+      },
+      {
+        "got": "ɔ",
+        "expected": "o",
+        "count": 12
+      },
+      {
+        "got": "a",
+        "expected": "ɐ",
+        "count": 10
+      },
+      {
+        "got": "j̃",
+        "expected": "j",
+        "count": 9
+      },
+      {
+        "got": "ʃ",
+        "expected": "s",
+        "count": 8
+      },
+      {
+        "got": "iɐ",
+        "expected": "ja",
+        "count": 5
+      },
+      {
+        "got": "ɨ",
+        "expected": "i",
+        "count": 5
+      },
+      {
+        "got": "ɐ",
+        "expected": "i",
+        "count": 4
+      },
+      {
+        "got": "",
+        "expected": "ŋ",
+        "count": 4
+      },
+      {
+        "got": "ʁj",
+        "expected": "ʀɨ",
+        "count": 4
+      },
+      {
+        "got": "uj",
+        "expected": "wi",
+        "count": 3
+      },
+      {
+        "got": "ʒ",
+        "expected": "z",
+        "count": 3
       }
     ],
-    "harness_version": "1.0"
+    "harness_version": "3.9"
+  },
+  {
+    "dialect": "pt-TL",
+    "region": "pt-TL-x-dili",
+    "reference_kind": "portal_lupo",
+    "n": 1000,
+    "failed": 0,
+    "per": 0.3622,
+    "per_unfolded": 0.3716,
+    "per_phoneme": 0.3622,
+    "per_accepted": null,
+    "word_accuracy": 0.015,
+    "stress_acc": 0.997,
+    "n_stress": 985,
+    "accepted_edits": {},
+    "top_confusions": [
+      {
+        "got": "a",
+        "expected": "ə",
+        "count": 623
+      },
+      {
+        "got": "e",
+        "expected": "ɨ",
+        "count": 292
+      },
+      {
+        "got": "o",
+        "expected": "ʊ",
+        "count": 260
+      },
+      {
+        "got": "",
+        "expected": "n",
+        "count": 136
+      },
+      {
+        "got": "r",
+        "expected": "ɾ",
+        "count": 126
+      },
+      {
+        "got": "te",
+        "expected": "ntʰ",
+        "count": 82
+      },
+      {
+        "got": "s",
+        "expected": "ʃ",
+        "count": 77
+      },
+      {
+        "got": "ɐ̃w̃",
+        "expected": "ə̃w",
+        "count": 66
+      },
+      {
+        "got": "ɔ",
+        "expected": "o",
+        "count": 57
+      },
+      {
+        "got": "i",
+        "expected": "j",
+        "count": 49
+      },
+      {
+        "got": "",
+        "expected": "m",
+        "count": 41
+      },
+      {
+        "got": "o",
+        "expected": "ɔ",
+        "count": 35
+      },
+      {
+        "got": "ia",
+        "expected": "jə",
+        "count": 35
+      },
+      {
+        "got": "ra",
+        "expected": "ɾə",
+        "count": 35
+      },
+      {
+        "got": "re",
+        "expected": "ɾɨ",
+        "count": 33
+      },
+      {
+        "got": "e",
+        "expected": "ɛ",
+        "count": 32
+      },
+      {
+        "got": "e",
+        "expected": "ɐ",
+        "count": 32
+      },
+      {
+        "got": "",
+        "expected": "ŋ",
+        "count": 29
+      },
+      {
+        "got": "es",
+        "expected": "ʃ",
+        "count": 25
+      },
+      {
+        "got": "er",
+        "expected": "ɨɾ",
+        "count": 24
+      }
+    ],
+    "harness_version": "3.9"
   }
 ]
