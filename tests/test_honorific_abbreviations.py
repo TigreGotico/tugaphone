@@ -10,8 +10,7 @@ professora), and from two Ciberdúvidas answers that quote the vocabularies:
 """
 import pytest
 
-from tugaphone.number_utils import normalize_numbers
-from tugaphone.text_normalization import expand_abbreviations, normalize_orthography
+from tugaphone.text_normalization import expand_abbreviations, normalize_text
 
 
 @pytest.mark.parametrize("text,expected", [
@@ -52,7 +51,7 @@ def test_expansion(text, expected):
 
 
 def test_full_pipeline_numbers_after_plural_numero():
-    assert normalize_numbers(normalize_orthography("os n.os 3 e 4"), "pt-PT") == \
+    assert normalize_text("os n.os 3 e 4", "pt-PT") == \
         "os números três e quatro"
 
 
@@ -71,5 +70,41 @@ def test_guard_rows(text, expected):
     assert expand_abbreviations(text) == expected
 
 
+# After a label noun, "D." is the letter that the noun labels, not the title
+# "Dom" or "Dona", whatever capital word follows it.
+@pytest.mark.parametrize("text", ["a vitamina D. Depois", "A vitamina D. Boa noite."])
+def test_a_letter_after_its_label_noun_stays(text):
+    assert normalize_text(text) == text
+
+
 def test_regnal_numeral_after_dom_still_reads():
-    assert normalize_orthography("D. João V reinou") == "Dom João Quinto reinou"
+    assert normalize_text("D. João V reinou") == "Dom João Quinto reinou"
+
+
+@pytest.mark.parametrize("text", [
+    "DRECHSEL, D. As vantagens são claras.",
+    "D. As vantagens são claras.",
+    "D. O livro.",
+])
+def test_d_before_a_capitalised_article_stays_a_letter(text):
+    # text_normalization.py says that alone "D." "is as often an initial or a letter".
+    assert expand_abbreviations(text) == text
+
+
+def test_d_before_a_feminine_name_still_reads_dona():
+    assert expand_abbreviations("D. Maria chegou.") == "Dona Maria chegou."
+
+
+@pytest.mark.parametrize("text", ["D. OS sistemas.", "D. AS vantagens."])
+def test_d_before_an_article_in_capitals_stays_a_letter(text):
+    assert expand_abbreviations(text) == text
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("D. ANA chegou.", "Dona ANA chegou."),
+    ("D. MARIA chegou.", "Dona MARIA chegou."),
+    ("D. JOÃO chegou.", "Dom JOÃO chegou."),
+    ("A D. ANA E O D. JOÃO", "A Dona ANA E O Dom JOÃO"),
+])
+def test_d_before_a_name_in_capitals_takes_the_name_gender(text, expected):
+    assert expand_abbreviations(text) == expected

@@ -1,4 +1,11 @@
 # Code-switch handling
+<!-- agent-hint
+covers: how the contact parameter detects, routes and nativizes English, Spanish and French words
+source: tugaphone/codeswitch.py, tugaphone/registry.py, tugaphone/langdetect.py, tugaphone/data/loanwords.json
+generated: no
+verify: .venv/bin/python scripts/check_docs_examples.py docs/codeswitch.md
+see: api.md, numbers.md
+-->
 
 Real Portuguese text is bilingual, and in the modern register trilingual. The
 Brazilian tech/media register embeds **English** heavily (`download`, `app`,
@@ -6,7 +13,7 @@ Brazilian tech/media register embeds **English** heavily (`download`, `app`,
 writing embeds English loans too, and on the Uruguayan border (`pt-UY`,
 *portunhol*) Portuguese embeds **Spanish**, quoted French fragments turn up
 throughout. tugaphone can detect that material at the word level, transcribe it
-through the orthography2ipa `es-ES`/`fr-FR`/`en-US` lattice, and **nativize** the
+through the orthography2ipa `es-ES`/`fr-FR`/`en-GB` lattice, and **nativize** the
 result onto the target Portuguese lect's phoneme inventory.
 
 ## Opt-in: the `contact` parameter
@@ -22,13 +29,22 @@ engine-only output exactly and code-switching is opt-in.
 | `"auto"` | detect contact words, classify each among es/fr/en, route unclassified words to the dialect's side |
 | `"es"` / `"fr"` / `"en"` | force that contact lattice for detected words |
 
+Without a `contact` argument, the engine uses `contact="none"`:
+
 ```python
 from tugaphone import TugaPhonemizer
 
 ph = TugaPhonemizer()
-ph.phonemize_sentence("fiz o download do app", "pt-BR")                  # none: ˈfiz u dow̃ˈload du ˈapp
-ph.phonemize_sentence("fiz o download do app", "pt-BR", contact="auto")  # en:   ˈfiz u dawnlowd du ap
-ph.phonemize_sentence("fui ao ayuntamiento", "pt-UY", contact="auto")    # es:   ˈfuj au aʒuntamjento
+ph.phonemize_sentence("fiz o download do app", "pt-BR")
+# 'ˈfiz u dow̃ˈload du ˈap'
+
+# English words routed to the English lattice
+ph.phonemize_sentence("fiz o download do app", "pt-BR", contact="auto")
+# 'ˈfiz u dawnlowd du ɛp'
+
+# Spanish words in pt-UY
+ph.phonemize_sentence("fui ao ayuntamiento", "pt-UY", contact="auto")
+# 'ˈfuj au aʒuntamjento'
 ```
 
 The dialect's default side comes from `tugaphone.registry.default_contact`:
@@ -108,7 +124,7 @@ Wikipedia and stored gzip-compressed under `tugaphone/data/langdetect/` (about
 35 to 43 KB each, about 158 KB for all four). A word is scored under all four models and
 the lowest-perplexity model wins. The detector is scored by
 [`markovonnx`](https://github.com/TigreGotico/markovonnx), it is an optional
-dependency (`pip install tugaphone[langdetect]`). Without it, the code falls back
+dependency (`uv pip install --prerelease=allow "tugaphone[langdetect]"`). Without it, the code falls back
 to the orthographic heuristic, the routing behind `contact="auto"`/`"es"`/`"fr"`/`"en"`
 is unchanged, so there is no API break.
 
@@ -161,14 +177,21 @@ extra guards keep the default honest:
 A `default_side` tie-break routes a genuinely ambiguous embed (two foreign models
 within a margin of each other) to the dialect's expected contact language.
 
+`get_detector()` returns `None` when `markovonnx` or its models are unavailable.
+
 ```python
 from tugaphone.langdetect import get_detector
-d = get_detector()                 # None if markovonnx/models unavailable
-d.detect("download")               # ('en', {...})  -> routed and nativized
-d.detect("que")                    # ('pt', {})     -> native grammar word, kept
-d.detect("radio")                  # ('pt', {...})  -> inside the margin band
+d = get_detector()
+print(d.detect("download")[0])
+# en
+print(d.detect("que"))
+# ('pt', {})
+print(d.detect("radio")[0])
+# pt
 d.is_contact("ayuntamiento")       # True
 ```
+
+The detector routes "download" to English, so tugaphone nativizes it. "que" is a native grammar word, so it stays Portuguese and carries no scores. "radio" falls inside the margin band, so it stays Portuguese.
 
 ### How the models measure up
 
@@ -198,12 +221,41 @@ genuinely share Portuguese's character statistics. Where a contact word does sli
 through as Portuguese, **total nativization** would have projected it onto the
 same inventory anyway, so the failure is contained.
 
+## Foreign words with a cited respelling
+
+Before the contact path runs, tugaphone looks up each word in
+[aportuguesador](https://pypi.org/project/aportuguesador/). The package holds
+Portuguese-letter pronunciation respellings of foreign words, each copied from
+a dictionary entry (Priberam). A word with a respelling reads as that Portuguese
+spelling, through the Portuguese lattice of the current lect. The lookup runs
+under every `contact` value, because a respelling is a Portuguese pronunciation.
+
+```python
+ph.phonemize_sentence("o scanner novo", "pt-PT")
+# 'u ˈʃkɐnɛɾ ˈnovu'
+ph.phonemize_sentence("o scânèr novo", "pt-PT")
+# 'u ˈʃkɐnɛɾ ˈnovu'
+```
+
+The lookup ignores case and keeps the punctuation of the sentence. A word with
+no entry is unchanged. A `<phoneme>` element is never respelled.
+
+The lect selects the respelling language: the Brazilian lects and `pt-UY` read
+the `pt-BR` respelling, and every other lect reads the `pt-PT` respelling.
+aportuguesador holds `pt-PT` respellings only, so a Brazilian lect has no word
+to respell.
+
+A word keeps its spelling when the packaged lexicon of the lect holds it, or
+when `tugaphone/data/loanword_vowels.json` holds dictionary vowels for it. Both
+are readings of a dictionary entry. A word that is also a native Portuguese
+word, such as `mister`, is unchanged.
+
 ## The curated loanword lexicon
 
 Both the heuristic and the detector are deliberately conservative, so a common
 tech/consumer loan with no non-native letter, no English digraph and an
 only-marginally-English statistical fit stays Portuguese by design — the "null
-beats wrong" policy above. `airbag` is the clean example: no `k w y` letter, no
+beats wrong" policy above. `mainframe` is the clean example: no `k w y` letter, no
 `th sh wh ck gh ph` digraph, not in the hand-picked stopword list, so on its
 own the heuristic never flags it.
 
@@ -211,15 +263,17 @@ own the heuristic never flags it.
 English nouns Portuguese speakers pronounce with (an approximation of) their
 English sound. A whole-word, case-insensitive hit routes the token onto the
 `en` contact path exactly as if the heuristic or detector had flagged it — the
-word is still transcribed through the ordinary `en-US` lattice and nativized by
+word is still transcribed through the ordinary `en-GB` lattice and nativized by
 the English projection table above, not by a stored pronunciation.
 
 ```python
-ph.phonemize_sentence("Comprei um airbag novo.", "pt-PT", contact="auto")
-# kõˈpɾej ˈũ ɛɐɾbɐɡ ˈnovu   -- "airbag" nativized; "comprei"/"novo" untouched
-ph.phonemize_sentence("Comprei um airbag novo.", "pt-PT", contact="none")
-# kõˈpɾej ˈũ ɐˈiɾbɐɡ ˈnovu  -- code-switching off: "airbag" read as Portuguese spelling
+ph.phonemize_sentence("Comprei um mainframe novo.", "pt-PT", contact="auto")
+# 'kõˈpɾej ˈũ mejnfɾejm ˈnovu'
+ph.phonemize_sentence("Comprei um mainframe novo.", "pt-PT", contact="none")
+# 'kõˈpɾej ˈũ maj̃ˈfɾɐmɨ ˈnovu'
 ```
+
+With `contact="auto"`, "mainframe" is nativized and "comprei" and "novo" are untouched. With `contact="none"`, "mainframe" reads as Portuguese spelling.
 
 The list is ported from [logus2k/tts_eu_pt](https://github.com/logus2k/tts_eu_pt)
 (Antonio Cruz, Apache-2.0), which curated it to common nouns only — proper
@@ -236,6 +290,5 @@ names/personal names the upstream curation missed (`aberdeen`, `batman`,
 `google`, U.S. state and city names, ...) were dropped too. The remaining
 entries ship in the file.
 
-
 ---
-[← Homographs](homographs.md) · [Home](../README.md) · [Numbers →](numbers.md)
+[← Homographs](homographs.md) · [Home](index.md) · [Numbers →](numbers.md)
