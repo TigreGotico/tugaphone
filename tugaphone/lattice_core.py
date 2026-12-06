@@ -40,7 +40,8 @@ from bifonia import add_extra_diacritics
 from desacordo_ortografico import convert as convert_spelling
 from orthography2ipa import G2P, Pipeline, packaged_lexicon
 
-from tugaphone.codeswitch import split_runs, transcribe_contact
+from tugaphone.codeswitch import (respell_foreign, respell_runs, split_runs,
+                                  transcribe_contact)
 from tugaphone.registry import (PACKAGED_LEXICON_LECTS, default_contact,
                                 list_dialects, resolve_lect, spelling_norm)
 from tugaphone.text_normalization import normalize_text
@@ -153,7 +154,8 @@ def pipeline(lect: str) -> Pipeline:
     """The orthography2ipa :class:`~orthography2ipa.Pipeline` tugaphone runs for ``lect``.
 
     ``G2P(lect, pipeline=pipeline(lect)).transcribe(text)`` gives the same
-    output as ``phonemize(text, lect)`` with ``contact="none"``. The
+    output as ``phonemize(text, lect)`` with ``contact="none"`` for a text with
+    no foreign word that :func:`tugaphone.codeswitch.respell_foreign` respells. The
     ``contact="auto"`` path sends contact words through the ``es-ES``,
     ``fr-FR`` or ``en-GB`` lattice, and one ``Pipeline`` cannot express that.
 
@@ -205,9 +207,12 @@ def phonemize(text: str, lang: str = "pt-PT", contact: str = "none") -> str:
         raise ValueError(f"unknown contact {contact!r}; expected one of {_VALID_CONTACT}")
     lect = resolve_lect(lang)
     if contact == "none":
-        return engine(lect).transcribe(text)
+        return engine(lect).transcribe(
+            respell_foreign(text, lect, engine(lect).pipeline.lexicon))
 
-    runs = split_runs(text, contact, default_side=default_contact(lect))
+    runs = respell_runs(
+        split_runs(text, contact, default_side=default_contact(lect)), text, lect,
+        engine(lect).pipeline.lexicon)
     out: List[str] = []
     # Contiguous Portuguese tokens are transcribed as one phrase, so the
     # cross-word sandhi between them stays.

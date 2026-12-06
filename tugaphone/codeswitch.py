@@ -58,13 +58,15 @@ import functools
 import json
 import re
 from pathlib import Path
-from typing import Dict, FrozenSet, List, Optional, Tuple
+from typing import Container, Dict, FrozenSet, List, Optional, Tuple
 
+from aportuguesador import respell_text
 from linguatag import with_default_region
 from orthography2ipa import G2P
 from orthography2ipa import parse_markup
 
 from tugaphone import langdetect
+from tugaphone.registry import foreign_respell_lang
 from tugaphone.langdetect import is_keep_word
 from tugaphone.text_normalization import stays_portuguese
 
@@ -528,6 +530,59 @@ _TOKEN = re.compile(
     re.DOTALL | re.IGNORECASE)
 
 _PHONEME_TAG = re.compile(r"<phoneme(?=[\s>])", re.IGNORECASE)
+
+_PHONEME_ELEMENT = re.compile(
+    r"""<phoneme(?=[\s>])(?:[^>"']|"[^"]*"|'[^']*')*>.*?</phoneme\s*>""",
+    re.DOTALL | re.IGNORECASE)
+
+
+#: A word as aportuguesador reads it: letters, joined by ``-`` or an apostrophe.
+_WORD = re.compile(r"[^\W\d_]+(?:[-'\u2019][^\W\d_]+)*")
+
+
+def _has_dictionary_reading(word: str, lect: str, lexicon: Container[str]) -> bool:
+    word = word.lower()
+    return word in lexicon or any(
+        lect.startswith(k) for k in _loanword_vowels().get(word, ()) if k != "source")
+
+
+def respell_foreign(text: str, lect: str, lexicon: Container[str] = ()) -> str:
+    """Replace each foreign word that aportuguesador respells with its
+    Portuguese-letter pronunciation for *lect*. Case, punctuation, spacing and
+    ``<phoneme>`` elements stay as they are. A word keeps its spelling when the
+    lect's packaged *lexicon* holds it, or when :data:`loanword_vowels.json`
+    holds dictionary vowels for it: both are readings of a dictionary entry."""
+    lang = foreign_respell_lang(lect)
+
+    def segment(chunk: str) -> str:
+        new = respell_text(chunk, lang)
+        if new == chunk:
+            return chunk
+        old_words, new_words = _WORD.findall(chunk), iter(_WORD.findall(new))
+        words = {w: next(new_words) for w in old_words}
+        return _WORD.sub(
+            lambda m: m.group() if _has_dictionary_reading(m.group(), lect, lexicon)
+            else words[m.group()],
+            chunk)
+
+    out, pos = [], 0
+    for m in _PHONEME_ELEMENT.finditer(text):
+        out += [segment(text[pos:m.start()]), m.group()]
+        pos = m.end()
+    out.append(segment(text[pos:]))
+    return "".join(out)
+
+
+def respell_runs(runs: List[Tuple[Optional[str], str]], text: str, lect: str,
+                 lexicon: Container[str] = ()) -> List[Tuple[Optional[str], str]]:
+    """Turn each token of *runs* that has a respelling into a Portuguese token.
+
+    *runs* is ``split_runs(text, ...)``. The respelling is Portuguese, so the
+    token leaves the contact lattice whatever its route.
+    """
+    respelled = _TOKEN.findall(respell_foreign(text, lect, lexicon))
+    return [(lang, token) if new == token else (None, new)
+            for (lang, token), new in zip(runs, respelled, strict=True)]
 
 
 def split_runs(text: str, contact: str,
