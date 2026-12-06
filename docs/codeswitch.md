@@ -1,7 +1,7 @@
 # Code-switch handling
 <!-- agent-hint
 covers: how the contact parameter detects, routes and nativizes English, Spanish and French words
-source: tugaphone/codeswitch.py, tugaphone/langdetect.py, tugaphone/data/loanwords.json
+source: tugaphone/codeswitch.py, tugaphone/registry.py, tugaphone/langdetect.py, tugaphone/data/loanwords.json
 generated: no
 verify: .venv/bin/python scripts/check_docs_examples.py docs/codeswitch.md
 see: api.md, numbers.md
@@ -221,12 +221,41 @@ genuinely share Portuguese's character statistics. Where a contact word does sli
 through as Portuguese, **total nativization** would have projected it onto the
 same inventory anyway, so the failure is contained.
 
+## Foreign words with a cited respelling
+
+Before the contact path runs, tugaphone looks up each word in
+[aportuguesador](https://pypi.org/project/aportuguesador/). The package holds
+Portuguese-letter pronunciation respellings of foreign words, each copied from
+a dictionary entry (Priberam). A word with a respelling reads as that Portuguese
+spelling, through the Portuguese lattice of the current lect. The lookup runs
+under every `contact` value, because a respelling is a Portuguese pronunciation.
+
+```python
+ph.phonemize_sentence("o scanner novo", "pt-PT")
+# 'u ˈʃkɐnɛɾ ˈnovu'
+ph.phonemize_sentence("o scânèr novo", "pt-PT")
+# 'u ˈʃkɐnɛɾ ˈnovu'
+```
+
+The lookup ignores case and keeps the punctuation of the sentence. A word with
+no entry is unchanged. A `<phoneme>` element is never respelled.
+
+The lect selects the respelling language: the Brazilian lects and `pt-UY` read
+the `pt-BR` respelling, and every other lect reads the `pt-PT` respelling.
+aportuguesador holds `pt-PT` respellings only, so a Brazilian lect has no word
+to respell.
+
+A word keeps its spelling when the packaged lexicon of the lect holds it, or
+when `tugaphone/data/loanword_vowels.json` holds dictionary vowels for it. Both
+are readings of a dictionary entry. A word that is also a native Portuguese
+word, such as `mister`, is unchanged.
+
 ## The curated loanword lexicon
 
 Both the heuristic and the detector are deliberately conservative, so a common
 tech/consumer loan with no non-native letter, no English digraph and an
 only-marginally-English statistical fit stays Portuguese by design — the "null
-beats wrong" policy above. `airbag` is the clean example: no `k w y` letter, no
+beats wrong" policy above. `mainframe` is the clean example: no `k w y` letter, no
 `th sh wh ck gh ph` digraph, not in the hand-picked stopword list, so on its
 own the heuristic never flags it.
 
@@ -238,13 +267,13 @@ word is still transcribed through the ordinary `en-GB` lattice and nativized by
 the English projection table above, not by a stored pronunciation.
 
 ```python
-ph.phonemize_sentence("Comprei um airbag novo.", "pt-PT", contact="auto")
-# 'kõˈpɾej ˈũ ɛɾbaɡ ˈnovu'
-ph.phonemize_sentence("Comprei um airbag novo.", "pt-PT", contact="none")
-# 'kõˈpɾej ˈũ ɐˈiɾbɐɡ ˈnovu'
+ph.phonemize_sentence("Comprei um mainframe novo.", "pt-PT", contact="auto")
+# 'kõˈpɾej ˈũ mejnfɾejm ˈnovu'
+ph.phonemize_sentence("Comprei um mainframe novo.", "pt-PT", contact="none")
+# 'kõˈpɾej ˈũ maj̃ˈfɾɐmɨ ˈnovu'
 ```
 
-With `contact="auto"`, "airbag" is nativized and "comprei" and "novo" are untouched. With `contact="none"`, "airbag" reads as Portuguese spelling.
+With `contact="auto"`, "mainframe" is nativized and "comprei" and "novo" are untouched. With `contact="none"`, "mainframe" reads as Portuguese spelling.
 
 The list is ported from [logus2k/tts_eu_pt](https://github.com/logus2k/tts_eu_pt)
 (Antonio Cruz, Apache-2.0), which curated it to common nouns only — proper

@@ -115,18 +115,18 @@ def test_o_site_esta_em_baixo(ph):
         assert bad not in auto
 
 
-def test_comprei_um_airbag_novo(ph):
-    # The load-bearing case: "airbag" carries no non-Portuguese letter, no
+def test_comprei_um_mainframe_novo(ph):
+    # The load-bearing case: "mainframe" carries no non-Portuguese letter, no
     # English digraph and is not in the hand-picked stopword list, so the
     # orthographic heuristic on its own never flags it — only the lexicon
     # (or the detector's statistical fit, when available) does.
-    assert is_known_loanword("airbag")
-    auto = ph.phonemize_sentence("Comprei um airbag novo.", "pt-PT", contact="auto")
-    none = ph.phonemize_sentence("Comprei um airbag novo.", "pt-PT", contact="none")
+    assert is_known_loanword("mainframe")
+    auto = ph.phonemize_sentence("Comprei um mainframe novo.", "pt-PT", contact="auto")
+    none = ph.phonemize_sentence("Comprei um mainframe novo.", "pt-PT", contact="none")
     assert auto != none
     for bad in ("ɹ", "ɒ", "ʌ", "θ", "h", "ː"):
         assert bad not in auto
-    # "novo" (Portuguese) stays the same on both sides of "airbag".
+    # "novo" (Portuguese) stays the same on both sides of "mainframe".
     assert auto.split()[0] == none.split()[0]        # "comprei"
     assert auto.split()[-1] == none.split()[-1]       # "novo."
 

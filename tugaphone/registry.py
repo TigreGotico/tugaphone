@@ -192,3 +192,20 @@ def default_contact(lect: str) -> str:
     *portunhol*) embeds Spanish instead.
     """
     return "es" if lect in _SPANISH_CONTACT_LECTS else "en"
+
+
+#: aportuguesador language for each lect that has its own entry. No tugaphone
+#: lect is a US variety today, so the table is empty. A lect not listed takes
+#: ``pt-BR`` when it reads the Brazilian norm and ``pt-PT`` otherwise.
+_FOREIGN_RESPELL_LANGS: Dict[str, str] = {}
+
+
+def foreign_respell_lang(lect: str) -> str:
+    """The aportuguesador language whose respellings ``lect`` reads.
+
+    The Brazilian lects (and ``pt-UY``) read the ``pt-BR`` respelling; every
+    other lect reads ``pt-PT``.
+    """
+    if lect in _FOREIGN_RESPELL_LANGS:
+        return _FOREIGN_RESPELL_LANGS[lect]
+    return "pt-BR" if spelling_norm(lect) == "ao1990-br" else "pt-PT"

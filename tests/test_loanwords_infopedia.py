@@ -23,6 +23,10 @@ LETTER_RULES = frozenset(
     "email jazz".split()
 )
 
+#: aportuguesador respells these, and the respelling reads with a final
+#: reduced vowel that Infopédia does not give.
+RESPELLED = frozenset("chip chat".split())
+
 
 def _rows():
     with open(DATA, encoding="utf-8") as f:
@@ -40,6 +44,10 @@ def _param(word, ipa):
         marks = pytest.mark.xfail(
             strict=True, raises=AssertionError,
             reason="issue 591: loanword read by letter rules")
+    if word in RESPELLED:
+        marks = pytest.mark.xfail(
+            strict=True, raises=AssertionError,
+            reason="the aportuguesador respelling ends in a final reduced vowel")
     return pytest.param(word, ipa, id=word, marks=marks)
 
 

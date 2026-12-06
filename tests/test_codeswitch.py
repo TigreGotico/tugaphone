@@ -267,9 +267,9 @@ def test_a_medial_theta_and_a_cluster_r_keep_their_mapping():
 
 
 def test_pt_pt_keeps_the_tap_and_the_stop():
-    # The source has no European data.
-    assert phonemize("rock", "pt-PT", contact="en").lstrip("ˈ")[0] == "ɾ"
-    assert phonemize("bluetooth", "pt-PT", contact="en").endswith("t")
+    # The source has no European data. "rock" has a respelling, so "reset" and "growth" test the English onset and final th.
+    assert phonemize("reset", "pt-PT", contact="en").lstrip("ˈ")[0] == "ɾ"
+    assert phonemize("growth", "pt-PT", contact="en").endswith("t")
 
 
 # Assis (2007: 194): "verificou-se a influência da forma ortográfica da palavra
@@ -329,7 +329,6 @@ def test_european_english_vowels_unchanged(word, expected):
     ("desktop", "pt-BR", "dɛsktɔp"),
     ("startup", "pt-BR", "staɾtap"),
     ("pickup", "pt-BR", "pikap"),
-    ("backup", "pt-PT", "bakap"),
     ("laptop", "pt-PT", "laptɔp"),
     # <e> keeps the spelling reading: Assis 2007 p.192 §4.3.6, /ə/ → /e/.
     ("ticket", "pt-BR", "tiket"),
