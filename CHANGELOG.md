@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.0a1](https://github.com/TigreGotico/tugaphone/tree/4.1.0a1) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.0.0a1...4.1.0a1)
+
+**Merged pull requests:**
+
+- feat: read foreign words through their aportuguesador respelling [\#632](https://github.com/TigreGotico/tugaphone/pull/632) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.0.0a1](https://github.com/TigreGotico/tugaphone/tree/4.0.0a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.7.1a1...4.0.0a1)
