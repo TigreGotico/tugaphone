@@ -592,12 +592,21 @@ def _toll_free_digits(match: "re.Match[str]") -> str:
 def _read_toll_free(match: "re.Match[str]") -> str:
     """"0800" reads "zero oitocentos". A number with six digits or more after
     it stays as it is: text2spoken reads it as a phone number, and
-    :func:`_say_toll_free_prefix` then reads its "0800". A shorter group is a
-    number of its own ("0800 24 horas")."""
+    :func:`_say_toll_free_prefix` then reads its "0800". A short group that
+    starts with a nonzero digit is a number of its own ("0800 24 horas").
+    Anything else, such as "0800 0123", "(11) 0800-1234" or "0800-24", is a
+    phone shape and keeps the reading of text2spoken."""
     digits = _toll_free_digits(match)
     if len(digits) >= 6:
         return match.group()
-    return "zero oitocentos" + match.group()[match.start(1) - match.start() - 1:] if digits else "zero oitocentos"
+    if match.string[:match.start()].rstrip().endswith(")"):
+        return match.group()
+    if not digits:
+        return "zero oitocentos"
+    separator = match.group()[match.start(1) - match.start() - 1]
+    if digits[0] == "0" or separator == "-":
+        return match.group()
+    return "zero oitocentos" + match.group()[match.start(1) - match.start() - 1:]
 
 
 def _say_toll_free_prefix(spoken: str, text: str) -> str:
@@ -626,8 +635,9 @@ def _read_inch_marks(text: str) -> str:
     return "".join(pieces) + text[last:]
 
 
-_PLAIN_NUMBER = re.compile(r"\d+(?:,\d+)?")
-_JOINED_BEFORE = re.compile(r"(?:\d\s*[x×/–—−-]|[+−-])\s*\Z")
+_PLAIN_NUMBER = re.compile(r"\d+(?:,\d+)?|\d{1,3}(?:\.\d{3})+")
+_JOINED_BEFORE = re.compile(r"(?:\d\s*[x×/–—−-]\s*|[+−-])\Z")
+_SCALE_WORDS = frozenset("milhão milhões bilhão bilhões trilhão trilhões".split())
 
 
 def _br_unit_name(match: "re.Match[str]") -> str:
@@ -635,12 +645,13 @@ def _br_unit_name(match: "re.Match[str]") -> str:
     stands: text2spoken reads it in its context ("2 x 10 W", "100–240 V").
     The number of "mAh" reads here, because the feminine "hora" at the end of
     the name would give it the feminine. A number that is joined to another
-    ("2 x 2000 mAh") or signed keeps its symbol, as text2spoken reads it. A fraction before
-    "pol" ("3/4 pol") keeps its reading. A period after "pol" ends the
-    abbreviation, and stays only at a sentence end."""
+    ("2 x 2000 mAh") or signed keeps its symbol, as text2spoken reads it. A
+    unit after a fraction ("50/60Hz", "3/4 pol") keeps the reading that
+    text2spoken gives. A period after "pol" ends the abbreviation, and stays
+    only at a sentence end."""
     number, symbol, period = match.groups()
     before = match.string[:match.start()]
-    if symbol == "pol" and before.endswith("/") and before[-2:-1].isdigit():
+    if before.endswith("/") and before[-2:-1].isdigit():
         return match.group()
     number = _DECIMAL_DOT.fullmatch(number) and number.replace(".", ",") or number
     plural = _SINGULAR_NUMBER.fullmatch(number) is None
@@ -648,6 +659,8 @@ def _br_unit_name(match: "re.Match[str]") -> str:
         if not _PLAIN_NUMBER.fullmatch(number) or _JOINED_BEFORE.search(before):
             return match.group()
         number = text2spoken_reading(number, "pt-BR", gender="masculine")
+        if number.split()[-1] in _SCALE_WORDS:
+            number += " de"
     rest = match.string[match.end():].lstrip()
     keep_period = period and (symbol != "pol" or not rest or not rest[0].islower())
     return f"{number} {BR_UNIT_NAMES[symbol][plural]}" + ("." if keep_period else "")

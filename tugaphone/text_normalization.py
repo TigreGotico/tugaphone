@@ -164,7 +164,8 @@ _BR_ABBREVIATIONS = {
 _BR_TITLES = frozenset({"professora", "telefone"})
 _BR_LABELS = {"Obs.": "Observação", "Ex.": "Exemplo"}
 _BR_LETTER_ABBREVIATION = "S.A."
-_BLOCK_LABEL = re.compile(r"[A-Z]|\d+[A-Z]?")
+_BLOCK_LABEL = re.compile(r"[A-Z]|\d+[A-Za-z]?")
+_BLOCK_CAPITAL = re.compile(r"[A-Z]")
 
 _LEAD_PUNCT = "(“\"'¿¡«"
 
@@ -188,10 +189,32 @@ def _is_number(word: str) -> bool:
     return core[:1].isdigit() or _roman_value(core) is not None
 
 
+_LABEL_BEFORE = frozenset("""no do ao pelo num um o meu seu nosso neste nesse deste desse
+    e ou para em de""".split())
+_DASHES = frozenset({"-", "–", "—"})
+
+
 def _labels_unit(words: list[str], i: int) -> bool:
-    """Whether a letter or a number follows ``words[i]`` as a label ("apto.
-    302", "bl. B"). Without one, "apto." is the adjective at a sentence end."""
-    return i + 1 < len(words) and _BLOCK_LABEL.fullmatch(_split_edges(words[i + 1])[1]) is not None
+    """Whether ``words[i]`` ("apto.", "bl.") stands before a label of a flat or
+    a block, as in "no apto. 302" or "Rua A, 10, bl. B". Both sides must
+    agree. After: a number ("302", "12B", "nº 12", "(302)") or a capital letter
+    that no lowercase word follows ("bl. A casa" is a sentence). Before: the
+    start of the text, a comma, colon, semicolon, bracket or dash, or an
+    article or preposition. Otherwise "apto." is the adjective at the end of a
+    sentence ("Ele está apto. 2024 será melhor.")."""
+    if i + 1 >= len(words):
+        return False
+    previous = words[i - 1] if i else ""
+    lead = _abbreviation_edges(words[i])[0]
+    if (i and not lead and not previous.endswith((",", ":", ";", "(")) and previous not in _DASHES
+            and previous.lower() not in _LABEL_BEFORE):
+        return False
+    _, label, trail = _split_edges(words[i + 1])
+    if label.lower() in ("nº", "n.º") and i + 2 < len(words):
+        label = _split_edges(words[i + 2])[1]
+    elif _BLOCK_CAPITAL.fullmatch(label) and not trail and i + 2 < len(words) and words[i + 2][:1].islower():
+        return False
+    return _BLOCK_LABEL.fullmatch(label) is not None
 
 
 def _expansion(words: list[str], i: int, lang: str = "pt-PT") -> str | None:

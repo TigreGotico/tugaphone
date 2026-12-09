@@ -262,8 +262,6 @@ def test_apto_before_a_label_is_apartamento(text, spoken):
     ("Potência de 2.000.000 W.", "Potência de dois milhões de watts."),
     ('Tubo de 3/4".', 'Tubo de três quartos".'),
     ('Registro de 1/2".', 'Registro de um meio".'),
-    ("Tubo de 3/4 pol.", "Tubo de três quartos pol."),
-    ("Bateria 2 x 2000 mAh.", "Bateria dois vezes dois mil mAh."),
     ("Bateria de 5000mAh.", "Bateria de cinco mil miliampères-hora."),
 ])
 def test_unit_number_reads_in_its_context(text, spoken):
@@ -311,10 +309,96 @@ def test_toll_free_prefix_before_a_short_number(text, spoken):
     ("Ligue 0800 123 4567, 4004 1234 ou (11) 3456-7890.",
      "Ligue zero oitocentos um dois três quatro cinco seis sete, quatro zero zero quatro um dois três quatro"
      " ou um um três quatro cinco seis sete oito nove zero."),
-    ("4004 1234 para capitais ou 0800 123 4567 para as demais regiões.",
-     "4004 1234 para capitais ou zero oitocentos um dois três quatro cinco seis sete para as demais regiões."),
 ])
 def test_toll_free_number_beside_other_phone_numbers(text, spoken):
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         assert normalize_text(text, BR) == spoken
+
+
+@pytest.mark.xfail(strict=True, reason="a fraction before pol is left unread: 'três quartos de polegada' needs a fraction reader")
+def test_fraction_of_an_inch():
+    assert normalize_text("Tubo de 3/4 pol.", BR) == "Tubo de três quartos de polegada."
+
+
+@pytest.mark.xfail(strict=True, reason="mAh after a product reads as the symbol: the number needs the masculine inside the product")
+def test_mah_after_a_product():
+    assert normalize_text("Bateria 2 x 2000 mAh.", BR) == "Bateria dois vezes dois mil miliampères-hora."
+
+
+@pytest.mark.xfail(strict=True, reason="text2spoken drops 4004 when the first of two phone numbers is not a 0800 number")
+def test_phone_number_before_toll_free_number():
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        assert normalize_text("4004 1234 para capitais ou 0800 123 4567 para as demais regiões.", BR) == (
+            "quatro zero zero quatro um dois três quatro para capitais ou "
+            "zero oitocentos um dois três quatro cinco seis sete para as demais regiões.")
+
+
+@pytest.mark.parametrize("text", [
+    "Ele está apto. A prova foi fácil.", "Ele está apto. O médico confirmou.",
+    "Ela não está apta, mas ele está apto. O médico confirmou.", "Ele está apto. E agora?",
+    "Considerado apto. B é a nota dele.", "O aluno está apto. 3 colegas também.",
+    "O candidato foi considerado apto. 12 vagas foram preenchidas.",
+    "O paciente está apto. 2 dias depois teve alta.", "Ele está apto. 2024 será melhor.",
+    "Ele mora no bl. A casa é grande.", "Mora no bl. Amanhã muda.",
+])
+def test_apto_and_bl_after_a_verb_stay(text):
+    assert normalize_text(text, BR) == normalize_text(text, PT)
+
+
+@pytest.mark.parametrize("text, spoken", [
+    ("apto. 302", "apartamento trezentos e dois"),
+    ("Apto. 12B", "apartamento 12B"),
+    ("apto. A", "apartamento A"),
+    ("APTO. 302", "apartamento trezentos e dois"),
+    ("Apto.: 302", "apartamento: trezentos e dois"),
+    ("apto. (302)", "apartamento (trezentos e dois)"),
+    ("Rua das Flores, 100, apto. 302", "Rua das Flores, cem, apartamento trezentos e dois"),
+    ("Moro no apto. 31.", "Moro no apartamento trinta e um."),
+    ("Bloco B, apto. 12", "Bloco B, apartamento doze"),
+    ("Fica no bl. 3.", "Fica no bloco três."),
+    ("Rua A, 10 - Apto. 21 - Centro.", "Rua A, dez - apartamento vinte e um - Centro."),
+])
+def test_apto_and_bl_before_a_label_expand(text, spoken):
+    assert normalize_text(text, BR) == spoken
+
+
+@pytest.mark.parametrize("text, spoken", [
+    ("Bateria de 5.000 mAh.", "Bateria de cinco mil miliampères-hora."),
+    ("Bateria de 10.000 mAh.", "Bateria de dez mil miliampères-hora."),
+    ("Power bank de 20.000 mAh.", "Power bank de vinte mil miliampères-hora."),
+    ("Bateria: 5.000 mAh", "Bateria: cinco mil miliampères-hora"),
+    ("Bateria de 4.500 mAh e carregador de 67 W.",
+     "Bateria de quatro mil e quinhentos miliampères-hora e carregador de sessenta e sete watts."),
+    ("Bateria de 5.000mAh.", "Bateria de cinco mil miliampères-hora."),
+    ("Power bank de 20.000mAh com carregamento rápido.",
+     "Power bank de vinte mil miliampères-hora com carregamento rápido."),
+    ("Bateria - 5000 mAh", "Bateria - cinco mil miliampères-hora"),
+    ("- 5000 mAh", "- cinco mil miliampères-hora"),
+    ("Bateria de 1000000 mAh.", "Bateria de um milhão de miliampères-hora."),
+    ("Bateria de 1.000.000 mAh.", "Bateria de um milhão de miliampères-hora."),
+])
+def test_mah_thousands_and_list_dash(text, spoken):
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        assert normalize_text(text, BR) == spoken
+
+
+@pytest.mark.parametrize("text, spoken", [
+    ("Bivolt 50/60Hz.", "Bivolt 50/60Hz."),
+    ("Memória 8/16GB.", "Memória 8/16GB."),
+    ("Entrada 100-240V, 50/60Hz.", "Entrada cem a duzentos e quarenta volts, 50/60Hz."),
+])
+def test_unit_after_a_fraction_stays_unread(text, spoken):
+    with pytest.warns(UserWarning, match="no reading for"):
+        assert normalize_text(text, BR) == spoken
+
+
+@pytest.mark.parametrize("text, spoken", [
+    ("Ligue 0800 0123.", "Ligue zero oito zero zero zero um dois três."),
+    ("Ligue 0800 0800.", "Ligue zero oito zero zero zero oito zero zero."),
+    ("Tel.: (11) 0800-1234.", "Telefone: um um zero oito zero zero um dois três quatro."),
+])
+def test_toll_free_inside_another_phone_shape_keeps_the_digits(text, spoken):
+    assert normalize_text(text, BR) == spoken

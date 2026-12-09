@@ -415,8 +415,10 @@ before the number and no prime comes before it: `Vi o filme "Apollo 13"` and
 `Um tempo de 1' 30"` stay as written.
 
 **Abbreviations.** `Profa.`, `depto.`, `Ltda.`, `Tel.` and `S.A.` ("ésse á")
-expand in any case. `bl.` and `apto.` expand before a capital letter or a number
-only: at a sentence end, "está apto." keeps the adjective.
+expand in any case. `bl.` and `apto.` expand only before a number or a capital
+letter that labels the block or the flat ("apto. 302", "bl. B"), and only
+after the start of the text, a comma, a colon or a dash, or an article or a
+preposition ("no apto. 31"). After a verb, "está apto." keeps the adjective.
 `Obs.:` and `Ex.:` expand before their colon only, so `Ex.ª` is the same as in
 `pt-PT`.
 
@@ -431,7 +433,7 @@ not labels, because `220V` and `65W` are units.
 
 **Toll-free prefix and postal code.** `0800` reads "zero oitocentos". The groups
 of digits after it read one by one when they hold six digits or more, as in
-"0800 123 4567"; a shorter group ("0800 24 horas") reads as a number. A CEP of five digits, a hyphen and three
+"0800 123 4567"; a shorter group that starts with a nonzero digit ("0800 24 horas") reads as a number. A short group that starts with 0, and a prefix after a bracket or before a hyphen, keep the reading of text2spoken. A CEP of five digits, a hyphen and three
 digits reads digit by digit.
 
 **Month and year.** A month of 01 to 12, a slash and a year of 1900 to 2100 read
