@@ -454,7 +454,9 @@ text ("EM 2020 E A CRISE" stays as written). A run whose letters are all A, E
 or O is not a run ("Plano A E O Plano B" stays as written). A single capital
 letter with a period that ends a run is a letter, not an abbreviation: "Q R."
 reads "quê érre". It stays an abbreviation when a lower-case word or a digit
-follows, so "Bloco A R. das Flores" reads "Bloco A Rua das Flores". An accented
+follows, so "Bloco A R. das Flores" reads "Bloco A Rua das Flores". "R." also
+stays "Rua" before a capitalised word: "Quadra B R. Sete" reads "Quadra B Rua
+Sete", and "O código Q R. Depois veja." reads "Q Rua Depois". An accented
 capital belongs to the run, and it keeps its written form: "C Ô C O." reads
 "cê Ô cê ó". A capitalised word after the letter ("Ala B D. Pedro II") is not
 handled: the letters read by name. The rules do not see a sentence start after
