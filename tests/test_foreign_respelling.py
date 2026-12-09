@@ -72,12 +72,20 @@ def test_phoneme_element_is_not_respelled():
     assert respell_foreign(text, "pt-PT") == text
 
 
-def test_pt_br_has_no_respelling_for_the_priberam_words():
-    # aportuguesador holds Priberam (European) respellings only, so a pt-BR
-    # lect leaves the word to the earlier path.
+def test_pt_br_reads_the_respelling_of_another_variety_when_it_has_none():
+    # Priberam |daunelôude| is a pt-PT respelling; aportuguesador gives it for pt-BR too.
     assert foreign_respell_lang("pt-BR") == "pt-BR"
-    assert aportuguesador.respell("download", "pt-BR") is None
-    assert respell_foreign("download", "pt-BR") == "download"
+    assert aportuguesador.respell("download", "pt-BR") == "daunelôude"
+    assert respell_foreign("download", "pt-BR") == "daunelôude"
+
+
+@pytest.mark.parametrize("word,expected", [
+    ("hobby", "róbi"),      # en.wiktionary, Brazil /ˈʁɔ.bi/; Priberam |óbi|
+    ("laser", "lêizer"),    # en.wiktionary, Brazil /ˈlej.zeʁ/; Priberam |lâizèr|
+    ("jazz", "jazz"),       # WikiPron, Brazil d͡ʒ ɛ s: no respelling, so the word keeps its spelling
+])
+def test_pt_br_has_its_own_value_where_a_brazilian_source_differs(word, expected):
+    assert respell_foreign(word, "pt-BR") == expected
 
 
 @pytest.mark.parametrize("lect,lang", [
