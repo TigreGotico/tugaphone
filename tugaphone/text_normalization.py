@@ -32,7 +32,8 @@ from tugalex import TugaLexicon
 
 from tugaphone.number_utils import (
     UNIT_NAMES, _SIGNED_NUMBER, expand_clock_times, read_numbers,
-    separate_unit_symbols, split_number_ranges, text2spoken_reading, warn_unread_digits)
+    separate_unit_symbols, split_number_ranges, text2spoken_reading, text2spoken_tag,
+    warn_unread_digits)
 
 _DATA = Path(__file__).parent / "data"
 
@@ -147,6 +148,25 @@ _EXCELENCIA_PLURAL = {"Ex.as": True, "Exas.": True, "Ex.ª": False, "Exa.": Fals
 # Punctuation after an abbreviation's own period ("V. Ex.ª, obrigado").
 _ABBREVIATION_TRAIL = ",;:!?)\"”»"
 
+# pt-BR only. ABL, Vocabulário Ortográfico, list of reductions: "apto"
+# apartamento (printed there with no period), "Ltda." limitada, "S.A."
+# sociedade anônima (read by its letters, "ésse á", as Brazilians say it),
+# "Prof.ª" professora, "dep." departamento, "obs." observação, "ex." exemplo,
+# "tel." telefone. "Profa.", "depto." and "bl." (bloco) have no source. The
+# forms match in any case ("Apto.", "LTDA."). "Obs.:" and "Ex.:" expand only
+# before their colon, because "ex." is also "exército" and "Ex.ª" is another
+# word. "bl." and "apto." expand only before a letter or a number that labels
+# the block or the flat: at a sentence end "apto." is the adjective.
+_BR_ABBREVIATIONS = {
+    "profa.": "professora", "apto.": "apartamento", "depto.": "departamento",
+    "ltda.": "limitada", "tel.": "telefone",
+}
+_BR_TITLES = frozenset({"professora", "telefone"})
+_BR_LABELS = {"Obs.": "Observação", "Ex.": "Exemplo"}
+_BR_LETTER_ABBREVIATION = "S.A."
+_BLOCK_LABEL = re.compile(r"[A-Z]|\d+[A-Za-z]?")
+_BLOCK_CAPITAL = re.compile(r"[A-Z]")
+
 _LEAD_PUNCT = "(“\"'¿¡«"
 
 
@@ -169,11 +189,69 @@ def _is_number(word: str) -> bool:
     return core[:1].isdigit() or _roman_value(core) is not None
 
 
-def _expansion(words: list[str], i: int) -> str | None:
+_LABEL_BEFORE = frozenset("""no do ao pelo num um o meu seu nosso neste nesse deste desse
+    e ou para em de""".split())
+_DASHES = frozenset({"-", "–", "—"})
+
+
+_CONJUNCTION_BEFORE = frozenset("e ou para em de o um".split())
+_OWNED_BEFORE = frozenset("no do ao pelo num neste nesse deste desse meu seu nosso".split())
+
+
+def _is_lowercase_word(token: str) -> bool:
+    return _split_edges(token)[1][:1].islower()
+
+
+def _labels_unit(words: list[str], i: int, line_starts: frozenset[int] = frozenset()) -> bool:
+    """Whether ``words[i]`` ("apto.", "bl.") stands before a label of a flat or
+    a block, as in "no apto. 302" or "Rua A, 10, bl. B". Both sides must
+    agree. After: a number ("302", "12B", "nº 12", "(302)") or a capital
+    letter, and no lowercase word follows the label ("bl. A casa" and "apto. 3
+    dias depois" are sentences). Only after "no", "do", "ao" and the like may a
+    lowercase word follow a number ("no apto. 45 do bloco 2"), and not for
+    "bl.". Before: the start of the text or of a line, a comma, colon,
+    semicolon, bracket or dash, or an article or preposition. Otherwise "apto."
+    is the adjective at the end of a sentence ("Ele está apto. 2024 será
+    melhor.")."""
+    if i + 1 >= len(words):
+        return False
+    previous = words[i - 1] if i else ""
+    lead = _abbreviation_edges(words[i])[0]
+    if (i and i not in line_starts and not lead and not previous.endswith((",", ":", ";", "("))
+            and previous not in _DASHES and previous.lower() not in _LABEL_BEFORE):
+        return False
+    last = i + 1
+    _, label, trail = _split_edges(words[last])
+    if label.lower() in ("nº", "n.º") and i + 2 < len(words):
+        last = i + 2
+        _, label, trail = _split_edges(words[last])
+    if _BLOCK_LABEL.fullmatch(label) is None:
+        return False
+    if label.isalpha() and previous.lower() in _CONJUNCTION_BEFORE and not lead:
+        return False  # "e apto. A, B e C" lists adjectives
+    owned = (_abbreviation_edges(words[i])[1].lower() == "apto." and i > 0
+             and previous.lower() in _OWNED_BEFORE and label[0].isdigit())
+    return trail != "" or owned or last + 1 >= len(words) or not _is_lowercase_word(words[last + 1])
+
+
+def _expansion(words: list[str], i: int, lang: str = "pt-PT",
+               line_starts: frozenset[int] = frozenset()) -> str | None:
     """The words that the abbreviation ``words[i]`` stands for in its
     context, or None when ``words[i]`` is not read as an abbreviation there."""
-    core = _abbreviation_edges(words[i])[1]
+    _, core, trail = _abbreviation_edges(words[i])
     following = _abbreviation_edges(words[i + 1])[1] if i + 1 < len(words) else None
+    if text2spoken_tag(lang) == "pt-BR":
+        if core == _BR_LETTER_ABBREVIATION:
+            return "ésse á"
+        if core.lower() == "apto." and not _labels_unit(words, i, line_starts):
+            return None
+        if core.lower() in _BR_ABBREVIATIONS:
+            expansion = _BR_ABBREVIATIONS[core.lower()]
+            return expansion.capitalize() if core[0].isupper() and expansion in _BR_TITLES else expansion
+        if core in _BR_LABELS and trail.startswith(":"):
+            return _BR_LABELS[core]
+        if core.lower() == "bl." and _labels_unit(words, i, line_starts):
+            return "bloco"
     possessive = _POSSESSIVES.get(core)
     if possessive is not None and following in _EXCELENCIA_PLURAL:
         return possessive[_EXCELENCIA_PLURAL[following]]
@@ -219,9 +297,9 @@ def _is_marker_number(words: list[str], j: int, is_foreign: Callable[[str], bool
 
 
 def _is_portuguese_abbreviation(words: list[str], i: int,
-                                is_foreign: Callable[[str], bool]) -> bool:
+                                is_foreign: Callable[[str], bool], lang: str) -> bool:
     core = _abbreviation_edges(words[i])[1]
-    if core == "R." or _expansion(words, i) is None:
+    if core == "R." or _expansion(words, i, lang) is None:
         return False
     if core.lower() in _REFERENCE_MARKERS:
         return i + 1 < len(words) and _is_marker_number(words, i + 1, is_foreign)
@@ -229,7 +307,8 @@ def _is_portuguese_abbreviation(words: list[str], i: int,
 
 
 def stays_portuguese(words: list[str], i: int,
-                     is_foreign: Callable[[str], bool] = lambda word: False) -> bool:
+                     is_foreign: Callable[[str], bool] = lambda word: False,
+                     lang: str = "pt-PT") -> bool:
     """Whether code-switch routing must keep ``words[i]`` Portuguese because
     only Portuguese reads it in its context.
 
@@ -240,25 +319,31 @@ def stays_portuguese(words: list[str], i: int,
     because it is also an initial ("George R. R. Martin"). ``is_foreign``
     is the router's decision for a single word; it decides whether a single
     I, V or X after a marker is its number."""
-    if _is_portuguese_abbreviation(words, i, is_foreign):
+    if _is_portuguese_abbreviation(words, i, is_foreign, lang):
         return True
     previous = _abbreviation_edges(words[i - 1])[1].lower() if i > 0 else None
     return (previous in _REFERENCE_MARKERS
-            and _is_portuguese_abbreviation(words, i - 1, is_foreign))
+            and _is_portuguese_abbreviation(words, i - 1, is_foreign, lang))
 
 
-def expand_abbreviations(text: str) -> str:
+def expand_abbreviations(text: str, lang: str = "pt-PT") -> str:
     """"Sr. Silva" -> "Senhor Silva"; "D. Maria" -> "Dona Maria"; "n.º 4" ->
     "número 4"; "Av." and "R." -> "Avenida" and "Rua" before any word or at a
-    sentence end; "Cap. 3" -> "Capítulo 3"; "(art. 5.º)" -> "(artigo 5.º)"."""
+    sentence end; "Cap. 3" -> "Capítulo 3"; "(art. 5.º)" -> "(artigo 5.º)".
+    pt-BR also expands the forms of ``_BR_ABBREVIATIONS``: "Ltda." -> "limitada"."""
     words = text.split()
+    # The first word after a line break starts a line, as the text start does.
+    line_starts = frozenset(i for i, m in enumerate(re.finditer(r"\s*\S+", text)) if "\n" in m.group()[:len(m.group()) - len(m.group().lstrip())])
     out = []
     for i, w in enumerate(words):
-        expansion = _expansion(words, i)
+        expansion = _expansion(words, i, lang, line_starts)
         if expansion is None:
             out.append(w)
             continue
-        lead, _, trail = _abbreviation_edges(w)
+        lead, core, trail = _abbreviation_edges(w)
+        if (i == len(words) - 1 and not trail and text2spoken_tag(lang) == "pt-BR"
+                and (core == _BR_LETTER_ABBREVIATION or core.lower() in _BR_ABBREVIATIONS)):
+            trail = "."  # the abbreviation's period also ends the sentence
         out.append(lead + expansion + trail)
     return " ".join(out)
 
@@ -340,12 +425,15 @@ def _is_caps_word(core: str) -> bool:
     return any(c.isalpha() for c in core) and core == core.upper()
 
 
-def _caps_run(cores: list[str], i: int) -> range:
-    """The indices of the run of all-caps words around cores[i]."""
+def _caps_run(cores: list[str], i: int, trails: list[str] | None = None) -> range:
+    """The indices of the run of all-caps words around cores[i]. With
+    ``trails``, a comma, semicolon or colon after a word ends the run."""
+    def joined(j: int) -> bool:
+        return trails is None or not trails[j].startswith((",", ";", ":"))
     start, end = i, i
-    while start > 0 and _is_caps_word(cores[start - 1]):
+    while start > 0 and _is_caps_word(cores[start - 1]) and joined(start - 1):
         start -= 1
-    while end + 1 < len(cores) and _is_caps_word(cores[end + 1]):
+    while end + 1 < len(cores) and _is_caps_word(cores[end + 1]) and joined(end):
         end += 1
     return range(start, end + 1)
 
@@ -431,6 +519,9 @@ def expand_regnal_numerals(text: str, lang: str = "pt-PT") -> str:
 # letters ("CTT", "BMW"). An acronym read as a word (NASA, UNESCO, FIFA, NATO,
 # OTAN, SIDA, OVNI) has a vowel, so it passes through unspelled.
 # ---------------------------------------------------------------------------
+# pt-BR names that differ from pt-PT: Michaelis (michaelis.uol.com.br) lists
+# "cá" (K), "dáblio" (W), "eme" (M) and "ene" (N). Its "éle", "efe", "erre"
+# and "esse" (S) entries give the pt-PT names, so F, L, R and S stay.
 _LETTER_NAMES = {
     "A": "á", "B": "bê", "C": "cê", "D": "dê", "E": "é", "F": "éfe", "G": "gê",
     "H": "agá", "I": "i", "J": "jota", "K": "capa", "L": "éle", "M": "éme",
@@ -440,20 +531,25 @@ _LETTER_NAMES = {
 }
 
 
-def _spell_letters(acronym: str) -> str:
-    return " ".join(_LETTER_NAMES[c] for c in acronym)
+_BR_LETTER_NAMES = {**_LETTER_NAMES, "K": "cá", "M": "eme", "N": "ene", "W": "dáblio"}
 
 
-_ACRONYMS = {
-    "IA": "i á", "LLM": "éle éle éme", "UTC": "u tê cê", "TTS": "tê tê ésse",
-    "PT": "pê tê", "EU": "e u",
-    **{a: _spell_letters(a) for a in
-       ("GPS", "USB", "PDF", "SMS", "CPU", "URL", "API", "IVA", "IRS", "NIF", "SNS", "PS", "PSD")},
-}
+def _spell_letters(acronym: str, lang: str = "pt-PT") -> str:
+    names = _BR_LETTER_NAMES if text2spoken_tag(lang) == "pt-BR" else _LETTER_NAMES
+    return " ".join(names[c] for c in acronym)
+
+
+_FIXED_ACRONYMS = {"IA": "i á", "EU": "e u"}
+_SPELLED_ACRONYMS = frozenset((
+    "LLM UTC TTS PT GPS USB PDF SMS CPU URL API IVA IRS NIF SNS PS PSD").split())
+# Brazilians spell these, and each has a vowel letter. No source lists them;
+# they are the common ones in Brazilian text. Acronyms that Brazilians read as
+# words (CEP, ONU, SUS, RAM, LED, NASA) stay out.
+_BR_SPELLED_ACRONYMS = frozenset("TI HDMI IPVA IP INSS IPTU IBGE OAB".split())
 # Acronyms whose letters also spell a Portuguese word ("IA" and the verb
-# form "ia", "EU" and the pronoun "eu"): inside all-caps text ("ELE IA SAIR",
-# "EU VI O FILME") they are the word.
-_WORD_ACRONYMS = frozenset({"IA", "EU"})
+# form "ia", "EU" and the pronoun "eu", "TI" and "ti"): inside all-caps text
+# ("ELE IA SAIR", "EU VI O FILME") they are the word.
+_WORD_ACRONYMS = frozenset({"IA", "EU", "TI"})
 
 _TRAIL_PUNCT_WIDE = ".,;:!?)\"”»…"
 
@@ -468,12 +564,12 @@ def _split_edges(w: str) -> tuple[str, str, str]:
     return w[:i], w[i:j], w[j:]
 
 
-def _in_caps_text(cores: list[str], i: int) -> bool:
+def _in_caps_text(cores: list[str], i: int, trails: list[str] | None = None) -> bool:
     """Whether cores[i] stands in a run of all-caps words that holds another
     word of two or more letters ("ELA E EU"), so the run is all-caps text and
     not one acronym in mixed-case text ("A IA aprende")."""
     return any(j != i and sum(c.isalpha() for c in cores[j]) >= 2
-               for j in _caps_run(cores, i))
+               for j in _caps_run(cores, i, trails))
 
 
 _CONSONANT_ONLY = re.compile(r"[BCDFGHJKLMNPQRSTVWXZ]{2,}")
@@ -489,19 +585,49 @@ def _is_consonant_acronym(core: str, prev_core: str, cores: list[str], i: int) -
             and not _in_caps_text(cores, i))
 
 
-def expand_acronyms(text: str) -> str:
+def _letter_run(cores: list[str], trails: list[str], start: int) -> range:
+    """The run of single capital letters that starts at ``start``. Only the
+    last letter of a run has trailing punctuation ("P H D."). A leading A, E
+    or O is the article or the conjunction, so the run starts after it."""
+    end = start
+    while end < len(cores) and len(cores[end]) == 1 and cores[end].isascii() and cores[end].isupper():
+        end += 1
+        if trails[end - 1]:
+            break
+    while start < end and cores[start] in "AEO":
+        start += 1
+    return range(start, end)
+
+
+def expand_acronyms(text: str, lang: str = "pt-PT") -> str:
     """"IA" -> "i á"; lowercase "ia"/"eu" (ordinary words) are untouched;
-    "CTT" -> "cê tê tê"."""
+    "CTT" -> "cê tê tê". pt-BR also spells "TI" and the acronyms of
+    ``_BR_SPELLED_ACRONYMS``, and a run of two or more single capital letters
+    ("H Q" -> "agá quê")."""
+    brazilian = text2spoken_tag(lang) == "pt-BR"
     words = text.split()
-    cores = [_split_edges(w)[1] for w in words]
+    edges = [_split_edges(w) for w in words]
+    cores = [e[1] for e in edges]
+    trails = [e[2] for e in edges]
+    spelled_letters = set()
+    if brazilian:
+        i = 0
+        while i < len(words):
+            run = _letter_run(cores, trails, i)
+            if len(run) >= 2:
+                spelled_letters.update(run)
+            i = max(run.stop, i + 1)
     out = []
     for i, w in enumerate(words):
-        lead, core, trail = _split_edges(w)
-        repl = _ACRONYMS.get(core)
-        if core in _WORD_ACRONYMS and _in_caps_text(cores, i):
+        lead, core, trail = edges[i]
+        repl = _FIXED_ACRONYMS.get(core)
+        if core in _SPELLED_ACRONYMS or (brazilian and core in _BR_SPELLED_ACRONYMS):
+            repl = _spell_letters(core, lang)
+        if core in _WORD_ACRONYMS and _in_caps_text(cores, i, trails if core == "TI" else None):
             repl = None
-        if repl is None and _is_consonant_acronym(core, cores[i - 1] if i > 0 else "", cores, i):
-            repl = _spell_letters(core)
+        if repl is None and (i in spelled_letters
+                             or _is_consonant_acronym(core, cores[i - 1] if i > 0 else "", cores, i)):
+            repl = _spell_letters(core, lang)
         out.append(lead + (repl if repl is not None else core) + trail)
     return " ".join(out)
 
@@ -520,14 +646,24 @@ def expand_acronyms(text: str) -> str:
 # spelled, because the unit reader reads a symbol only after digits.
 # ---------------------------------------------------------------------------
 _LETTER_DIGIT_CODE = re.compile(r"([A-Z]{1,3}|[a-z]{1,2})(\d+)")
+# pt-BR labels of a digit and a capital letter ("4K" -> "quatro cá"). A
+# general digit-capital rule would catch the units "220V" and "65W". No
+# dictionary lists these labels.
+_BR_DIGIT_LABELS = frozenset("2D 3D 4D 3G 4G 5G 4K 8K".split())
 
 
 def expand_letter_digit_codes(text: str, lang: str = "pt-PT") -> str:
-    """"T2" -> "tê dois"; "RTP2" -> "érre tê pê dois"; "10 m2" is untouched."""
+    """"T2" -> "tê dois"; "RTP2" -> "érre tê pê dois"; "10 m2" is untouched.
+    pt-BR also reads the labels of ``_BR_DIGIT_LABELS``: "4K" -> "quatro cá"."""
+    brazilian = text2spoken_tag(lang) == "pt-BR"
     words = text.split()
     out = []
     for i, w in enumerate(words):
         lead, core, trail = _split_edges(w)
+        if brazilian and core in _BR_DIGIT_LABELS:
+            number = text2spoken_reading(core[0], lang, gender="masculine")
+            out.append(f"{lead}{number} {_spell_letters(core[1], lang)}{trail}")
+            continue
         match = _LETTER_DIGIT_CODE.fullmatch(core)
         previous = _split_edges(words[i - 1])[1] if i > 0 else ""
         after_number = _SIGNED_NUMBER.fullmatch(previous) is not None
@@ -536,7 +672,7 @@ def expand_letter_digit_codes(text: str, lang: str = "pt-PT") -> str:
             continue
         letters, digits = match.groups()
         number = text2spoken_reading(digits, lang, gender="masculine")
-        out.append(f"{lead}{_spell_letters(letters.upper())} {number}{trail}")
+        out.append(f"{lead}{_spell_letters(letters.upper(), lang)} {number}{trail}")
     return " ".join(out)
 
 
@@ -551,8 +687,8 @@ def normalize_text(text: str, lang: str = "pt-PT") -> str:
     spelled out comes back unchanged. A form with digits that is still
     unread gives an :class:`tugaphone.number_utils.UnreadFormWarning`.
     """
-    spoken = expand_abbreviations(text)
-    spoken = expand_acronyms(spoken)
+    spoken = expand_abbreviations(text, lang)
+    spoken = expand_acronyms(spoken, lang)
     spoken = expand_letter_digit_codes(spoken, lang)
     spoken = expand_regnal_numerals(read_numbers(spoken, lang), lang)
     warn_unread_digits(spoken, text, lang)

@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.1a1](https://github.com/TigreGotico/tugaphone/tree/4.1.1a1) (2026-12-09)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.0a1...4.1.1a1)
+
+**Merged pull requests:**
+
+- fix: read pt-BR units, abbreviations, acronyms and letter names \(\#635, \#636\) [\#637](https://github.com/TigreGotico/tugaphone/pull/637) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.1.0a1](https://github.com/TigreGotico/tugaphone/tree/4.1.0a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.0.0a1...4.1.0a1)
@@ -388,10 +396,6 @@
 ## [3.6.1a1](https://github.com/TigreGotico/tugaphone/tree/3.6.1a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.0a6...3.6.1a1)
-
-**Merged pull requests:**
-
-- fix\(benchmark\): an unstressed \[ɨ\] glides only before a stressed vowel [\#501](https://github.com/TigreGotico/tugaphone/pull/501) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.0a6](https://github.com/TigreGotico/tugaphone/tree/3.6.0a6) (2026-11-28)
 
