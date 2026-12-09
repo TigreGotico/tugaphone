@@ -525,6 +525,17 @@ AS_ON_DEV = {
     'R$ 10 E A TAXA.': ('dez reais E A TAXA.', 'dez reais E A TAXA.'),
     'EM 2020 E O P T GANHOU': ('EM dois mil e vinte E O pê tê GANHOU', 'EM dois mil e vinte E O P T GANHOU'),
     'Mora no Bloco A R. das Flores.': ('Mora no Bloco A Rua das Flores.', 'Mora no Bloco A Rua das Flores.'),
+    # a block or lot letter before "R." and a street name: "R." is "Rua"
+    'Quadra B R. Sete.': ('Quadra B Rua Sete.', 'Quadra B Rua Sete.'),
+    'Bloco C R. Augusta.': ('Bloco C Rua Augusta.', 'Bloco C Rua Augusta.'),
+    'Apto 12 B R. Augusta.': ('Apto doze B Rua Augusta.', 'Apto doze B Rua Augusta.'),
+    'Vila A R. Um.': ('Vila A Rua Um.', 'Vila A Rua Um.'),
+    'Casa E R. Dois.': ('Casa E Rua Dois.', 'Casa E Rua Dois.'),
+    'Bloco F R. Três, apto 2.': ('Bloco F Rua Três, apto dois.', 'Bloco F Rua Três, apto dois.'),
+    'Ed. Sol Bloco B R. Bahia, 45.': ('Ed. Sol Bloco B Rua Bahia, quarenta e cinco.', 'Ed. Sol Bloco B Rua Bahia, quarenta e cinco.'),
+    'Fica no Bloco B R. Sete, perto da escola.': ('Fica no Bloco B Rua Sete, perto da escola.', 'Fica no Bloco B Rua Sete, perto da escola.'),
+    'Moro na Quadra B R. Sete.': ('Moro na Quadra B Rua Sete.', 'Moro na Quadra B Rua Sete.'),
+    'O código Q R. Depois veja.': ('O código Q Rua Depois veja.', 'O código Q Rua Depois veja.'),
     'Lote B R. das Palmeiras, 30.': ('Lote B Rua das Palmeiras, trinta.', 'Lote B Rua das Palmeiras, trinta.'),
     'Casa A R. 15 de Novembro.': ('Casa A Rua quinze de novembro.', 'Casa A Rua quinze de novembro.'),
 }

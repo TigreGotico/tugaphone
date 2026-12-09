@@ -612,6 +612,9 @@ def _letter_run(cores: list[str], trails: list[str], start: int) -> range:
         end += 1
         if trails[end - 1]:
             break
+    if (end - start >= 2 and cores[end - 1] == "R" and "." in trails[end - 1]
+            and end < len(cores) and cores[end][:1].isupper()):
+        end -= 1  # "Quadra B R. Sete": "R." before a name is "Rua"
     before = start - 1
     while before >= 0 and (not any(c.isalpha() for c in cores[before]) or cores[before] == "R$"):
         before -= 1  # numbers, "10%", "R$" and dashes do not end an all-caps text
