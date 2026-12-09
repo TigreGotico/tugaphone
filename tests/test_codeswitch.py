@@ -326,9 +326,7 @@ def test_european_english_vowels_unchanged(word, expected):
 @pytest.mark.parametrize("word, lang, expected", [
     ("backup", "pt-BR", "bɛkap"),
     ("laptop", "pt-BR", "lɛptɔp"),
-    ("desktop", "pt-BR", "dɛsktɔp"),
     ("startup", "pt-BR", "staɾtap"),
-    ("pickup", "pt-BR", "pikap"),
     ("laptop", "pt-PT", "laptɔp"),
     # <e> keeps the spelling reading: Assis 2007 p.192 §4.3.6, /ə/ → /e/.
     ("ticket", "pt-BR", "tiket"),
@@ -336,6 +334,15 @@ def test_european_english_vowels_unchanged(word, expected):
 ])
 def test_compound_part_keeps_full_vowel(word, lang, expected):
     assert phonemize(word, lang, contact="en") == expected
+
+
+# A word with a respelling leaves the contact lattice.
+@pytest.mark.parametrize("word, expected", [
+    ("desktop", "dɛskiˈtɔpi"),  # en.wiktionary, Brazil /ˌdɛs.kiˈtɔ.pi/
+    ("pickup", "piˈkɐp"),       # Priberam |picâp|
+])
+def test_a_respelled_word_reads_the_same_with_and_without_contact(word, expected):
+    assert phonemize(word, "pt-BR", contact="en") == phonemize(word, "pt-BR") == expected
 
 
 def test_smartphone_second_part_not_reduced():
