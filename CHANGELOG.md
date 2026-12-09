@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.2a1](https://github.com/TigreGotico/tugaphone/tree/4.1.2a1) (2026-12-09)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.1a1...4.1.2a1)
+
+**Merged pull requests:**
+
+- fix: require aportuguesador 0.2.0a1, whose respelling stands in for pt-BR [\#640](https://github.com/TigreGotico/tugaphone/pull/640) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.1.1a1](https://github.com/TigreGotico/tugaphone/tree/4.1.1a1) (2026-12-09)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.0a1...4.1.1a1)
@@ -388,10 +396,6 @@
 ## [3.6.2a1](https://github.com/TigreGotico/tugaphone/tree/3.6.2a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.1a1...3.6.2a1)
-
-**Merged pull requests:**
-
-- fix\(benchmark\): a pretonic \[ɨ\] before a vowel accepts the glide [\#504](https://github.com/TigreGotico/tugaphone/pull/504) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.1a1](https://github.com/TigreGotico/tugaphone/tree/3.6.1a1) (2026-11-28)
 

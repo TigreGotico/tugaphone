@@ -404,7 +404,7 @@ class TestAcceptedLedger:
     def test_the_ledger_has_each_process_of_the_lect(self):
         rows = {r["dialect"]: r for r in json.load(open(os.path.join(os.path.dirname(__file__), "..", "benchmarks", "results.json"), encoding="utf-8"))}
         assert set(rows["pt-PT"]["accepted_edits"]) == {"glide", "strong_r", "initial_es"}
-        assert rows["pt-BR"]["accepted_edits"]["final_r"] == 38
+        assert rows["pt-BR"]["accepted_edits"]["final_r"] == 1
 
 
 class TestBrazilianAccepted:

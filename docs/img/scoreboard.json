@@ -1,12 +1,12 @@
 [
  {
   "dialect": "pt-PT",
-  "per": 0.0723,
+  "per": 0.0685,
   "stress_acc": 0.9879
  },
  {
   "dialect": "pt-BR",
-  "per": 0.0968,
+  "per": 0.0946,
   "stress_acc": 0.9765
  }
 ]
