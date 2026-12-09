@@ -662,3 +662,36 @@ def test_a_label_with_x_stays_as_written(text):
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", UnreadFormWarning)
         assert normalize_numbers(text, "pt-BR") == text
+
+
+# A bare "Nx" after a number, after a capitalised word inside a sentence or before an
+# arithmetic sign is not read: the output and the warning are those of origin/dev.
+@pytest.mark.parametrize("text, spoken", [
+    ('Ryzen 5 5600x é ótimo.', 'Ryzen cinco 5600x é ótimo.'),
+    ('Comprei um Redmi 9x.', 'Comprei um Redmi 9x.'),
+    ('O Honor 9X de 128 GB chegou.', 'O Honor 9X de cento e vinte e oito gigabytes chegou.'),
+    ('Resolva 2x + 3 = 7.', 'Resolva 2x + três igual a sete.'),
+])
+def test_a_times_mark_after_a_label_stays_unread(text, spoken):
+    with pytest.warns(UnreadFormWarning):
+        assert normalize_numbers(text, "pt-BR") == spoken
+
+
+@pytest.mark.parametrize("text, spoken", [
+    ("Pague 1x.", "Pague uma vez."),
+    ("Foi. Pague 3x.", "Foi. Pague três vezes."),
+])
+def test_a_times_mark_after_a_sentence_start_word_reads(text, spoken):
+    assert normalize_numbers(text, "pt-BR") == spoken
+
+
+@pytest.mark.parametrize("text", ["Em 2 ou 3x sem juros.", "Em 1 ou 2x."])
+def test_a_pair_with_a_times_mark_stays_as_on_dev(text):
+    with pytest.warns(UnreadFormWarning):
+        assert normalize_numbers(text, "pt-BR") == {
+            "Em 2 ou 3x sem juros.": "Em dois ou 3x sem juros.", "Em 1 ou 2x.": "Em um ou 2x."}[text]
+
+
+@pytest.mark.xfail(strict=True, reason="text2spoken leaves the pair '2 ou 3 vezes' as written")
+def test_a_pair_with_ou_and_a_times_mark_reads_both_numbers():
+    assert normalize_numbers("Em 2 ou 3x sem juros.", "pt-BR") == "Em dois ou três vezes sem juros."

@@ -339,6 +339,9 @@ def expand_abbreviations(text: str, lang: str = "pt-PT") -> str:
     if brazilian:
         edges = [_split_edges(w) for w in words]
         spelled = _spelled_letter_indices([e[1] for e in edges], [e[2] for e in edges])
+        # "Bloco A R. das Flores": the period before a lower-case word or a digit ends a street name.
+        spelled = {j for j in spelled if not ("." in edges[j][2] and j + 1 < len(words)
+                                              and (words[j + 1][0].islower() or words[j + 1][0].isdigit()))}
     out = []
     for i, w in enumerate(words):
         expansion = None if i in spelled else _expansion(words, i, lang, line_starts)
@@ -609,14 +612,18 @@ def _letter_run(cores: list[str], trails: list[str], start: int) -> range:
         end += 1
         if trails[end - 1]:
             break
-    previous = cores[start - 1] if start else None
-    if previous is None or any(c in trails[start - 1] for c in ".!?…"):
+    before = start - 1
+    while before >= 0 and (not any(c.isalpha() for c in cores[before]) or cores[before] == "R$"):
+        before -= 1  # numbers, "10%", "R$" and dashes do not end an all-caps text
+    previous = cores[before] if before >= 0 else None
+    if start == 0 or any(c in trails[start - 1] for c in ".!?…"):
         if start < end and cores[start] in "AEO":
             start += 1
-    elif sum(c.isalpha() for c in previous) >= 2 and previous.isupper():
+    elif previous is not None and sum(c.isalpha() for c in previous) >= 2 and previous.isupper():
         while start < end and cores[start] in "AEO":
             start += 1
-    if sum(c.isascii() for c in cores[start:end]) < 2:
+    named = [c for c in cores[start:end] if c.isascii()]
+    if len(named) < 2 or all(c in "AEO" for c in named):
         return range(end, end)
     return range(start, end)
 

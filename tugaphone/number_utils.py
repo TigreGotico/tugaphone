@@ -319,14 +319,35 @@ _PRODUCT_X = re.compile(rf"(?<![\w.,]){_FACTOR}(?: ?x ?{_FACTOR})+(?!\w)")
 # A number with a "x" after it and no second factor counts times: "10x sem
 # juros", "zoom de 3x". A capital "X" after a number is a model label ("Honor
 # 9X"), so it counts times only before "de" or "sem juros", and a capitalised
-# word after the "x" marks a label too ("5x Pro"). No dictionary lists the
-# written form.
-_TIMES_MARK = re.compile(r"(?<![\w.,])(\d+(?:,\d+)?)(?:x| ?[xX](?= de\b| sem juros\b))(?!\w| ?\d| [A-ZÀ-Ý])")
+# word after the "x" marks a label too ("5x Pro"). A sign before the number
+# ("$10x", "-10x") leaves the form unread. No dictionary lists the written form.
+_TIMES_MARK = re.compile(r"(?<![\w.,$€#@+/-])(\d+(?:,\d+)?)(?:x| ?[xX](?= de\b| sem juros\b))(?!\w| ?\d| [A-ZÀ-Ý])")
+
+
+_AFTER_MARK_SIGN = re.compile(r"\s*(?:[+*/=×÷^]|[-−–]\s*\d)")
+_BEFORE_MARK_NUMBER = re.compile(r"(?:^|\s)[\d.,]*\d%?(?:\s+ou)?\s+\Z")
+_BEFORE_MARK_WORD = re.compile(r"(?<!\S)[A-ZÀ-Ý]\w*\s+\Z")
 
 
 def read_times_marks(text: str) -> str:
-    """"10x de 50" -> "10 vezes de 50"; "1x" -> "1 vez"; "10x15" is untouched."""
-    return _TIMES_MARK.sub(lambda m: f"{m[1]} {'vez' if m[1] == '1' else 'vezes'}", text)
+    """"10x de 50" -> "10 vezes de 50"; "1x" -> "1 vez"; "10x15" is untouched.
+    After a number ("Ryzen 5 5600x"), after a capitalised word inside a
+    sentence ("Redmi 9x") or before an arithmetic sign ("2x + 3") the mark is
+    a label or an unknown, and "2 ou 3x" is left to the pair reader."""
+    def is_label(m: "re.Match[str]") -> bool:
+        before = text[:m.start()]
+        word = _BEFORE_MARK_WORD.search(before)
+        head = before[:word.start()].rstrip() if word else ""
+        inside_sentence = head != "" and head[-1] not in ".!?…"
+        return bool(_BEFORE_MARK_NUMBER.search(before) or _AFTER_MARK_SIGN.match(text, m.end())
+                    or inside_sentence)
+
+    def read(m: "re.Match[str]") -> str:
+        if is_label(m):
+            return m[0]
+        return f"{m[1]} {'vez' if m[1] == '1' else 'vezes'}"
+
+    return _TIMES_MARK.sub(read, text)
 
 
 def read_multiplication_signs(text: str, lang: str = "pt-PT") -> str:

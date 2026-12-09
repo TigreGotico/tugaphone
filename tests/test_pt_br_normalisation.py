@@ -483,7 +483,63 @@ def test_pt_br_letter_runs(text, spoken):
     assert normalize_text(text, BR) == spoken
 
 
-@pytest.mark.parametrize("text", [text for text, _ in LETTER_RUN_ROWS if text != "R. Augusta, 100"])
-def test_letter_runs_stay_as_written_in_pt_pt(text):
-    spoken = normalize_text(text, PT)
-    assert "érre" not in spoken and "pê cê" not in spoken and " ó " not in spoken
+# pt-PT reads every row of LETTER_RUN_ROWS as origin/dev does.
+LETTER_RUN_PT = {
+    'Meu nome se escreve A R T U R.': 'Meu nome se escreve A R T U Rua',
+    'Ansioso se soletra A N S I O S O.': 'Ansioso se soletra A N S I O S O.',
+    'Ele foi morar nos E U A ano passado.': 'Ele foi morar nos E U A ano passado.',
+    'O que disse a O M S sobre o uso de mascaras.': 'O que disse a O M S sobre o uso de mascaras.',
+    'Você acha que a U E ainda é importante?': 'Você acha que a U E ainda é importante?',
+    'A O A B retirou a queixa.': 'A O A B retirou a queixa.',
+    'O P C caiu.': 'O P C caiu.',
+    'A U F M G é uma ótima universidade.': 'A U F M G é uma ótima universidade.',
+    'O H C G é muito longe.': 'O H C G é muito longe.',
+    'ELA E O P C VIU.': 'ELA E O P C VIU.',
+    'Escaneie o código Q R.': 'Escaneie o código Q Rua',
+    'Mora na R. das Flores.': 'Mora na Rua das Flores.',
+    'R. Augusta, 100': 'Rua Augusta, cem',
+    'A R. das Flores é longa.': 'A Rua das Flores é longa.',
+    'A fruta se soletra C Ô C O.': 'A fruta se soletra C Ô C O.',
+    'É A hora.': 'É A hora.',
+}
+
+
+@pytest.mark.parametrize("text, spoken", LETTER_RUN_PT.items())
+def test_letter_runs_read_as_before_in_pt_pt(text, spoken):
+    assert normalize_text(text, PT) == spoken
+
+
+# Title-case titles, all-caps text with numbers and street names after a letter read as on origin/dev.
+AS_ON_DEV = {
+    'Assisti A Bela E A Fera ontem.': ('Assisti A Bela E A Fera ontem.', 'Assisti A Bela E A Fera ontem.'),
+    'Li O Velho E O Mar na escola.': ('Li O Velho E O Mar na escola.', 'Li O Velho E O Mar na escola.'),
+    'Harry Potter E A Pedra Filosofal é o primeiro livro.': ('Harry Potter E A Pedra Filosofal é o primeiro livro.', 'Harry Potter E A Pedra Filosofal é o primeiro livro.'),
+    'Maria E O João.': ('Maria E O João.', 'Maria E O João.'),
+    'Plano A E O Plano B.': ('Plano A E O Plano B.', 'Plano A E O Plano B.'),
+    'Voltou A O Trabalho.': ('Voltou A O Trabalho.', 'Voltou A O Trabalho.'),
+    'Foi A A Escola.': ('Foi A A Escola.', 'Foi A A Escola.'),
+    'EM 2020 E A CRISE CHEGOU.': ('EM dois mil e vinte E A CRISE CHEGOU.', 'EM dois mil e vinte E A CRISE CHEGOU.'),
+    'VENDAS EM 2024 E O FUTURO DO VAREJO.': ('VENDAS EM dois mil e vinte e quatro E O FUTURO DO VAREJO.', 'VENDAS EM dois mil e vinte e quatro E O FUTURO DO VAREJO.'),
+    'DESCONTO DE 10% E A TAXA ZERO.': ('DESCONTO DE dez por cento E A TAXA ZERO.', 'DESCONTO DE dez por cento E A TAXA ZERO.'),
+    'PROMOÇÃO — E A FESTA CONTINUA.': ('PROMOÇÃO — E A FESTA CONTINUA.', 'PROMOÇÃO — E A FESTA CONTINUA.'),
+    'R$ 10 E A TAXA.': ('dez reais E A TAXA.', 'dez reais E A TAXA.'),
+    'EM 2020 E O P T GANHOU': ('EM dois mil e vinte E O pê tê GANHOU', 'EM dois mil e vinte E O P T GANHOU'),
+    'Mora no Bloco A R. das Flores.': ('Mora no Bloco A Rua das Flores.', 'Mora no Bloco A Rua das Flores.'),
+    'Lote B R. das Palmeiras, 30.': ('Lote B Rua das Palmeiras, trinta.', 'Lote B Rua das Palmeiras, trinta.'),
+    'Casa A R. 15 de Novembro.': ('Casa A Rua quinze de novembro.', 'Casa A Rua quinze de novembro.'),
+}
+
+
+@pytest.mark.parametrize("text, spoken", AS_ON_DEV.items())
+def test_ordinary_text_reads_as_on_dev(text, spoken):
+    assert normalize_text(text, BR) == spoken[0]
+    assert normalize_text(text, PT) == spoken[1]
+
+
+@pytest.mark.xfail(strict=True, reason="a letter before an abbreviation with a capitalised word after it keeps the run reading")
+@pytest.mark.parametrize("text, spoken", [
+    ("Ala B D. Pedro II.", "Ala B Dom Pedro Segundo."),
+    ("Letra B V. Exa. sabe.", "Letra B Vossa Excelência sabe."),
+])
+def test_letter_before_an_honorific_abbreviation(text, spoken):
+    assert normalize_text(text, BR) == spoken
