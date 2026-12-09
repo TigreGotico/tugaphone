@@ -32,7 +32,7 @@ dependencies = [
     "o2i-lexicons>=0.8.1a1",
     "desacordo_ortografico>=0.3.25a1",
     "text2spoken[pt]>=0.0.2a253",
-    "aportuguesador>=0.1.4a2",
+    "aportuguesador>=0.2.0a1",
     "packaging",
 ]
 
