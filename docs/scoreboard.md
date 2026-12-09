@@ -20,7 +20,7 @@ stress lands on the reference syllable. PER cannot see that choice.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/scoreboard-dark.svg">
-  <img alt="Rules-only PER against human gold: pt-PT 0.072, the lowest, and pt-BR 0.097, the highest." src="img/scoreboard.svg">
+  <img alt="Rules-only PER against human gold: pt-PT 0.069, the lowest, and pt-BR 0.095, the highest." src="img/scoreboard.svg">
 </picture>
 
 `img/plot_scoreboard.py` makes this figure from
@@ -47,8 +47,8 @@ vowel (Barbosa & Albano 2004: 228, 230), epenthesis in a written obstruent clust
 
 | Dialect | Gold region | Words | PER | PER, no notation folds | PER, variants accepted | Word accuracy | Stress words | Stress accuracy |
 |---|---|---|---|---|---|---|---|---|
-| pt-BR | pt-BR | 993 | 0.0968 | 0.1414 | 0.0521 | 0.4844 | 895 | 0.9765 |
-| pt-PT | pt-PT | 1000 | 0.0723 | 0.1867 | 0.0468 | 0.5350 | 995 | 0.9879 |
+| pt-BR | pt-BR | 993 | 0.0946 | 0.1392 | 0.0510 | 0.4924 | 895 | 0.9765 |
+| pt-PT | pt-PT | 1000 | 0.0685 | 0.1828 | 0.0466 | 0.5630 | 995 | 0.9879 |
 
 ## Edits that each accepted process absorbs
 
@@ -58,14 +58,14 @@ so a column does not add up to the gap between strict and accepted PER.
 
 | Process | Lects | Source | pt-BR | pt-PT |
 |---|---|---|---:|---:|
-| glide | pt-PT pt-BR | Mateus & Andrade 1998; Cruz-Ferreira 1999: 128; Barbosa & Albano 2004: 230 | 36 | 142 |
+| glide | pt-PT pt-BR | Mateus & Andrade 1998; Cruz-Ferreira 1999: 128; Barbosa & Albano 2004: 230 | 36 | 109 |
 | strong_r | pt-PT pt-BR | Pereira 2020: iii; Barbosa & Albano 2004: 228 | 19 | 89 |
 | initial_es | pt-PT | Vázquez Diéguez 2015: 250, 265 |  | 0 |
 | pretonic_a | pt-BR | Barbosa & Albano 2004: 229-230 | 48 |  |
 | final_a | pt-BR | Barbosa & Albano 2004: 229-230 | 26 |  |
 | nasal_onset | pt-BR | Barbosa & Albano 2004: 230 | 48 |  |
-| coda_r | pt-BR | Barbosa & Albano 2004: 228; Cristófaro Silva 2025: 246; Gregio 2012: 81 | 124 |  |
-| final_r | pt-BR | Barbosa & Albano 2004: 228; Callou, Moraes & Leite 1998: 67 | 38 |  |
+| coda_r | pt-BR | Barbosa & Albano 2004: 228; Cristófaro Silva 2025: 246; Gregio 2012: 81 | 127 |  |
+| final_r | pt-BR | Barbosa & Albano 2004: 228; Callou, Moraes & Leite 1998: 67 | 1 |  |
 | coda_s | pt-BR | Barbosa & Albano 2004: 229; Brito 2016: 141 | 22 |  |
 | epenthesis | pt-BR | Collischonn 2004: 64, 67 | 29 |  |
 | final_glide_s | pt-BR | Leiria, Organon 28: 133 | 8 |  |
@@ -80,12 +80,12 @@ always a tugaphone error.
 
 | Dialect | Reference region | Words | Disagreement | Disagreement, no notation folds | Disagreement, variants accepted | Word agreement | Stress words | Stress agreement |
 |---|---|---|---|---|---|---|---|---|
-| pt-AO | pt-AO | 1000 | 0.2381 | 0.2411 | n/a | 0.1020 | 993 | 0.9970 |
-| pt-BR-x-rio-janeiro | pt-BR-x-riodejaneiro | 1000 | 0.1721 | 0.2273 | 0.1318 | 0.1380 | 992 | 1.0000 |
-| pt-BR-x-sao-paulo | pt-BR-x-saopaulo | 1000 | 0.1535 | 0.1902 | 0.1086 | 0.1930 | 992 | 0.9980 |
-| pt-MZ | pt-MZ-x-maputo | 1000 | 0.1362 | 0.1539 | n/a | 0.2960 | 992 | 1.0000 |
-| pt-PT-x-lisbon | pt-PT-x-lisboa | 1000 | 0.0659 | 0.0659 | 0.0386 | 0.5850 | 994 | 0.9980 |
-| pt-TL | pt-TL-x-dili | 1000 | 0.3622 | 0.3716 | n/a | 0.0150 | 985 | 0.9970 |
+| pt-AO | pt-AO | 1000 | 0.2379 | 0.2408 | n/a | 0.1030 | 993 | 0.9970 |
+| pt-BR-x-rio-janeiro | pt-BR-x-riodejaneiro | 1000 | 0.1720 | 0.2271 | 0.1317 | 0.1380 | 992 | 1.0000 |
+| pt-BR-x-sao-paulo | pt-BR-x-saopaulo | 1000 | 0.1641 | 0.2007 | 0.1085 | 0.1250 | 992 | 0.9970 |
+| pt-MZ | pt-MZ-x-maputo | 1000 | 0.1361 | 0.1538 | n/a | 0.2970 | 992 | 1.0000 |
+| pt-PT-x-lisbon | pt-PT-x-lisboa | 1000 | 0.0627 | 0.0627 | 0.0382 | 0.6090 | 994 | 0.9980 |
+| pt-TL | pt-TL-x-dili | 1000 | 0.3621 | 0.3715 | n/a | 0.0150 | 985 | 0.9970 |
 
 
 ---
