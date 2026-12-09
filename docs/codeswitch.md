@@ -36,7 +36,7 @@ from tugaphone import TugaPhonemizer
 
 ph = TugaPhonemizer()
 ph.phonemize_sentence("fiz o download do app", "pt-BR")
-# 'ˈfiz u dow̃ˈload du ˈap'
+# 'ˈfiz u dawnˈlowd͡ʒi du ˈɛpi'
 
 # English words routed to the English lattice
 ph.phonemize_sentence("fiz o download do app", "pt-BR", contact="auto")
