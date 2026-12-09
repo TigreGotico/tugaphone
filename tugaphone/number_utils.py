@@ -141,6 +141,38 @@ UNIT_NAMES = {
     "L": ("litro", "litros"),
 }
 
+# Units that pt-BR reads after a number. text2spoken leaves their symbols as
+# written. Names and symbols: Michaelis (michaelis.uol.com.br) entries
+# "gigabyte", "megabyte", "terabyte", "quilobyte", "megabit", "gigabit",
+# "quilobit" ("Símbolo: GB" and so on), "giga-hertz", "mega-hertz" and
+# "quilo-hertz" ("sing e pl": the name has no plural form), "hertz", "ampère",
+# "miliampère", "quilowatt", "quilowatt-hora", "watt" and "volt" (plural
+# "watts", "volts"); ABL, Vocabulário Ortográfico, list of reductions
+# ("pol. polegada(s)", "W watt", "V volt(s)"). The names of "mAh", "Mbps",
+# "Gbps" and "kbps" are compounds of these names, and the symbol "Hz" stands
+# for "hertz" in the Michaelis entry: no dictionary lists the compounds.
+BR_UNIT_NAMES = {
+    "KB": ("quilobyte", "quilobytes"),
+    "kB": ("quilobyte", "quilobytes"),
+    "MB": ("megabyte", "megabytes"),
+    "GB": ("gigabyte", "gigabytes"),
+    "TB": ("terabyte", "terabytes"),
+    "kbps": ("quilobit por segundo", "quilobits por segundo"),
+    "Mbps": ("megabit por segundo", "megabits por segundo"),
+    "Gbps": ("gigabit por segundo", "gigabits por segundo"),
+    "Hz": ("hertz", "hertz"),
+    "kHz": ("quilohertz", "quilohertz"),
+    "MHz": ("megahertz", "megahertz"),
+    "GHz": ("gigahertz", "gigahertz"),
+    "mA": ("miliampère", "miliampères"),
+    "mAh": ("miliampère-hora", "miliampères-hora"),
+    "kW": ("quilowatt", "quilowatts"),
+    "kWh": ("quilowatt-hora", "quilowatts-hora"),
+    "W": ("watt", "watts"),
+    "V": ("volt", "volts"),
+    "pol": ("polegada", "polegadas"),
+}
+
 
 # ---------------------------------------------------------------------------
 # Number ranges: a dash BETWEEN two digits is a numeric range, read " a ".
@@ -172,6 +204,9 @@ _NUMBER = r"\d+(?:[.,]\d+)*"
 _SYMBOLS = "|".join(re.escape(s) for s in
                     sorted(UNIT_NAMES, key=len, reverse=True))
 _GLUED_UNIT = re.compile(rf"(?<![\w.,])({_NUMBER})({_SYMBOLS})(?![\w/²³])")
+_BR_SYMBOLS = "|".join(re.escape(s) for s in sorted(BR_UNIT_NAMES, key=len, reverse=True))
+_BR_UNIT = re.compile(rf"(?<![\w.,])({_NUMBER}) ?({_BR_SYMBOLS})(?![\w/²³])")
+_SINGULAR_NUMBER = re.compile(r"[01](?:,\d+)?")
 _EURO_FIRST = re.compile(rf"€ ?({_NUMBER})(?!\w)")
 # A "x" or "×" between two numbers is multiplication, read "vezes": "dois
 # vezes dois são quatro" (Priberam DLPO, "vezes"). Hex literals ("0x1F")
@@ -495,10 +530,52 @@ def read_number_pairs(text: str, lang: str = "pt-PT", scale: Optional[str] = Non
     return text2spoken_reading(first_read, lang, scale) if first_read != text else text
 
 
+# ---------------------------------------------------------------------------
+# Forms of digits that text2spoken leaves as written.
+#
+# * A month and a year, "03/2028": the month is two digits, 01 to 12, so that
+#   "1/2023" stays a fraction. Both lects read the month name and the year.
+# * pt-BR only: the postal code CEP ("01310-100", five digits, a hyphen and
+#   three digits) reads digit by digit, and so does the toll-free prefix
+#   "0800", read "zero oitocentos" because "oitocentos" is the digit group.
+#   The inch mark right after digits ("55\"") is the unit "pol" ("polegada").
+#   The CEP format is the Correios format; the readings are common usage that
+#   no dictionary or standard lists.
+# ---------------------------------------------------------------------------
+_MONTHS = ("janeiro fevereiro março abril maio junho julho agosto setembro "
+           "outubro novembro dezembro").split()
+_MONTH_YEAR = re.compile(r"(?<![\w/.,-])(0[1-9]|1[0-2])/(\d{4})(?![\w/])")
+_DIGIT_NAMES = "zero um dois três quatro cinco seis sete oito nove".split()
+_CEP = re.compile(r"(?<![\w.,-])\d{5}-\d{3}(?![\w-]|[.,]\d)")
+_TOLL_FREE = re.compile(r"(?<![\w.,-])0800(?![\w-])")
+_INCH_MARK = re.compile(r'(?<![\w.,"“])(\d+(?:,\d+)?)"(?![\w"”])')
+
+
+def _br_unit_name(match: "re.Match[str]") -> str:
+    number, symbol = match.groups()
+    plural = _SINGULAR_NUMBER.fullmatch(number) is None
+    return f"{number} {BR_UNIT_NAMES[symbol][plural]}"
+
+
+def read_digit_forms(text: str, lang: str) -> str:
+    """"03/2028" -> "março de 2028"; pt-BR also "01310-100" -> "zero um três
+    um zero um zero zero", "0800" -> "zero oitocentos", '55"' -> "55 polegadas" and "16GB" -> "16
+    gigabytes". The unit takes the singular for a number of 0 or 1, as in
+    CLDR 49 ("one: i = 0..1")."""
+    text = _MONTH_YEAR.sub(lambda m: f"{_MONTHS[int(m[1]) - 1]} de {m[2]}", text)
+    if text2spoken_tag(lang) == "pt-BR":
+        text = _CEP.sub(lambda m: " ".join(_DIGIT_NAMES[int(d)] for d in m[0] if d != "-"), text)
+        text = _TOLL_FREE.sub("zero oitocentos", text)
+        text = _INCH_MARK.sub(r"\1 pol", text)
+        text = _BR_UNIT.sub(_br_unit_name, text)
+    return text
+
+
 def read_numbers(text: str, lang: str = "pt-PT", scale: Optional[str] = None) -> str:
     """:func:`normalize_numbers` with no warning: text2spoken reads ``text``,
     the fallback rewrites above read the forms that it leaves as written, and
     text2spoken reads the digits that they leave."""
+    text = read_digit_forms(text, lang)
     spoken = text2spoken_reading(text, lang, scale)
     exposed = read_spoken_times(read_multiplication_signs(spoken, lang), text, lang)
     exposed = read_scientific_notation(exposed, lang)

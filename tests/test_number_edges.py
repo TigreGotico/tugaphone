@@ -27,7 +27,10 @@ class TestNumberTouchingPunctuation:
         pytest.param("#", marks=NUMBER_SIGN)])
     @pytest.mark.parametrize("lang", ["pt-PT", "pt-BR"])
     def test_number_keeps_its_reading(self, mark, lang):
-        for text in (f"casa {mark}7{mark} casa", f"casa {mark}7 casa", f"casa 7{mark} casa"):
+        texts = [f"casa {mark}7{mark} casa", f"casa {mark}7 casa", f"casa 7{mark} casa"]
+        if lang == "pt-BR" and mark == '"':
+            texts.pop()  # 7" is the inch mark in pt-BR: "sete polegadas"
+        for text in texts:
             assert spoken(text, lang) == text.replace("7", "sete")
             assert phonemize(text, lang) == phonemize("casa sete casa", lang)
 
