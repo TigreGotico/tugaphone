@@ -141,6 +141,41 @@ UNIT_NAMES = {
     "L": ("litro", "litros"),
 }
 
+# Units that pt-BR reads after a number, with the names of Michaelis
+# (michaelis.uol.com.br): "gigabyte", "megabyte", "terabyte", "quilobyte",
+# "megabit", "gigabit", "quilobit" ("Símbolo: GB" and so on), "giga-hertz",
+# "mega-hertz" and "quilo-hertz" ("sing e pl": no plural form), "hertz",
+# "miliampère", "watt" and "volt" (plural "watts", "volts"); ABL, Vocabulário
+# Ortográfico, list of reductions: "w" watt, "W" watt internacional, "v" and
+# "V" volt(s), "pol." polegada(s). The names of "mAh", "Mbps", "Gbps" and
+# "kbps" are compounds of these names, and no dictionary lists them.
+#
+# text2spoken leaves "KB", "MB", "GB", "TB", "Hz", "MHz", "GHz", "kbps",
+# "Mbps", "Gbps", "mAh", "W", "V" and "pol" unread after a number written
+# with a space, and reads the glued "2MB", "2GB" and "2TB". It reads "kB",
+# "kHz" and "mA" as "kilobyte", "kilohertz" and "miliampere", which are not
+# the Michaelis spellings, so the table replaces them. It reads "kW" and
+# "kWh" as Michaelis spells them, so they are not in the table.
+BR_UNIT_NAMES = {
+    "KB": ("quilobyte", "quilobytes"),
+    "kB": ("quilobyte", "quilobytes"),
+    "MB": ("megabyte", "megabytes"),
+    "GB": ("gigabyte", "gigabytes"),
+    "TB": ("terabyte", "terabytes"),
+    "kbps": ("quilobit por segundo", "quilobits por segundo"),
+    "Mbps": ("megabit por segundo", "megabits por segundo"),
+    "Gbps": ("gigabit por segundo", "gigabits por segundo"),
+    "Hz": ("hertz", "hertz"),
+    "kHz": ("quilo-hertz", "quilo-hertz"),
+    "MHz": ("mega-hertz", "mega-hertz"),
+    "GHz": ("giga-hertz", "giga-hertz"),
+    "mA": ("miliampère", "miliampères"),
+    "mAh": ("miliampère-hora", "miliampères-hora"),
+    "W": ("watt", "watts"),
+    "V": ("volt", "volts"),
+    "pol": ("polegada", "polegadas"),
+}
+
 
 # ---------------------------------------------------------------------------
 # Number ranges: a dash BETWEEN two digits is a numeric range, read " a ".
@@ -172,6 +207,9 @@ _NUMBER = r"\d+(?:[.,]\d+)*"
 _SYMBOLS = "|".join(re.escape(s) for s in
                     sorted(UNIT_NAMES, key=len, reverse=True))
 _GLUED_UNIT = re.compile(rf"(?<![\w.,])({_NUMBER})({_SYMBOLS})(?![\w/²³])")
+_BR_SYMBOLS = "|".join(re.escape(s) for s in sorted(BR_UNIT_NAMES, key=len, reverse=True))
+_BR_UNIT = re.compile(rf"(?<![\w.,])({_NUMBER}) ?({_BR_SYMBOLS})(?![\w²³]|/[A-Za-z])(\.)?")
+_SINGULAR_NUMBER = re.compile(r"[01](?:,\d+)?")
 _EURO_FIRST = re.compile(rf"€ ?({_NUMBER})(?!\w)")
 # A "x" or "×" between two numbers is multiplication, read "vezes": "dois
 # vezes dois são quatro" (Priberam DLPO, "vezes"). Hex literals ("0x1F")
@@ -495,11 +533,163 @@ def read_number_pairs(text: str, lang: str = "pt-PT", scale: Optional[str] = Non
     return text2spoken_reading(first_read, lang, scale) if first_read != text else text
 
 
+# ---------------------------------------------------------------------------
+# Forms of digits that text2spoken leaves as written.
+#
+# * A month and a year, "03/2028": the month is two digits, 01 to 12, so that
+#   "1/2023" stays a fraction. Both lects read it only after a word that
+#   announces a date ("vence em 03/2028", "fatura de 11/2026", "até 12/2030"),
+#   because "n.º 12/2020", "Edital 01/2025" and "10/2000" name a document or
+#   a ratio. The year is 1900 to 2100.
+# * pt-BR only: the postal code CEP ("01310-100", five digits, a hyphen and
+#   three digits) reads digit by digit. The toll-free prefix "0800" reads "zero
+#   oitocentos", and the digits after it read one by one. The inch mark right
+#   after digits ('55"') is the unit "pol" ("polegada"), unless a double quote
+#   is open or a prime ("15' 20\"") comes before the number. The CEP format is
+#   the Correios format; the readings are common usage that no dictionary or
+#   standard lists.
+# ---------------------------------------------------------------------------
+_MONTHS = ("janeiro fevereiro março abril maio junho julho agosto setembro "
+           "outubro novembro dezembro").split()
+_MONTH_YEAR = re.compile(r"(?<![\w/.,-])(0[1-9]|1[0-2])/((?:19|20)\d\d|2100)(?![\w/])")
+_DATE_WORDS = frozenset("em desde até para mês competência referência vencimento validade".split())
+_DATE_NOUNS = frozenset("""fatura garantia vence vencimento válido validade mês competência
+    referência data emissão nascimento pagamento expira entrega partir""".split())
+_DIGIT_NAMES = "zero um dois três quatro cinco seis sete oito nove".split()
+_CEP = re.compile(r"(?<![\w.,-])\d{5}-\d{3}(?![\w-]|[.,]\d)")
+_TOLL_FREE = re.compile(r"(?<![\w.,$€-])(?<!\$ )(?<!€ )\(?0800\)?(?:[ .-](\d+(?:[ .-]\d+)*))?(?![\w-]|[.,]\d)")
+_INCH_NUMBER = re.compile(r"(?<![\w.,/'’′\"“-])\d+(?:[.,]\d+)?\Z")
+_PRIMES = ("'", "’", "′")
+_ZERO_OITO_ZERO_ZERO = re.compile(r"\b[Zz]ero oito zero zero\b")
+_DECIMAL_DOT = re.compile(r"(\d+)\.(\d{1,2})")
+
+
+def _announces_date(tokens: list[str]) -> bool:
+    """Whether the words before a month/year say that it is a date. A second
+    form after "a" or "e" counts only when the form before it is a date."""
+    words = [w.strip(":,;(\"'").lower() for w in tokens[-2:]]
+    if not words:
+        return False
+    last = words[-1]
+    if last in _DATE_WORDS:
+        return True
+    if last == "de":
+        return len(words) == 1 or words[-2] in _DATE_NOUNS
+    return (last in ("a", "e", "ao") and len(words) > 1 and _MONTH_YEAR.fullmatch(words[-2]) is not None
+            and _announces_date(tokens[:-2]))
+
+
+def _read_month_year(match: "re.Match[str]") -> str:
+    if not _announces_date(match.string[:match.start()].split()):
+        return match.group()
+    return f"{_MONTHS[int(match[1]) - 1]} de {match[2]}"
+
+
+def _toll_free_digits(match: "re.Match[str]") -> str:
+    return re.sub(r"\D", "", match[1] or "")
+
+
+def _read_toll_free(match: "re.Match[str]") -> str:
+    """"0800" reads "zero oitocentos". A number with six digits or more after
+    it stays as it is: text2spoken reads it as a phone number, and
+    :func:`_say_toll_free_prefix` then reads its "0800". A group of one or
+    two digits, with no other group and no leading 0, is a number of its own
+    ("0800 24 horas"). Anything else, such as "0800 1234", "0800 12 34",
+    "0800 24-7" or "(11) 0800-1234", is a phone shape and keeps the reading
+    of text2spoken."""
+    digits = _toll_free_digits(match)
+    if len(digits) >= 6:
+        return match.group()
+    if match.string[:match.start()].rstrip().endswith(")"):
+        return match.group()
+    if not digits:
+        return "zero oitocentos"
+    separator = match.group()[match.start(1) - match.start() - 1]
+    if len(digits) > 2 or digits[0] == "0" or separator == "-":
+        return match.group()
+    return "zero oitocentos" + match.group()[match.start(1) - match.start() - 1:]
+
+
+def _say_toll_free_prefix(spoken: str, text: str) -> str:
+    """The "zero oito zero zero" that text2spoken reads for each "0800" phone
+    number of ``text`` becomes "zero oitocentos". If the counts differ, a
+    phone number of another origin is among them, and none changes."""
+    count = sum(len(_toll_free_digits(m)) >= 6 for m in _TOLL_FREE.finditer(text))
+    if len(_ZERO_OITO_ZERO_ZERO.findall(spoken)) != count:
+        return spoken
+    return _ZERO_OITO_ZERO_ZERO.sub(lambda m: m[0][:4] + " oitocentos", spoken)
+
+
+def _read_inch_marks(text: str) -> str:
+    """'55"' -> "55 pol", except where the mark closes a quotation or ends
+    a seconds value: 'Vi "Apollo 13" ontem.' and "Ângulo de 15' 20"." stay."""
+    pieces, last, opened = [], 0, False
+    for quote in re.finditer('"', text):
+        before = text[:quote.start()]
+        number = _INCH_NUMBER.search(before)
+        after_prime = number is not None and before[:number.start()].rstrip().endswith(_PRIMES)
+        if number and not opened and not after_prime and not text[quote.end():quote.end() + 1].isalnum():
+            pieces.append(text[last:quote.start()] + " pol")
+            last = quote.end()
+        else:
+            opened = not opened
+    return "".join(pieces) + text[last:]
+
+
+_PLAIN_NUMBER = re.compile(r"\d+(?:,\d+)?|\d{1,3}(?:\.\d{3})+")
+_JOINED_BEFORE = re.compile(r"(?:\d\s*[x×/–—−-]\s*|[+−-])\Z")
+_SCALE_WORDS = frozenset("milhão milhões bilhão bilhões trilhão trilhões".split())
+
+
+def _br_unit_name(match: "re.Match[str]") -> str:
+    """The unit symbol after a number in its name, with the number as it
+    stands: text2spoken reads it in its context ("2 x 10 W", "100–240 V").
+    The number of "mAh" reads here, because the feminine "hora" at the end of
+    the name would give it the feminine. A number that is joined to another
+    ("2 x 2000 mAh") or signed keeps its symbol, as text2spoken reads it. A
+    unit after a fraction ("50/60Hz", "3/4 pol") keeps the reading that
+    text2spoken gives. A period after "pol" ends the abbreviation, and stays
+    only at a sentence end."""
+    number, symbol, period = match.groups()
+    before = match.string[:match.start()]
+    if before.endswith("/") and before[-2:-1].isdigit():
+        return match.group()
+    number = _DECIMAL_DOT.fullmatch(number) and number.replace(".", ",") or number
+    plural = _SINGULAR_NUMBER.fullmatch(number) is None
+    if symbol == "mAh":
+        if not _PLAIN_NUMBER.fullmatch(number) or _JOINED_BEFORE.search(before):
+            return match.group()
+        number = text2spoken_reading(number, "pt-BR", gender="masculine")
+        if number.split()[-1] in _SCALE_WORDS:
+            number += " de"
+    rest = match.string[match.end():].lstrip()
+    keep_period = period and (symbol != "pol" or not rest or not rest[0].islower())
+    return f"{number} {BR_UNIT_NAMES[symbol][plural]}" + ("." if keep_period else "")
+
+
+def read_digit_forms(text: str, lang: str) -> str:
+    """"vence em 03/2028" -> "vence em março de 2028"; pt-BR also "01310-100"
+    -> "zero um três um zero um zero zero", "0800" -> "zero oitocentos", '55"'
+    -> "cinquenta e cinco polegadas" and "16GB" -> "dezesseis gigabytes". The
+    unit takes the singular for a number of 0 or 1, as in CLDR 49 ("one: i =
+    0..1")."""
+    text = _MONTH_YEAR.sub(_read_month_year, text)
+    if text2spoken_tag(lang) == "pt-BR":
+        text = _CEP.sub(lambda m: " ".join(_DIGIT_NAMES[int(d)] for d in m[0] if d != "-"), text)
+        text = _TOLL_FREE.sub(_read_toll_free, text)
+        text = _read_inch_marks(text)
+        text = _BR_UNIT.sub(_br_unit_name, text)
+    return text
+
+
 def read_numbers(text: str, lang: str = "pt-PT", scale: Optional[str] = None) -> str:
     """:func:`normalize_numbers` with no warning: text2spoken reads ``text``,
     the fallback rewrites above read the forms that it leaves as written, and
     text2spoken reads the digits that they leave."""
+    text = read_digit_forms(text, lang)
     spoken = text2spoken_reading(text, lang, scale)
+    if text2spoken_tag(lang) == "pt-BR":
+        spoken = _say_toll_free_prefix(spoken, text)
     exposed = read_spoken_times(read_multiplication_signs(spoken, lang), text, lang)
     exposed = read_scientific_notation(exposed, lang)
     exposed = read_dot_numbers(exposed, lang)
