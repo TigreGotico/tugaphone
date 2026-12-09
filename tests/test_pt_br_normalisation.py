@@ -4,6 +4,8 @@ code and a month/year date (issues #635 and #636).
 Expected strings are written by hand from the rules and sources cited next to
 the tables in tugaphone/number_utils.py and tugaphone/text_normalization.py.
 """
+import warnings
+
 import pytest
 
 from tugaphone.text_normalization import expand_acronyms, normalize_text
@@ -294,3 +296,25 @@ def test_second_month_after_a_date_reads():
 ])
 def test_toll_free_prefix_before_a_short_number(text, spoken):
     assert normalize_text(text, BR) == spoken
+
+
+@pytest.mark.parametrize("text, spoken", [
+    ("Ligue 0800 123 4567 ou 4004 1234.",
+     "Ligue zero oitocentos um dois três quatro cinco seis sete ou quatro zero zero quatro um dois três quatro."),
+    ("Ligue 4004 1234 ou 0800 123 4567.",
+     "Ligue quatro zero zero quatro um dois três quatro ou zero oitocentos um dois três quatro cinco seis sete."),
+    ("Ligue 4004 1234.", "Ligue quatro zero zero quatro um dois três quatro."),
+    ("SAC 0800 701 2345 e WhatsApp (11) 91234-5678.",
+     "SAC zero oitocentos sete zero um dois três quatro cinco e WhatsApp um um nove um dois três quatro cinco seis sete oito."),
+    ("Ligue (11) 3456-7890 ou 0800 123 4567.",
+     "Ligue um um três quatro cinco seis sete oito nove zero ou zero oitocentos um dois três quatro cinco seis sete."),
+    ("Ligue 0800 123 4567, 4004 1234 ou (11) 3456-7890.",
+     "Ligue zero oitocentos um dois três quatro cinco seis sete, quatro zero zero quatro um dois três quatro"
+     " ou um um três quatro cinco seis sete oito nove zero."),
+    ("4004 1234 para capitais ou 0800 123 4567 para as demais regiões.",
+     "4004 1234 para capitais ou zero oitocentos um dois três quatro cinco seis sete para as demais regiões."),
+])
+def test_toll_free_number_beside_other_phone_numbers(text, spoken):
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        assert normalize_text(text, BR) == spoken

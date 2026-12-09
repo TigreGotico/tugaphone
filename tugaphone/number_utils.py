@@ -560,6 +560,7 @@ _CEP = re.compile(r"(?<![\w.,-])\d{5}-\d{3}(?![\w-]|[.,]\d)")
 _TOLL_FREE = re.compile(r"(?<![\w.,$€-])(?<!\$ )(?<!€ )\(?0800\)?(?:[ .-](\d+(?:[ .-]\d+)*))?(?![\w-]|[.,]\d)")
 _INCH_NUMBER = re.compile(r"(?<![\w.,/'’′\"“-])\d+(?:[.,]\d+)?\Z")
 _PRIMES = ("'", "’", "′")
+_ZERO_OITO_ZERO_ZERO = re.compile(r"\b[Zz]ero oito zero zero\b")
 _DECIMAL_DOT = re.compile(r"(\d+)\.(\d{1,2})")
 
 
@@ -584,14 +585,29 @@ def _read_month_year(match: "re.Match[str]") -> str:
     return f"{_MONTHS[int(match[1]) - 1]} de {match[2]}"
 
 
+def _toll_free_digits(match: "re.Match[str]") -> str:
+    return re.sub(r"\D", "", match[1] or "")
+
+
 def _read_toll_free(match: "re.Match[str]") -> str:
-    """"0800" reads "zero oitocentos". The groups after it read digit by digit
-    when they hold six digits or more, the rest of a phone number; a shorter
-    group is a number of its own ("0800 24 horas")."""
-    digits = re.sub(r"\D", "", match[1] or "")
-    if len(digits) < 6:
-        return "zero oitocentos" + match.group()[match.start(1) - match.start() - 1:] if digits else "zero oitocentos"
-    return " ".join(("zero oitocentos", *(_DIGIT_NAMES[int(d)] for d in digits)))
+    """"0800" reads "zero oitocentos". A number with six digits or more after
+    it stays as it is: text2spoken reads it as a phone number, and
+    :func:`_say_toll_free_prefix` then reads its "0800". A shorter group is a
+    number of its own ("0800 24 horas")."""
+    digits = _toll_free_digits(match)
+    if len(digits) >= 6:
+        return match.group()
+    return "zero oitocentos" + match.group()[match.start(1) - match.start() - 1:] if digits else "zero oitocentos"
+
+
+def _say_toll_free_prefix(spoken: str, text: str) -> str:
+    """The "zero oito zero zero" that text2spoken reads for each "0800" phone
+    number of ``text`` becomes "zero oitocentos". If the counts differ, a
+    phone number of another origin is among them, and none changes."""
+    count = sum(len(_toll_free_digits(m)) >= 6 for m in _TOLL_FREE.finditer(text))
+    if len(_ZERO_OITO_ZERO_ZERO.findall(spoken)) != count:
+        return spoken
+    return _ZERO_OITO_ZERO_ZERO.sub(lambda m: m[0][:4] + " oitocentos", spoken)
 
 
 def _read_inch_marks(text: str) -> str:
@@ -658,6 +674,8 @@ def read_numbers(text: str, lang: str = "pt-PT", scale: Optional[str] = None) ->
     text2spoken reads the digits that they leave."""
     text = read_digit_forms(text, lang)
     spoken = text2spoken_reading(text, lang, scale)
+    if text2spoken_tag(lang) == "pt-BR":
+        spoken = _say_toll_free_prefix(spoken, text)
     exposed = read_spoken_times(read_multiplication_signs(spoken, lang), text, lang)
     exposed = read_scientific_notation(exposed, lang)
     exposed = read_dot_numbers(exposed, lang)
