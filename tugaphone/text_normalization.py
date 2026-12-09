@@ -194,30 +194,48 @@ _LABEL_BEFORE = frozenset("""no do ao pelo num um o meu seu nosso neste nesse de
 _DASHES = frozenset({"-", "–", "—"})
 
 
-def _labels_unit(words: list[str], i: int) -> bool:
+_CONJUNCTION_BEFORE = frozenset("e ou para em de o um".split())
+_OWNED_BEFORE = frozenset("no do ao pelo num neste nesse deste desse meu seu nosso".split())
+
+
+def _is_lowercase_word(token: str) -> bool:
+    return _split_edges(token)[1][:1].islower()
+
+
+def _labels_unit(words: list[str], i: int, line_starts: frozenset[int] = frozenset()) -> bool:
     """Whether ``words[i]`` ("apto.", "bl.") stands before a label of a flat or
     a block, as in "no apto. 302" or "Rua A, 10, bl. B". Both sides must
-    agree. After: a number ("302", "12B", "nº 12", "(302)") or a capital letter
-    that no lowercase word follows ("bl. A casa" is a sentence). Before: the
-    start of the text, a comma, colon, semicolon, bracket or dash, or an
-    article or preposition. Otherwise "apto." is the adjective at the end of a
-    sentence ("Ele está apto. 2024 será melhor.")."""
+    agree. After: a number ("302", "12B", "nº 12", "(302)") or a capital
+    letter, and no lowercase word follows the label ("bl. A casa" and "apto. 3
+    dias depois" are sentences). Only after "no", "do", "ao" and the like may a
+    lowercase word follow a number ("no apto. 45 do bloco 2"), and not for
+    "bl.". Before: the start of the text or of a line, a comma, colon,
+    semicolon, bracket or dash, or an article or preposition. Otherwise "apto."
+    is the adjective at the end of a sentence ("Ele está apto. 2024 será
+    melhor.")."""
     if i + 1 >= len(words):
         return False
     previous = words[i - 1] if i else ""
     lead = _abbreviation_edges(words[i])[0]
-    if (i and not lead and not previous.endswith((",", ":", ";", "(")) and previous not in _DASHES
-            and previous.lower() not in _LABEL_BEFORE):
+    if (i and i not in line_starts and not lead and not previous.endswith((",", ":", ";", "("))
+            and previous not in _DASHES and previous.lower() not in _LABEL_BEFORE):
         return False
-    _, label, trail = _split_edges(words[i + 1])
+    last = i + 1
+    _, label, trail = _split_edges(words[last])
     if label.lower() in ("nº", "n.º") and i + 2 < len(words):
-        label = _split_edges(words[i + 2])[1]
-    elif _BLOCK_CAPITAL.fullmatch(label) and not trail and i + 2 < len(words) and words[i + 2][:1].islower():
+        last = i + 2
+        _, label, trail = _split_edges(words[last])
+    if _BLOCK_LABEL.fullmatch(label) is None:
         return False
-    return _BLOCK_LABEL.fullmatch(label) is not None
+    if label.isalpha() and previous.lower() in _CONJUNCTION_BEFORE and not lead:
+        return False  # "e apto. A, B e C" lists adjectives
+    owned = (_abbreviation_edges(words[i])[1].lower() == "apto." and i > 0
+             and previous.lower() in _OWNED_BEFORE and label[0].isdigit())
+    return trail != "" or owned or last + 1 >= len(words) or not _is_lowercase_word(words[last + 1])
 
 
-def _expansion(words: list[str], i: int, lang: str = "pt-PT") -> str | None:
+def _expansion(words: list[str], i: int, lang: str = "pt-PT",
+               line_starts: frozenset[int] = frozenset()) -> str | None:
     """The words that the abbreviation ``words[i]`` stands for in its
     context, or None when ``words[i]`` is not read as an abbreviation there."""
     _, core, trail = _abbreviation_edges(words[i])
@@ -225,14 +243,14 @@ def _expansion(words: list[str], i: int, lang: str = "pt-PT") -> str | None:
     if text2spoken_tag(lang) == "pt-BR":
         if core == _BR_LETTER_ABBREVIATION:
             return "ésse á"
-        if core.lower() == "apto." and not _labels_unit(words, i):
+        if core.lower() == "apto." and not _labels_unit(words, i, line_starts):
             return None
         if core.lower() in _BR_ABBREVIATIONS:
             expansion = _BR_ABBREVIATIONS[core.lower()]
             return expansion.capitalize() if core[0].isupper() and expansion in _BR_TITLES else expansion
         if core in _BR_LABELS and trail.startswith(":"):
             return _BR_LABELS[core]
-        if core.lower() == "bl." and _labels_unit(words, i):
+        if core.lower() == "bl." and _labels_unit(words, i, line_starts):
             return "bloco"
     possessive = _POSSESSIVES.get(core)
     if possessive is not None and following in _EXCELENCIA_PLURAL:
@@ -314,9 +332,11 @@ def expand_abbreviations(text: str, lang: str = "pt-PT") -> str:
     sentence end; "Cap. 3" -> "Capítulo 3"; "(art. 5.º)" -> "(artigo 5.º)".
     pt-BR also expands the forms of ``_BR_ABBREVIATIONS``: "Ltda." -> "limitada"."""
     words = text.split()
+    # The first word after a line break starts a line, as the text start does.
+    line_starts = frozenset(i for i, m in enumerate(re.finditer(r"\s*\S+", text)) if "\n" in m.group()[:len(m.group()) - len(m.group().lstrip())])
     out = []
     for i, w in enumerate(words):
-        expansion = _expansion(words, i, lang)
+        expansion = _expansion(words, i, lang, line_starts)
         if expansion is None:
             out.append(w)
             continue

@@ -402,3 +402,57 @@ def test_unit_after_a_fraction_stays_unread(text, spoken):
 ])
 def test_toll_free_inside_another_phone_shape_keeps_the_digits(text, spoken):
     assert normalize_text(text, BR) == spoken
+
+
+@pytest.mark.parametrize("text, spoken", [
+    ("apto. 302", "apartamento trezentos e dois"),
+    ("Apto. 12B", "apartamento 12B"),
+    ("APTO. 302", "apartamento trezentos e dois"),
+    ("Apto.: 302", "apartamento: trezentos e dois"),
+    ("apto. (302)", "apartamento (trezentos e dois)"),
+    ("Rua das Flores, 100, apto. 302", "Rua das Flores, cem, apartamento trezentos e dois"),
+    ("Bloco B, apto. 12", "Bloco B, apartamento doze"),
+    ("Rua A, 10 - Apto. 21 - Centro.", "Rua A, dez - apartamento vinte e um - Centro."),
+    ("Moro no apto. 31.", "Moro no apartamento trinta e um."),
+    ("Entregar no apto. 45 do bloco 2.", "Entregar no apartamento quarenta e cinco do bloco dois."),
+    ("Endereço\nApto. 302\nBl. B", "Endereço apartamento trezentos e dois bloco B"),
+    ("Ligue 0800 24 horas por dia.", "Ligue zero oitocentos vinte e quatro horas por dia."),
+    ("Ligue 0800 7 dias por semana.", "Ligue zero oitocentos sete dias por semana."),
+    ("Ligue (SAC) 0800 123 4567.", "Ligue (SAC) zero oitocentos um dois três quatro cinco seis sete."),
+])
+def test_review_five_rows_that_expand(text, spoken):
+    assert normalize_text(text, BR) == spoken
+
+
+@pytest.mark.parametrize("text, spoken", [
+    ('Ele está saudável e apto. 2 semanas depois voltou ao trabalho.', 'Ele está saudável e apto. duas semanas depois voltou ao trabalho.'),
+    ('Fui considerado apto e apto. 2 dias depois voltei.', 'Fui considerado apto e apto. dois dias depois voltei.'),
+    ('Declaro o paciente são e apto. 15 de março de 2024.', 'Declaro o paciente são e apto. quinze de março de dois mil e vinte e quatro.'),
+    ('Ele está saudável e apto. 3 colegas também.', 'Ele está saudável e apto. três colegas também.'),
+    ('O candidato pode ser inapto ou apto. 2 médicos decidem.', 'O candidato pode ser inapto ou apto. dois médicos decidem.'),
+    ('Não tem nada de apto. 5 minutos depois desistiu.', 'Não tem nada de apto. cinco minutos depois desistiu.'),
+    ('Ele está forte, saudável, apto. 3 dias depois voltou.', 'Ele está forte, saudável, apto. três dias depois voltou.'),
+    ('Resultado: apto. 2 candidatos foram reprovados.', 'Resultado: apto. dois candidatos foram reprovados.'),
+    ('Resultado: Apto. 12 candidatos aguardam.', 'Resultado: Apto. doze candidatos aguardam.'),
+    ('Parecer - apto. 3 restrições foram retiradas.', 'Parecer - apto. três restrições foram retiradas.'),
+    ('Parecer – apto. 3 restrições foram retiradas.', 'Parecer – apto. três restrições foram retiradas.'),
+    ('Ele está apto; apto. 3 vezes confirmado.', 'Ele está apto; apto. três vezes confirmado.'),
+    ('Apto. 3 dias depois voltou ao trabalho.', 'Apto. três dias depois voltou ao trabalho.'),
+    ('Apto. 2024 será melhor.', 'Apto. dois mil e vinte e quatro será melhor.'),
+    ('(apto. 3 dias depois voltou)', '(apto. três dias depois voltou)'),
+    ('Ele saiu do bl. 2 horas depois.', 'Ele saiu do bl. duas horas depois.'),
+    ('Entregar em apto. 45 do bloco 2.', 'Entregar em apto. quarenta e cinco do bloco dois.'),
+    ('Ele está apto. A prova foi fácil.', 'Ele está apto. A prova foi fácil.'),
+    ('Ligue 0800 1234.', 'Ligue zero oito zero zero um dois três quatro.'),
+    ('Ligue 0800 123.', 'Ligue zero oito zero zero um dois três.'),
+    ('Ligue 0800 12345.', 'Ligue zero oito zero zero um dois três quatro cinco.'),
+    ('Ligue 0800 12 34.', 'Ligue zero oito zero zero um dois três quatro.'),
+    ('Ligue 0800 99 99.', 'Ligue zero oito zero zero nove nove nove nove.'),
+    ('Ligue 0800 2024.', 'Ligue zero oito zero zero dois zero dois quatro.'),
+    ('Ligue 0800 24-7.', 'Ligue zero oito zero zero dois quatro sete.'),
+    ('Ligue 0800 100 vezes.', 'Ligue zero oito zero zero um zero zero vezes.'),
+])
+def test_review_five_rows_read_as_dev(text, spoken):
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        assert normalize_text(text, BR) == spoken

@@ -592,10 +592,11 @@ def _toll_free_digits(match: "re.Match[str]") -> str:
 def _read_toll_free(match: "re.Match[str]") -> str:
     """"0800" reads "zero oitocentos". A number with six digits or more after
     it stays as it is: text2spoken reads it as a phone number, and
-    :func:`_say_toll_free_prefix` then reads its "0800". A short group that
-    starts with a nonzero digit is a number of its own ("0800 24 horas").
-    Anything else, such as "0800 0123", "(11) 0800-1234" or "0800-24", is a
-    phone shape and keeps the reading of text2spoken."""
+    :func:`_say_toll_free_prefix` then reads its "0800". A group of one or
+    two digits, with no other group and no leading 0, is a number of its own
+    ("0800 24 horas"). Anything else, such as "0800 1234", "0800 12 34",
+    "0800 24-7" or "(11) 0800-1234", is a phone shape and keeps the reading
+    of text2spoken."""
     digits = _toll_free_digits(match)
     if len(digits) >= 6:
         return match.group()
@@ -604,7 +605,7 @@ def _read_toll_free(match: "re.Match[str]") -> str:
     if not digits:
         return "zero oitocentos"
     separator = match.group()[match.start(1) - match.start() - 1]
-    if digits[0] == "0" or separator == "-":
+    if len(digits) > 2 or digits[0] == "0" or separator == "-":
         return match.group()
     return "zero oitocentos" + match.group()[match.start(1) - match.start() - 1:]
 

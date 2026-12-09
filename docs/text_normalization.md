@@ -417,8 +417,12 @@ before the number and no prime comes before it: `Vi o filme "Apollo 13"` and
 **Abbreviations.** `Profa.`, `depto.`, `Ltda.`, `Tel.` and `S.A.` ("ésse á")
 expand in any case. `bl.` and `apto.` expand only before a number or a capital
 letter that labels the block or the flat ("apto. 302", "bl. B"), and only
-after the start of the text, a comma, a colon or a dash, or an article or a
-preposition ("no apto. 31"). After a verb, "está apto." keeps the adjective.
+after the start of a text or a line, a comma, a colon or a dash, or an article
+or a preposition ("no apto. 31"). No lowercase word may follow the label:
+"apto. 3 dias depois" and "bl. 2 horas depois" keep the abbreviation. After
+"no", "do", "ao", "meu" and the like, "apto." may stand before a number and a
+lowercase word ("no apto. 45 do bloco 2"). After a verb, "está apto." keeps the
+adjective.
 `Obs.:` and `Ex.:` expand before their colon only, so `Ex.ª` is the same as in
 `pt-PT`.
 
@@ -433,7 +437,7 @@ not labels, because `220V` and `65W` are units.
 
 **Toll-free prefix and postal code.** `0800` reads "zero oitocentos". The groups
 of digits after it read one by one when they hold six digits or more, as in
-"0800 123 4567"; a shorter group that starts with a nonzero digit ("0800 24 horas") reads as a number. A short group that starts with 0, and a prefix after a bracket or before a hyphen, keep the reading of text2spoken. A CEP of five digits, a hyphen and three
+"0800 123 4567"; a group of one or two digits that starts with a nonzero digit ("0800 24 horas") reads as a number. Any other group ("0800 1234", "0800 12 34"), a group that starts with 0, and a prefix after a bracket or before a hyphen, keep the reading of text2spoken. A CEP of five digits, a hyphen and three
 digits reads digit by digit.
 
 **Month and year.** A month of 01 to 12, a slash and a year of 1900 to 2100 read
