@@ -208,7 +208,7 @@ _SYMBOLS = "|".join(re.escape(s) for s in
                     sorted(UNIT_NAMES, key=len, reverse=True))
 _GLUED_UNIT = re.compile(rf"(?<![\w.,])({_NUMBER})({_SYMBOLS})(?![\w/²³])")
 _BR_SYMBOLS = "|".join(re.escape(s) for s in sorted(BR_UNIT_NAMES, key=len, reverse=True))
-_BR_UNIT = re.compile(rf"(?<![\w.,-])({_NUMBER}) ?({_BR_SYMBOLS})(?![\w²³]|/[A-Za-z])(\.)?")
+_BR_UNIT = re.compile(rf"(?<![\w.,])({_NUMBER}) ?({_BR_SYMBOLS})(?![\w²³]|/[A-Za-z])(\.)?")
 _SINGULAR_NUMBER = re.compile(r"[01](?:,\d+)?")
 _EURO_FIRST = re.compile(rf"€ ?({_NUMBER})(?!\w)")
 # A "x" or "×" between two numbers is multiplication, read "vezes": "dois
@@ -558,14 +558,15 @@ _DATE_NOUNS = frozenset("""fatura garantia vence vencimento válido validade mê
 _DIGIT_NAMES = "zero um dois três quatro cinco seis sete oito nove".split()
 _CEP = re.compile(r"(?<![\w.,-])\d{5}-\d{3}(?![\w-]|[.,]\d)")
 _TOLL_FREE = re.compile(r"(?<![\w.,$€-])(?<!\$ )(?<!€ )\(?0800\)?(?:[ .-](\d+(?:[ .-]\d+)*))?(?![\w-]|[.,]\d)")
-_INCH_NUMBER = re.compile(r"(?<![\w.,'’′\"“-])\d+(?:[.,]\d+)?\Z")
+_INCH_NUMBER = re.compile(r"(?<![\w.,/'’′\"“-])\d+(?:[.,]\d+)?\Z")
 _PRIMES = ("'", "’", "′")
 _DECIMAL_DOT = re.compile(r"(\d+)\.(\d{1,2})")
 
 
-def _announces_date(before: str) -> bool:
-    """Whether the words before a month/year say that it is a date."""
-    words = [w.strip(":,;(\"'").lower() for w in before.split()[-3:]]
+def _announces_date(tokens: list[str]) -> bool:
+    """Whether the words before a month/year say that it is a date. A second
+    form after "a" or "e" counts only when the form before it is a date."""
+    words = [w.strip(":,;(\"'").lower() for w in tokens[-2:]]
     if not words:
         return False
     last = words[-1]
@@ -573,18 +574,24 @@ def _announces_date(before: str) -> bool:
         return True
     if last == "de":
         return len(words) == 1 or words[-2] in _DATE_NOUNS
-    return last in ("a", "e", "ao") and len(words) > 1 and _MONTH_YEAR.fullmatch(words[-2]) is not None
+    return (last in ("a", "e", "ao") and len(words) > 1 and _MONTH_YEAR.fullmatch(words[-2]) is not None
+            and _announces_date(tokens[:-2]))
 
 
 def _read_month_year(match: "re.Match[str]") -> str:
-    if not _announces_date(match.string[:match.start()]):
+    if not _announces_date(match.string[:match.start()].split()):
         return match.group()
     return f"{_MONTHS[int(match[1]) - 1]} de {match[2]}"
 
 
 def _read_toll_free(match: "re.Match[str]") -> str:
-    digits = (_DIGIT_NAMES[int(d)] for d in re.sub(r"\D", "", match[1] or ""))
-    return " ".join(("zero oitocentos", *digits))
+    """"0800" reads "zero oitocentos". The groups after it read digit by digit
+    when they hold six digits or more, the rest of a phone number; a shorter
+    group is a number of its own ("0800 24 horas")."""
+    digits = re.sub(r"\D", "", match[1] or "")
+    if len(digits) < 6:
+        return "zero oitocentos" + match.group()[match.start(1) - match.start() - 1:] if digits else "zero oitocentos"
+    return " ".join(("zero oitocentos", *(_DIGIT_NAMES[int(d)] for d in digits)))
 
 
 def _read_inch_marks(text: str) -> str:
@@ -603,22 +610,31 @@ def _read_inch_marks(text: str) -> str:
     return "".join(pieces) + text[last:]
 
 
-_FEMININE_UNITS = frozenset({"pol"})
+_PLAIN_NUMBER = re.compile(r"\d+(?:,\d+)?")
+_JOINED_BEFORE = re.compile(r"(?:\d\s*[x×/–—−-]|[+−-])\s*\Z")
 
 
 def _br_unit_name(match: "re.Match[str]") -> str:
-    """The unit symbol after a number in its name. The number reads here, so
-    that the gender of the name ("miliampères-hora" ends in the feminine
-    "hora") never reaches it: a name is masculine, except "polegada". A
-    period after "pol" ends the abbreviation, and stays only at a sentence
-    end."""
+    """The unit symbol after a number in its name, with the number as it
+    stands: text2spoken reads it in its context ("2 x 10 W", "100–240 V").
+    The number of "mAh" reads here, because the feminine "hora" at the end of
+    the name would give it the feminine. A number that is joined to another
+    ("2 x 2000 mAh") or signed keeps its symbol, as text2spoken reads it. A fraction before
+    "pol" ("3/4 pol") keeps its reading. A period after "pol" ends the
+    abbreviation, and stays only at a sentence end."""
     number, symbol, period = match.groups()
+    before = match.string[:match.start()]
+    if symbol == "pol" and before.endswith("/") and before[-2:-1].isdigit():
+        return match.group()
     number = _DECIMAL_DOT.fullmatch(number) and number.replace(".", ",") or number
     plural = _SINGULAR_NUMBER.fullmatch(number) is None
-    spoken = text2spoken_reading(number, "pt-BR", gender="feminine" if symbol in _FEMININE_UNITS else "masculine")
+    if symbol == "mAh":
+        if not _PLAIN_NUMBER.fullmatch(number) or _JOINED_BEFORE.search(before):
+            return match.group()
+        number = text2spoken_reading(number, "pt-BR", gender="masculine")
     rest = match.string[match.end():].lstrip()
     keep_period = period and (symbol != "pol" or not rest or not rest[0].islower())
-    return f"{spoken} {BR_UNIT_NAMES[symbol][plural]}" + ("." if keep_period else "")
+    return f"{number} {BR_UNIT_NAMES[symbol][plural]}" + ("." if keep_period else "")
 
 
 def read_digit_forms(text: str, lang: str) -> str:

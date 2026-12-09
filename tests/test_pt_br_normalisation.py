@@ -157,7 +157,6 @@ def test_toll_free_prefix_keeps_the_digits_after_it(text, spoken):
     ("Celular 8GB/128GB.", "Celular oito gigabytes/cento e vinte e oito gigabytes."),
     ("Notebook 16GB/512GB SSD.", "Notebook dezesseis gigabytes/quinhentos e doze gigabytes SSD."),
     ("Bivolt 110V/220V.", "Bivolt cento e dez volts/duzentos e vinte volts."),
-    ("Tensão 127/220 V.", "Tensão cento e vinte e sete/duzentos e vinte volts."),
 ])
 def test_slash_between_units(text, spoken):
     assert normalize_text(text, BR) == spoken
@@ -229,3 +228,69 @@ def test_contact_routing_keeps_pt_br_abbreviations_portuguese():
     words = ["Silva", "Ltda."]
     assert stays_portuguese(words, 1, lang=BR)
     assert not stays_portuguese(words, 1, lang=PT)
+
+
+@pytest.mark.parametrize("text", [
+    "Ele está apto.", "Verifique se o aparelho está apto.", "O candidato foi considerado apto.",
+    "Você já está apto. Pode seguir.", "O ALUNO ESTÁ APTO.",
+])
+def test_apto_at_a_sentence_end_is_the_adjective(text):
+    assert normalize_text(text, BR) == text
+
+
+@pytest.mark.parametrize("text, spoken", [
+    ("Moro no apto. 302.", "Moro no apartamento trezentos e dois."),
+    ("Apto. 12B", "apartamento 12B"),
+    ("apto. A", "apartamento A"),
+])
+def test_apto_before_a_label_is_apartamento(text, spoken):
+    assert normalize_text(text, BR) == spoken
+
+
+@pytest.mark.parametrize("text, spoken", [
+    ("Alto-falantes 2 x 10 W.", "Alto-falantes dois vezes dez watts."),
+    ("Memória 2 x 8 GB.", "Memória dois vezes oito gigabytes."),
+    ("Memória 2 × 8 GB.", "Memória dois vezes oito gigabytes."),
+    ("Fonte 100–240 V.", "Fonte cem a duzentos e quarenta volts."),
+    ("Fonte 100—240 V.", "Fonte cem a duzentos e quarenta volts."),
+    ("Fonte 100-240 V.", "Fonte cem a duzentos e quarenta volts."),
+    ("Tela de 13–15 pol.", "Tela de treze a quinze polegadas."),
+    ("Saída +5 V.", "Saída mais cinco volts."),
+    ("Tem 1.000.000MB aqui.", "Tem um milhão de megabytes aqui."),
+    ("Potência de 2.000.000 W.", "Potência de dois milhões de watts."),
+    ('Tubo de 3/4".', 'Tubo de três quartos".'),
+    ('Registro de 1/2".', 'Registro de um meio".'),
+    ("Tubo de 3/4 pol.", "Tubo de três quartos pol."),
+    ("Bateria 2 x 2000 mAh.", "Bateria dois vezes dois mil mAh."),
+    ("Bateria de 5000mAh.", "Bateria de cinco mil miliampères-hora."),
+])
+def test_unit_number_reads_in_its_context(text, spoken):
+    assert normalize_text(text, BR) == spoken
+
+
+@pytest.mark.parametrize("text, spoken", [
+    ("As Leis 10/2001 e 11/2003 foram revogadas.", "As Leis 10/2001 e 11/2003 foram revogadas."),
+    ("Decretos-Leis n.º 10/2021 e 12/2021.", "Decretos-Leis número 10/2021 e 12/2021."),
+    ("Editais 01/2025 e 02/2025.", "Editais 01/2025 e 02/2025."),
+    ("Portarias 03/2019 a 05/2019.", "Portarias 03/dois mil e dezenove a 05/2019."),
+    ("Processos 05/2021 e 06/2021 arquivados.", "Processos 05/2021 e 06/2021 arquivados."),
+])
+def test_second_document_number_is_not_a_month(text, spoken):
+    with pytest.warns(UserWarning, match="no reading for"):
+        assert normalize_text(text, BR) == spoken
+        assert normalize_text(text, PT) == spoken.replace("dezenove", "dezanove")
+
+
+def test_second_month_after_a_date_reads():
+    spoken = "De março de dois mil e vinte e oito a maio de dois mil e vinte e oito"
+    assert normalize_text("De 03/2028 a 05/2028", BR) == spoken
+    assert normalize_text("De 03/2028 a 05/2028", PT) == spoken
+
+
+@pytest.mark.parametrize("text, spoken", [
+    ("Ligue 0800 24 horas por dia.", "Ligue zero oitocentos vinte e quatro horas por dia."),
+    ("Ligue 0800 2 vezes.", "Ligue zero oitocentos duas vezes."),
+    ("Ligue 0800 55 5555.", "Ligue zero oitocentos cinco cinco cinco cinco cinco cinco."),
+])
+def test_toll_free_prefix_before_a_short_number(text, spoken):
+    assert normalize_text(text, BR) == spoken

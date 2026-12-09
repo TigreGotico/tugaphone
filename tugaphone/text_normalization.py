@@ -155,7 +155,8 @@ _ABBREVIATION_TRAIL = ",;:!?)\"”»"
 # "tel." telefone. "Profa.", "depto." and "bl." (bloco) have no source. The
 # forms match in any case ("Apto.", "LTDA."). "Obs.:" and "Ex.:" expand only
 # before their colon, because "ex." is also "exército" and "Ex.ª" is another
-# word. "bl." expands only before a letter or a number that labels the block.
+# word. "bl." and "apto." expand only before a letter or a number that labels
+# the block or the flat: at a sentence end "apto." is the adjective.
 _BR_ABBREVIATIONS = {
     "profa.": "professora", "apto.": "apartamento", "depto.": "departamento",
     "ltda.": "limitada", "tel.": "telefone",
@@ -163,7 +164,7 @@ _BR_ABBREVIATIONS = {
 _BR_TITLES = frozenset({"professora", "telefone"})
 _BR_LABELS = {"Obs.": "Observação", "Ex.": "Exemplo"}
 _BR_LETTER_ABBREVIATION = "S.A."
-_BLOCK_LABEL = re.compile(r"[A-Z]|\d+")
+_BLOCK_LABEL = re.compile(r"[A-Z]|\d+[A-Z]?")
 
 _LEAD_PUNCT = "(“\"'¿¡«"
 
@@ -187,6 +188,12 @@ def _is_number(word: str) -> bool:
     return core[:1].isdigit() or _roman_value(core) is not None
 
 
+def _labels_unit(words: list[str], i: int) -> bool:
+    """Whether a letter or a number follows ``words[i]`` as a label ("apto.
+    302", "bl. B"). Without one, "apto." is the adjective at a sentence end."""
+    return i + 1 < len(words) and _BLOCK_LABEL.fullmatch(_split_edges(words[i + 1])[1]) is not None
+
+
 def _expansion(words: list[str], i: int, lang: str = "pt-PT") -> str | None:
     """The words that the abbreviation ``words[i]`` stands for in its
     context, or None when ``words[i]`` is not read as an abbreviation there."""
@@ -195,13 +202,14 @@ def _expansion(words: list[str], i: int, lang: str = "pt-PT") -> str | None:
     if text2spoken_tag(lang) == "pt-BR":
         if core == _BR_LETTER_ABBREVIATION:
             return "ésse á"
+        if core.lower() == "apto." and not _labels_unit(words, i):
+            return None
         if core.lower() in _BR_ABBREVIATIONS:
             expansion = _BR_ABBREVIATIONS[core.lower()]
             return expansion.capitalize() if core[0].isupper() and expansion in _BR_TITLES else expansion
         if core in _BR_LABELS and trail.startswith(":"):
             return _BR_LABELS[core]
-        if (core.lower() == "bl." and i + 1 < len(words)
-                and _BLOCK_LABEL.fullmatch(_split_edges(words[i + 1])[1])):
+        if core.lower() == "bl." and _labels_unit(words, i):
             return "bloco"
     possessive = _POSSESSIVES.get(core)
     if possessive is not None and following in _EXCELENCIA_PLURAL:

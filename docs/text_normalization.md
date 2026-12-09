@@ -414,8 +414,9 @@ A double quote after digits reads as inches only when no double quote is open
 before the number and no prime comes before it: `Vi o filme "Apollo 13"` and
 `Um tempo de 1' 30"` stay as written.
 
-**Abbreviations.** `Profa.`, `apto.`, `depto.`, `Ltda.`, `Tel.` and `S.A.` ("ésse
-á") expand in any case. `bl.` expands before a capital letter or a number.
+**Abbreviations.** `Profa.`, `depto.`, `Ltda.`, `Tel.` and `S.A.` ("ésse á")
+expand in any case. `bl.` and `apto.` expand before a capital letter or a number
+only: at a sentence end, "está apto." keeps the adjective.
 `Obs.:` and `Ex.:` expand before their colon only, so `Ex.ª` is the same as in
 `pt-PT`.
 
@@ -428,8 +429,9 @@ a leading A, E or O of the run is a word.
 and the letter name: "4K" is "quatro cá". Other digit and capital forms are
 not labels, because `220V` and `65W` are units.
 
-**Toll-free prefix and postal code.** `0800` reads "zero oitocentos", and the
-digits after it read one by one. A CEP of five digits, a hyphen and three
+**Toll-free prefix and postal code.** `0800` reads "zero oitocentos". The groups
+of digits after it read one by one when they hold six digits or more, as in
+"0800 123 4567"; a shorter group ("0800 24 horas") reads as a number. A CEP of five digits, a hyphen and three
 digits reads digit by digit.
 
 **Month and year.** A month of 01 to 12, a slash and a year of 1900 to 2100 read
