@@ -349,7 +349,7 @@ expand_regnal_numerals("Fez um raio X.")
 A code of one to three capitals or one or two lowercase letters followed by
 digits reads as the letter names and then the number as a masculine
 cardinal: "T2" is "tê dois", "A3" is "á três", "RTP2" is "érre tê pê dois",
-"mp3" is "éme pê três". A number that labels something is invariable, so
+"mp3" is "éme pê três" in `pt-PT` and "eme pê três" in `pt-BR`. A number that labels something is invariable, so
 "o T2 na cidade" reads "tê dois", not "duas". text2spoken reads the digits
 alone, in the variety of the lect, so they take the masculine. Right after a
 number in digits the letters are a unit symbol, so "10 m2" is left for the
@@ -383,6 +383,74 @@ expand_acronyms("Os CTT fecharam.")
 # 'Os cê tê tê fecharam.'
 expand_acronyms("ia ao mercado")
 # 'ia ao mercado'
+```
+
+## Brazilian Portuguese
+
+The rules of this section apply to the `pt-BR` lects only. The month and year
+rule is the one exception: it applies to every lect. Each rule leaves the
+`pt-PT` reading of its input as it is.
+
+**Letter names.** `pt-BR` differs from `pt-PT` in four letter names: K "cá", M
+"eme", N "ene" and W "dáblio". The same names apply to acronyms, letter-digit
+codes and runs of single letters.
+
+**Units after a number.** The units in the table below read as names. A name
+is masculine, except "polegada". The name is singular for 0 and 1, and plural
+for other numbers: "1 TB" is "um terabyte", "16 GB" is "dezesseis gigabytes".
+The unit and its number can touch ("16GB") or have a slash between them
+("8GB/128GB"). A symbol with no number before it stays as written.
+
+| Symbols | Names |
+| :--- | :--- |
+| KB, kB, MB, GB, TB | quilobyte, megabyte, gigabyte, terabyte |
+| kbps, Mbps, Gbps | quilobit, megabit, gigabit por segundo |
+| Hz, kHz, MHz, GHz | hertz, quilo-hertz, mega-hertz, giga-hertz |
+| mA, mAh | miliampère, miliampère-hora |
+| W, V | watt, volt |
+| pol, and `"` right after digits | polegada |
+
+A double quote after digits reads as inches only when no double quote is open
+before the number and no prime comes before it: `Vi o filme "Apollo 13"` and
+`Um tempo de 1' 30"` stay as written.
+
+**Abbreviations.** `Profa.`, `apto.`, `depto.`, `Ltda.`, `Tel.` and `S.A.` ("ésse
+á") expand in any case. `bl.` expands before a capital letter or a number.
+`Obs.:` and `Ex.:` expand before their colon only, so `Ex.ª` is the same as in
+`pt-PT`.
+
+**Acronyms that Brazilians spell.** `TI`, `HDMI`, `IPVA`, `IP`, `INSS`, `IPTU`,
+`IBGE` and `OAB` read by letter names. `TI` stays a word in all-caps text. A run
+of two or more single capital letters ("H Q", "P H D") reads by letter names;
+a leading A, E or O of the run is a word.
+
+**Digit labels.** `2D`, `3D`, `4D`, `3G`, `4G`, `5G`, `4K` and `8K` read the digit
+and the letter name: "4K" is "quatro cá". Other digit and capital forms are
+not labels, because `220V` and `65W` are units.
+
+**Toll-free prefix and postal code.** `0800` reads "zero oitocentos", and the
+digits after it read one by one. A CEP of five digits, a hyphen and three
+digits reads digit by digit.
+
+**Month and year.** A month of 01 to 12, a slash and a year of 1900 to 2100 read
+as a date after a word that announces a date: "em", "desde", "até", "para",
+"mês", "competência", "referência", or "de" after "fatura", "garantia",
+"vence", "válido" and similar words. A document number ("n.º 12/2020",
+"Edital 01/2025") and a ratio ("10/2000") stay as written.
+
+```python
+from tugaphone.text_normalization import normalize_text
+
+normalize_text("O notebook tem 16 GB de memória.", "pt-BR")
+# 'O notebook tem dezesseis gigabytes de memória.'
+normalize_text("A tela é de 55\" e 4K.", "pt-BR")
+# 'A tela é de cinquenta e cinco polegadas e quatro cá.'
+normalize_text("Disque 0800 para o suporte.", "pt-BR")
+# 'Disque zero oitocentos para o suporte.'
+normalize_text("O CEP é 01310-100.", "pt-BR")
+# 'O CEP é zero um três um zero um zero zero.'
+normalize_text("A garantia vence em 03/2028.", "pt-BR")
+# 'A garantia vence em março de dois mil e vinte e oito.'
 ```
 
 ---

@@ -29,7 +29,8 @@ class TestNumberTouchingPunctuation:
     def test_number_keeps_its_reading(self, mark, lang):
         texts = [f"casa {mark}7{mark} casa", f"casa {mark}7 casa", f"casa 7{mark} casa"]
         if lang == "pt-BR" and mark == '"':
-            texts.pop()  # 7" is the inch mark in pt-BR: "sete polegadas"
+            texts.pop()  # 7" is the inch mark in pt-BR
+            assert spoken('casa 7" casa', lang) == "casa sete polegadas casa"
         for text in texts:
             assert spoken(text, lang) == text.replace("7", "sete")
             assert phonemize(text, lang) == phonemize("casa sete casa", lang)

@@ -585,8 +585,8 @@ def respell_runs(runs: List[Tuple[Optional[str], str]], text: str, lect: str,
             for (lang, token), new in zip(runs, respelled, strict=True)]
 
 
-def split_runs(text: str, contact: str,
-               default_side: str = "en") -> List[Tuple[Optional[str], str]]:
+def split_runs(text: str, contact: str, default_side: str = "en",
+               lect: str = "pt-PT") -> List[Tuple[Optional[str], str]]:
     """Split *text* into ``(contact_lang, token)`` pairs by the word decision.
 
     ``contact_lang`` is ``None`` for a Portuguese token, or the contact language
@@ -594,6 +594,7 @@ def split_runs(text: str, contact: str,
     ``contact == "auto"`` each token is classified individually; for a forced
     ``"es"`` / ``"fr"`` / ``"en"`` every detected contact token routes through
     that language. ``contact == "none"`` marks every token as Portuguese.
+    *lect* decides which abbreviations only Portuguese reads.
 
     A ``<phoneme ph="…">…</phoneme>`` element is one token, and it is always
     Portuguese: the Portuguese engine reads its markup, so the forced word is
@@ -621,5 +622,5 @@ def split_runs(text: str, contact: str,
     tokens = _TOKEN.findall(text)
     if contact == "none":
         return [(None, token) for token in tokens]
-    return [(None if stays_portuguese(tokens, i, is_foreign) else route(token), token)
+    return [(None if stays_portuguese(tokens, i, is_foreign, lect) else route(token), token)
             for i, token in enumerate(tokens)]

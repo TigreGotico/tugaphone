@@ -15,7 +15,7 @@ ROWS = [
     ("O notebook tem 16 GB de memória.", "O notebook tem dezesseis gigabytes de memória."),
     ("O arquivo tem 250 MB.", "O arquivo tem duzentos e cinquenta megabytes."),
     ("O disco é de 1 TB.", "O disco é de um terabyte."),
-    ("O processador é de 3,2 GHz.", "O processador é de três vírgula dois gigahertz."),
+    ("O processador é de 3,2 GHz.", "O processador é de três vírgula dois giga-hertz."),
     ("A internet é de 300 Mbps.", "A internet é de trezentos megabits por segundo."),
     ("A bateria é de 5000 mAh.", "A bateria é de cinco mil miliampères-hora."),
     ("A tela tem 15,6 pol.", "A tela tem quinze vírgula seis polegadas."),
@@ -27,7 +27,7 @@ ROWS = [
     ("Dado: 5 A", "Dado: cinco A"),
     ("A fonte é de 65W.", "A fonte é de sessenta e cinco watts."),
     ("O disco tem 16GB.", "O disco tem dezesseis gigabytes."),
-    ("A CPU tem 800 MHz e 2 kW.", "A cê pê u tem oitocentos megahertz e dois quilowatts."),
+    ("A CPU tem 800 MHz e 2 kW.", "A cê pê u tem oitocentos mega-hertz e dois quilowatts."),
     ('A tela mede 55" na diagonal.', "A tela mede cinquenta e cinco polegadas na diagonal."),
     ("A Profa. Lúcia corrigiu as provas.", "A Professora Lúcia corrigiu as provas."),
     ("Moro no apto. 31.", "Moro no apartamento trinta e um."),
@@ -97,7 +97,7 @@ def test_month_year_both_lects(text, spoken):
     assert normalize_text(text, PT) == spoken
 
 
-# pt-PT output of origin/dev, which these rows must keep.
+# Forms that pt-PT reads as written: the pt-BR rules do not apply to it.
 PT_UNCHANGED = {
     "O notebook tem 16 GB.": "O notebook tem dezasseis GB.",
     "A fonte é de 65 W.": "A fonte é de sessenta e cinco W.",
@@ -117,3 +117,115 @@ PT_UNCHANGED = {
 @pytest.mark.parametrize("text, spoken", PT_UNCHANGED.items())
 def test_pt_pt_unchanged(text, spoken):
     assert normalize_text(text, PT) == spoken
+
+
+@pytest.mark.parametrize("text", [
+    'Vi o filme "Apollo 13" ontem.',
+    'Ele nasceu "em 1990", segundo o registro.',
+    'A lista: "item 1", "item 2".',
+    'ele deu "de 1 a 2" a Maria',
+])
+def test_closing_quotation_mark_is_not_an_inch_mark(text):
+    spoken = normalize_text(text, BR)
+    assert "polegada" not in spoken
+    assert spoken == normalize_text(text, PT)
+
+
+@pytest.mark.parametrize("text, spoken", [
+    ("Ângulo de 30° 15' 20\".", "Ângulo de 30° quinze' vinte\"."),
+    ("Um tempo de 1' 30\".", "Um tempo de um' trinta\"."),
+    ('casa 7" casa', "casa sete polegadas casa"),
+    ('Tela de 6.7" nova.', "Tela de seis vírgula sete polegadas nova."),
+])
+def test_inch_mark_after_a_prime_or_in_text(text, spoken):
+    assert normalize_text(text, BR) == spoken
+
+
+@pytest.mark.parametrize("text, spoken", [
+    ("Ligue 0800 123 4567.", "Ligue zero oitocentos um dois três quatro cinco seis sete."),
+    ("Ligue para o 0800 701 2345 agora.", "Ligue para o zero oitocentos sete zero um dois três quatro cinco agora."),
+    ("(0800) 123 4567", "zero oitocentos um dois três quatro cinco seis sete"),
+    ("0800.123.4567", "zero oitocentos um dois três quatro cinco seis sete"),
+    ("Ligue para 0800 7701234.", "Ligue para zero oitocentos sete sete zero um dois três quatro."),
+    ("O valor é R$ 0800.", "O valor é oitocentos reais."),
+])
+def test_toll_free_prefix_keeps_the_digits_after_it(text, spoken):
+    assert normalize_text(text, BR) == spoken
+
+
+@pytest.mark.parametrize("text, spoken", [
+    ("Celular 8GB/128GB.", "Celular oito gigabytes/cento e vinte e oito gigabytes."),
+    ("Notebook 16GB/512GB SSD.", "Notebook dezesseis gigabytes/quinhentos e doze gigabytes SSD."),
+    ("Bivolt 110V/220V.", "Bivolt cento e dez volts/duzentos e vinte volts."),
+    ("Tensão 127/220 V.", "Tensão cento e vinte e sete/duzentos e vinte volts."),
+])
+def test_slash_between_units(text, spoken):
+    assert normalize_text(text, BR) == spoken
+
+
+@pytest.mark.parametrize("text, spoken", [
+    ("Bateria de 2000 mAh.", "Bateria de dois mil miliampères-hora."),
+    ("Bateria de 4200 mAh.", "Bateria de quatro mil e duzentos miliampères-hora."),
+    ("Bateria de 1 mAh.", "Bateria de um miliampère-hora."),
+    ("Bateria de 200 mAh.", "Bateria de duzentos miliampères-hora."),
+    ("Tem 1 GB e 200 GB e 2000 GB.", "Tem um gigabyte e duzentos gigabytes e dois mil gigabytes."),
+    ("São 1 W, 200 W e 2000 W.", "São um watt, duzentos watts e dois mil watts."),
+    ("São 1 V, 200 V e 2000 V.", "São um volt, duzentos volts e dois mil volts."),
+    ("Tem 1 Hz e 2000 Hz.", "Tem um hertz e dois mil hertz."),
+    ("Tem 1 kB e 2000 kB.", "Tem um quilobyte e dois mil quilobytes."),
+    ("Tem 1 mA e 200 mA.", "Tem um miliampère e duzentos miliampères."),
+    ("Tem 1 kHz e 2000 kHz.", "Tem um quilo-hertz e dois mil quilo-hertz."),
+    ("Tem 1 Mbps e 2000 Mbps.", "Tem um megabit por segundo e dois mil megabits por segundo."),
+    ("Tem 1 pol e 200 pol.", "Tem uma polegada e duzentas polegadas."),
+    ("Consumiu 1 kWh e 2000 kWh.", "Consumiu um quilowatt-hora e dois mil quilowatts-hora."),
+])
+def test_unit_number_is_masculine_except_polegada(text, spoken):
+    assert normalize_text(text, BR) == spoken
+
+
+@pytest.mark.parametrize("text", [
+    "o DL n.º 12/2020", "O Decreto-Lei n.º 10/2021 entrou em vigor.", "Edital 01/2025",
+    "Portaria 10/2023", "Pregão Eletrônico nº 12/2024", "Processo 05/2021", "Turma 01/2025",
+    "A proporção é de 10/2000.", "Escala 01/1000.",
+])
+def test_document_number_is_not_a_month_and_year(text):
+    with pytest.warns(UserWarning, match="no reading for"):
+        for lang in (BR, PT):
+            assert normalize_text(text, lang) == (
+                text.replace("n.º", "número").replace("nº", "número"))
+
+
+@pytest.mark.parametrize("text, spoken", [
+    ("vence em 03/2028", "vence em março de dois mil e vinte e oito"),
+    ("Válido até 12/2030", "Válido até dezembro de dois mil e trinta"),
+    ("De 03/2028 a 05/2028", "De março de dois mil e vinte e oito a maio de dois mil e vinte e oito"),
+    ("Fatura de 11/2026", "Fatura de novembro de dois mil e vinte e seis"),
+    ("A garantia de 03/2028", "A garantia de março de dois mil e vinte e oito"),
+])
+def test_month_and_year_after_a_date_word(text, spoken):
+    assert normalize_text(text, BR) == spoken
+    assert normalize_text(text, PT) == spoken
+
+
+@pytest.mark.parametrize("text, spoken", [
+    ("A TV de 55 pol. com HDMI chegou.", "A tê vê de cinquenta e cinco polegadas com agá dê eme i chegou."),
+    ("A tela tem 55 pol.", "A tela tem cinquenta e cinco polegadas."),
+    ("Você trabalha na Vale S.A.?", "Você trabalha na Vale ésse á?"),
+    ("Ele trabalha na (Vale S.A.)", "Ele trabalha na (Vale ésse á)"),
+    ("Ele é da Vale S.A.", "Ele é da Vale ésse á."),
+    ("Pilha de 1.5 V.", "Pilha de um vírgula cinco volt."),
+    ("O arquivo tem 1.5 MB.", "O arquivo tem um vírgula cinco megabyte."),
+    ("O setor de TI, RH e marketing.", "O setor de tê i, RH e marketing."),
+    ("PARA TI", "PARA TI"),
+    ("Apto. 3, Depto. X e LTDA.", "apartamento três, departamento X e limitada."),
+    ("As obs.: nenhuma.", "As obs.: nenhuma."),
+])
+def test_review_cases(text, spoken):
+    assert normalize_text(text, BR) == spoken
+
+
+def test_contact_routing_keeps_pt_br_abbreviations_portuguese():
+    from tugaphone.text_normalization import stays_portuguese
+    words = ["Silva", "Ltda."]
+    assert stays_portuguese(words, 1, lang=BR)
+    assert not stays_portuguese(words, 1, lang=PT)

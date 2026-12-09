@@ -211,7 +211,7 @@ def phonemize(text: str, lang: str = "pt-PT", contact: str = "none") -> str:
             respell_foreign(text, lect, engine(lect).pipeline.lexicon))
 
     runs = respell_runs(
-        split_runs(text, contact, default_side=default_contact(lect)), text, lect,
+        split_runs(text, contact, default_side=default_contact(lect), lect=lect), text, lect,
         engine(lect).pipeline.lexicon)
     out: List[str] = []
     # Contiguous Portuguese tokens are transcribed as one phrase, so the

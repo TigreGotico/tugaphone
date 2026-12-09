@@ -148,19 +148,21 @@ _EXCELENCIA_PLURAL = {"Ex.as": True, "Exas.": True, "Ex.ª": False, "Exa.": Fals
 # Punctuation after an abbreviation's own period ("V. Ex.ª, obrigado").
 _ABBREVIATION_TRAIL = ",;:!?)\"”»"
 
-# pt-BR only. ABL, Vocabulário Ortográfico, list of reductions: "apto."
-# apartamento, "Ltda." limitada, "S.A." sociedade anônima (read by its
-# letters, "ésse á", as Brazilians say it), "Prof.ª" professora, "obs."
-# observação, "ex." exemplo, "tel." telefone. "Profa.", "depto." and "bl."
-# (bloco, Michaelis) are not in that list. "Obs.:" and "Ex.:" expand only
+# pt-BR only. ABL, Vocabulário Ortográfico, list of reductions: "apto"
+# apartamento (printed there with no period), "Ltda." limitada, "S.A."
+# sociedade anônima (read by its letters, "ésse á", as Brazilians say it),
+# "Prof.ª" professora, "dep." departamento, "obs." observação, "ex." exemplo,
+# "tel." telefone. "Profa.", "depto." and "bl." (bloco) have no source. The
+# forms match in any case ("Apto.", "LTDA."). "Obs.:" and "Ex.:" expand only
 # before their colon, because "ex." is also "exército" and "Ex.ª" is another
 # word. "bl." expands only before a letter or a number that labels the block.
 _BR_ABBREVIATIONS = {
-    "Profa.": "Professora", "profa.": "professora", "apto.": "apartamento",
-    "depto.": "departamento", "Ltda.": "limitada", "ltda.": "limitada",
-    "S.A.": "ésse á", "Tel.": "Telefone",
+    "profa.": "professora", "apto.": "apartamento", "depto.": "departamento",
+    "ltda.": "limitada", "tel.": "telefone",
 }
+_BR_TITLES = frozenset({"professora", "telefone"})
 _BR_LABELS = {"Obs.": "Observação", "Ex.": "Exemplo"}
+_BR_LETTER_ABBREVIATION = "S.A."
 _BLOCK_LABEL = re.compile(r"[A-Z]|\d+")
 
 _LEAD_PUNCT = "(“\"'¿¡«"
@@ -191,8 +193,11 @@ def _expansion(words: list[str], i: int, lang: str = "pt-PT") -> str | None:
     _, core, trail = _abbreviation_edges(words[i])
     following = _abbreviation_edges(words[i + 1])[1] if i + 1 < len(words) else None
     if text2spoken_tag(lang) == "pt-BR":
-        if core in _BR_ABBREVIATIONS:
-            return _BR_ABBREVIATIONS[core]
+        if core == _BR_LETTER_ABBREVIATION:
+            return "ésse á"
+        if core.lower() in _BR_ABBREVIATIONS:
+            expansion = _BR_ABBREVIATIONS[core.lower()]
+            return expansion.capitalize() if core[0].isupper() and expansion in _BR_TITLES else expansion
         if core in _BR_LABELS and trail.startswith(":"):
             return _BR_LABELS[core]
         if (core.lower() == "bl." and i + 1 < len(words)
@@ -243,9 +248,9 @@ def _is_marker_number(words: list[str], j: int, is_foreign: Callable[[str], bool
 
 
 def _is_portuguese_abbreviation(words: list[str], i: int,
-                                is_foreign: Callable[[str], bool]) -> bool:
+                                is_foreign: Callable[[str], bool], lang: str) -> bool:
     core = _abbreviation_edges(words[i])[1]
-    if core == "R." or _expansion(words, i) is None:
+    if core == "R." or _expansion(words, i, lang) is None:
         return False
     if core.lower() in _REFERENCE_MARKERS:
         return i + 1 < len(words) and _is_marker_number(words, i + 1, is_foreign)
@@ -253,7 +258,8 @@ def _is_portuguese_abbreviation(words: list[str], i: int,
 
 
 def stays_portuguese(words: list[str], i: int,
-                     is_foreign: Callable[[str], bool] = lambda word: False) -> bool:
+                     is_foreign: Callable[[str], bool] = lambda word: False,
+                     lang: str = "pt-PT") -> bool:
     """Whether code-switch routing must keep ``words[i]`` Portuguese because
     only Portuguese reads it in its context.
 
@@ -264,11 +270,11 @@ def stays_portuguese(words: list[str], i: int,
     because it is also an initial ("George R. R. Martin"). ``is_foreign``
     is the router's decision for a single word; it decides whether a single
     I, V or X after a marker is its number."""
-    if _is_portuguese_abbreviation(words, i, is_foreign):
+    if _is_portuguese_abbreviation(words, i, is_foreign, lang):
         return True
     previous = _abbreviation_edges(words[i - 1])[1].lower() if i > 0 else None
     return (previous in _REFERENCE_MARKERS
-            and _is_portuguese_abbreviation(words, i - 1, is_foreign))
+            and _is_portuguese_abbreviation(words, i - 1, is_foreign, lang))
 
 
 def expand_abbreviations(text: str, lang: str = "pt-PT") -> str:
@@ -284,8 +290,9 @@ def expand_abbreviations(text: str, lang: str = "pt-PT") -> str:
             out.append(w)
             continue
         lead, core, trail = _abbreviation_edges(w)
-        if i == len(words) - 1 and core in _BR_ABBREVIATIONS and text2spoken_tag(lang) == "pt-BR":
-            trail = "." + trail  # the abbreviation's period also ends the sentence
+        if (i == len(words) - 1 and not trail and text2spoken_tag(lang) == "pt-BR"
+                and (core == _BR_LETTER_ABBREVIATION or core.lower() in _BR_ABBREVIATIONS)):
+            trail = "."  # the abbreviation's period also ends the sentence
         out.append(lead + expansion + trail)
     return " ".join(out)
 
@@ -367,12 +374,15 @@ def _is_caps_word(core: str) -> bool:
     return any(c.isalpha() for c in core) and core == core.upper()
 
 
-def _caps_run(cores: list[str], i: int) -> range:
-    """The indices of the run of all-caps words around cores[i]."""
+def _caps_run(cores: list[str], i: int, trails: list[str] | None = None) -> range:
+    """The indices of the run of all-caps words around cores[i]. With
+    ``trails``, a comma, semicolon or colon after a word ends the run."""
+    def joined(j: int) -> bool:
+        return trails is None or not trails[j].startswith((",", ";", ":"))
     start, end = i, i
-    while start > 0 and _is_caps_word(cores[start - 1]):
+    while start > 0 and _is_caps_word(cores[start - 1]) and joined(start - 1):
         start -= 1
-    while end + 1 < len(cores) and _is_caps_word(cores[end + 1]):
+    while end + 1 < len(cores) and _is_caps_word(cores[end + 1]) and joined(end):
         end += 1
     return range(start, end + 1)
 
@@ -503,12 +513,12 @@ def _split_edges(w: str) -> tuple[str, str, str]:
     return w[:i], w[i:j], w[j:]
 
 
-def _in_caps_text(cores: list[str], i: int) -> bool:
+def _in_caps_text(cores: list[str], i: int, trails: list[str] | None = None) -> bool:
     """Whether cores[i] stands in a run of all-caps words that holds another
     word of two or more letters ("ELA E EU"), so the run is all-caps text and
     not one acronym in mixed-case text ("A IA aprende")."""
     return any(j != i and sum(c.isalpha() for c in cores[j]) >= 2
-               for j in _caps_run(cores, i))
+               for j in _caps_run(cores, i, trails))
 
 
 _CONSONANT_ONLY = re.compile(r"[BCDFGHJKLMNPQRSTVWXZ]{2,}")
@@ -562,7 +572,7 @@ def expand_acronyms(text: str, lang: str = "pt-PT") -> str:
         repl = _FIXED_ACRONYMS.get(core)
         if core in _SPELLED_ACRONYMS or (brazilian and core in _BR_SPELLED_ACRONYMS):
             repl = _spell_letters(core, lang)
-        if core in _WORD_ACRONYMS and _in_caps_text(cores, i):
+        if core in _WORD_ACRONYMS and _in_caps_text(cores, i, trails if core == "TI" else None):
             repl = None
         if repl is None and (i in spelled_letters
                              or _is_consonant_acronym(core, cores[i - 1] if i > 0 else "", cores, i)):
