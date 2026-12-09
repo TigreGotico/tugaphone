@@ -339,7 +339,7 @@ def test_compound_part_keeps_full_vowel(word, lang, expected):
 # A word with a respelling leaves the contact lattice.
 @pytest.mark.parametrize("word, expected", [
     ("desktop", "dɛskiˈtɔpi"),  # en.wiktionary, Brazil /ˌdɛs.kiˈtɔ.pi/
-    ("pickup", "piˈkɐp"),       # Priberam |picâp|
+    ("pickup", "piˈkapi"),      # en.wiktionary 'pick-up', Brazil /piˈka.pi/
 ])
 def test_a_respelled_word_reads_the_same_with_and_without_contact(word, expected):
     assert phonemize(word, "pt-BR", contact="en") == phonemize(word, "pt-BR") == expected
