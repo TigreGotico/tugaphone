@@ -174,6 +174,10 @@ cents. A `x` or `×` between two numbers is read *vezes*; a hex literal such
 as `0x1F` and the word in "o x da questão" are left alone. Only a product in
 digits reads *vezes*: a product that the author wrote in words keeps its `x`
 (`normalize_text("dois x três e 2 x 3")` gives "dois x três e dois vezes três").
+A number with a `x` after it and no second factor counts times: `10x` reads
+"dez vezes" and `1x` reads "uma vez". A capital `X` counts times only before
+"de" or "sem juros", and a capitalised word after the `x` stops the reading,
+because both forms are model labels (`Honor 9X`, `5x Pro`).
 
 ```python
 from tugaphone.text_normalization import separate_unit_symbols
@@ -182,6 +186,15 @@ separate_unit_symbols("Pesa 7kg e custa €20.")
 # 'Pesa 7 kg e custa 20 €.'
 separate_unit_symbols("15x8")
 # '15 vezes 8'
+```
+
+```python
+from tugaphone.text_normalization import normalize_text
+
+normalize_text("Em até 12x sem juros.", "pt-BR")
+# 'Em até doze vezes sem juros.'
+normalize_text("Zoom de 3x.")
+# 'Zoom de três vezes.'
 ```
 
 ### Number ranges
@@ -428,8 +441,14 @@ adjective.
 
 **Acronyms that Brazilians spell.** `TI`, `HDMI`, `IPVA`, `IP`, `INSS`, `IPTU`,
 `IBGE` and `OAB` read by letter names. `TI` stays a word in all-caps text. A run
-of two or more single capital letters ("H Q", "P H D") reads by letter names;
-a leading A, E or O of the run is a word.
+of two or more single capital letters ("H Q", "P H D") reads by letter names.
+A leading A, E or O of the run is a letter, with two exceptions. At a sentence
+start, one leading A, E or O is the article or the conjunction ("A O A B
+retirou a queixa" reads "A ó á bê retirou a queixa"). After an all-caps word of
+two or more letters, every leading A, E or O is a word. A single capital letter
+with a period that ends a run is a letter, not an abbreviation: "Q R." reads
+"quê érre", and "R. Augusta" reads "Rua Augusta". An accented capital belongs
+to the run, and it keeps its written form: "C Ô C O." reads "cê Ô cê ó".
 
 **Digit labels.** `2D`, `3D`, `4D`, `3G`, `4G`, `5G`, `4K` and `8K` read the digit
 and the letter name: "4K" is "quatro cá". Other digit and capital forms are

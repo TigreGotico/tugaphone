@@ -316,6 +316,19 @@ _FACTOR = r"\d+(?:,\d+)?"
 _PRODUCT_X = re.compile(rf"(?<![\w.,]){_FACTOR}(?: ?x ?{_FACTOR})+(?!\w)")
 
 
+# A number with a "x" after it and no second factor counts times: "10x sem
+# juros", "zoom de 3x". A capital "X" after a number is a model label ("Honor
+# 9X"), so it counts times only before "de" or "sem juros", and a capitalised
+# word after the "x" marks a label too ("5x Pro"). No dictionary lists the
+# written form.
+_TIMES_MARK = re.compile(r"(?<![\w.,])(\d+(?:,\d+)?)(?:x| ?[xX](?= de\b| sem juros\b))(?!\w| ?\d| [A-ZÀ-Ý])")
+
+
+def read_times_marks(text: str) -> str:
+    """"10x de 50" -> "10 vezes de 50"; "1x" -> "1 vez"; "10x15" is untouched."""
+    return _TIMES_MARK.sub(lambda m: f"{m[1]} {'vez' if m[1] == '1' else 'vezes'}", text)
+
+
 def read_multiplication_signs(text: str, lang: str = "pt-PT") -> str:
     """"15x8" -> "quinze vezes oito"; "2 x 3 x 4" -> "dois vezes três vezes quatro"."""
     def read(match: "re.Match[str]") -> str:
@@ -668,12 +681,13 @@ def _br_unit_name(match: "re.Match[str]") -> str:
 
 
 def read_digit_forms(text: str, lang: str) -> str:
-    """"vence em 03/2028" -> "vence em março de 2028"; pt-BR also "01310-100"
+    """"vence em 03/2028" -> "vence em março de 2028"; "10x" -> "10 vezes";
+    pt-BR also "01310-100"
     -> "zero um três um zero um zero zero", "0800" -> "zero oitocentos", '55"'
     -> "cinquenta e cinco polegadas" and "16GB" -> "dezesseis gigabytes". The
     unit takes the singular for a number of 0 or 1, as in CLDR 49 ("one: i =
     0..1")."""
-    text = _MONTH_YEAR.sub(_read_month_year, text)
+    text = read_times_marks(_MONTH_YEAR.sub(_read_month_year, text))
     if text2spoken_tag(lang) == "pt-BR":
         text = _CEP.sub(lambda m: " ".join(_DIGIT_NAMES[int(d)] for d in m[0] if d != "-"), text)
         text = _TOLL_FREE.sub(_read_toll_free, text)

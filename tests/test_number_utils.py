@@ -626,3 +626,39 @@ class TestBracketedNumberPhonemes:
         # The reference sentence reads every number: "nove" is the last word
         # of 789 ("setecentos e oitenta e nove").
         assert "ˈnɔvɨ" in phonemize("o Tel. 213 456 789 não atende")
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Em 10x de R$ 129,99 sem juros.",
+     "Em dez vezes de cento e vinte e nove reais e noventa e nove centavos sem juros."),
+    ("Em até 12x sem juros.", "Em até doze vezes sem juros."),
+    ("Parcele em 10 x de R$ 50.", "Parcele em dez vezes de cinquenta reais."),
+    ("Em 12X sem juros.", "Em doze vezes sem juros."),
+    ("Em 1x no cartão.", "Em uma vez no cartão."),
+    ("É 2x mais rápido.", "É duas vezes mais rápido."),
+    ("Zoom óptico 10x e digital 4x.", "Zoom óptico dez vezes e digital quatro vezes."),
+    ("Compre em 6x.", "Compre em seis vezes."),
+])
+def test_a_number_with_x_and_no_second_factor_counts_times(text, expected):
+    assert normalize_numbers(text, "pt-BR") == expected
+
+
+def test_a_times_mark_reads_the_same_in_pt_pt():
+    assert normalize_numbers("Zoom de 3x e 2x mais rápido.", "pt-PT") == "Zoom de três vezes e duas vezes mais rápido."
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Foto 10x15 cm.", "Foto dez por quinze centímetros."),
+    ("Uma matriz 3 x 4.", "Uma matriz três vezes quatro."),
+    ("Em 3x4 parcelas.", "Em três vezes quatro parcelas."),
+    ("O x da questão.", "O x da questão."),
+])
+def test_a_product_and_the_letter_x_are_not_times_marks(text, expected):
+    assert normalize_numbers(text, "pt-BR") == expected
+
+
+@pytest.mark.parametrize("text", ["Honor 9X chegou.", "Modelo 5x Pro.", "O valor 0x1F.", "Versão 2.0x pronta."])
+def test_a_label_with_x_stays_as_written(text):
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UnreadFormWarning)
+        assert normalize_numbers(text, "pt-BR") == text

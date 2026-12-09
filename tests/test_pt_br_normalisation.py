@@ -456,3 +456,34 @@ def test_review_five_rows_read_as_dev(text, spoken):
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         assert normalize_text(text, BR) == spoken
+
+
+LETTER_RUN_ROWS = [
+    ("Meu nome se escreve A R T U R.", "Meu nome se escreve á érre tê u érre."),
+    ("Ansioso se soletra A N S I O S O.", "Ansioso se soletra á ene ésse i ó ésse ó."),
+    ("Ele foi morar nos E U A ano passado.", "Ele foi morar nos é u á ano passado."),
+    ("O que disse a O M S sobre o uso de mascaras.", "O que disse a ó eme ésse sobre o uso de mascaras."),
+    ("Você acha que a U E ainda é importante?", "Você acha que a u é ainda é importante?"),
+    ("A O A B retirou a queixa.", "A ó á bê retirou a queixa."),
+    ("O P C caiu.", "O pê cê caiu."),
+    ("A U F M G é uma ótima universidade.", "A u éfe eme gê é uma ótima universidade."),
+    ("O H C G é muito longe.", "O agá cê gê é muito longe."),
+    ("ELA E O P C VIU.", "ELA E O pê cê VIU."),
+    ("Escaneie o código Q R.", "Escaneie o código quê érre."),
+    ("Mora na R. das Flores.", "Mora na Rua das Flores."),
+    ("R. Augusta, 100", "Rua Augusta, cem"),
+    ("A R. das Flores é longa.", "A Rua das Flores é longa."),
+    ("A fruta se soletra C Ô C O.", "A fruta se soletra cê Ô cê ó."),
+    ("É A hora.", "É A hora."),
+]
+
+
+@pytest.mark.parametrize("text, spoken", LETTER_RUN_ROWS)
+def test_pt_br_letter_runs(text, spoken):
+    assert normalize_text(text, BR) == spoken
+
+
+@pytest.mark.parametrize("text", [text for text, _ in LETTER_RUN_ROWS if text != "R. Augusta, 100"])
+def test_letter_runs_stay_as_written_in_pt_pt(text):
+    spoken = normalize_text(text, PT)
+    assert "érre" not in spoken and "pê cê" not in spoken and " ó " not in spoken
