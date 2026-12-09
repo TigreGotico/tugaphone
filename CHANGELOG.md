@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.2a2](https://github.com/TigreGotico/tugaphone/tree/4.1.2a2) (2026-12-09)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.2a1...4.1.2a2)
+
+**Merged pull requests:**
+
+- chore: benchmark baseline for orthography2ipa 9.1.8a2 [\#642](https://github.com/TigreGotico/tugaphone/pull/642) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.1.2a1](https://github.com/TigreGotico/tugaphone/tree/4.1.2a1) (2026-12-09)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.1a1...4.1.2a1)
@@ -388,10 +396,6 @@
 ## [3.6.3a1](https://github.com/TigreGotico/tugaphone/tree/3.6.3a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.2a1...3.6.3a1)
-
-**Merged pull requests:**
-
-- fix\(benchmark\): cited fold comments and an unfolded PER column [\#506](https://github.com/TigreGotico/tugaphone/pull/506) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.2a1](https://github.com/TigreGotico/tugaphone/tree/3.6.2a1) (2026-11-28)
 
