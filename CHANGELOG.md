@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.7a4](https://github.com/TigreGotico/tugaphone/tree/4.1.7a4) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.7a3...4.1.7a4)
+
+**Merged pull requests:**
+
+- test: the lexicon stage test reads a loanword that no spelling rule gives [\#661](https://github.com/TigreGotico/tugaphone/pull/661) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.1.7a3](https://github.com/TigreGotico/tugaphone/tree/4.1.7a3) (2026-12-10)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.7a2...4.1.7a3)
@@ -397,10 +405,6 @@
 ## [3.6.10a1](https://github.com/TigreGotico/tugaphone/tree/3.6.10a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.9a1...3.6.10a1)
-
-**Merged pull requests:**
-
-- fix: require text2spoken 0.0.2a203, drop the last t2s \#789 xfails [\#528](https://github.com/TigreGotico/tugaphone/pull/528) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.9a1](https://github.com/TigreGotico/tugaphone/tree/3.6.9a1) (2026-11-29)
 
