@@ -46,9 +46,10 @@ def test_both_kinds_of_entry_reach_the_output(lect, kind, word):
 
 
 def test_a_packaged_entry_reaches_the_pt_br_output():
-    # The pt-BR rules read this ⟨x⟩ as a fricative. The reading below is the
+    # The pt-BR rules read this ⟨e⟩ close. The reading below is the
     # Brazilian one written by hand, so it does not come from the packaged file.
-    assert phonemize("táxi", "pt-BR") == "ˈtaksi"
+    assert phonemize("mulher", "pt-BR") == "muˈʎɛɾ"
+    assert G2P("pt-BR", pipeline=Pipeline(lexicon={})).transcribe_word("mulher") == "muˈʎeɾ"
 
 
 # VOP lemma 56027: "fractura - nome feminino ... Brasil ... variante AO de : fratura". The
@@ -101,17 +102,17 @@ def test_a_plain_engine_stays_on_the_rules_in_a_fresh_process():
     # A plain G2P reads each word the same before and after tugaphone runs.
     script = textwrap.dedent("""
         from orthography2ipa import G2P
-        before = G2P("pt-BR").transcribe_word("táxi"), G2P("pt-PT").transcribe_word("basebol")
+        before = G2P("pt-BR").transcribe_word("mulher"), G2P("pt-PT").transcribe_word("basebol")
         from tugaphone import phonemize
-        tugaphone = phonemize("táxi", "pt-BR"), phonemize("basebol", "pt-PT")
-        after = G2P("pt-BR").transcribe_word("táxi"), G2P("pt-PT").transcribe_word("basebol")
+        tugaphone = phonemize("mulher", "pt-BR"), phonemize("basebol", "pt-PT")
+        after = G2P("pt-BR").transcribe_word("mulher"), G2P("pt-PT").transcribe_word("basebol")
         print(*before, *tugaphone, *after)
     """)
     run = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True,
                          check=True)
     rules_br, rules_pt, lexicon_br, lexicon_pt, after_br, after_pt = run.stdout.split()
     assert (after_br, after_pt) == (rules_br, rules_pt)
-    assert (lexicon_br, lexicon_pt) == (packaged("pt-BR")["táxi"], packaged("pt-PT")["basebol"])
+    assert (lexicon_br, lexicon_pt) == (packaged("pt-BR")["mulher"], packaged("pt-PT")["basebol"])
     assert (rules_br, rules_pt) != (lexicon_br, lexicon_pt)
 
 
