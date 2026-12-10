@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.7a2](https://github.com/TigreGotico/tugaphone/tree/4.1.7a2) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.7a1...4.1.7a2)
+
+**Merged pull requests:**
+
+- test: the packaged-lexicon tests read a pt-BR row that the lexicon still holds [\#656](https://github.com/TigreGotico/tugaphone/pull/656) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.1.7a1](https://github.com/TigreGotico/tugaphone/tree/4.1.7a1) (2026-12-10)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.6a2...4.1.7a1)
