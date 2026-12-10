@@ -441,12 +441,19 @@ in a run of all-caps words stay as written. Acronyms with a vowel that are read
 as words (NASA, UNESCO, FIFA, NATO/OTAN, SIDA, OVNI) pass through unspelled.
 
 A token of two to five capitals with a vowel letter is spelled when no
-Portuguese word has its shape. It ends in two consonants (`EDP`, `OMS`, `ISBN`),
-or it starts with two consonants that no word starts with (`BPI`, `TVI`). A
-final `NS` and an initial `S` do not count, and `Y` is not a consonant. The
-reading is the same in `pt-PT` and `pt-BR`. A table spells `UE`, `EUA` and
-`IUC`. A small table keeps words and names that the shape would spell (`PSOL`,
-`CERN`, `ONG`, `KANT`). `IVA` is a word in both lects.
+Portuguese word or loan word has its shape. A token of three letters that ends
+in two consonants is spelled (`EDP`, `OMS`, `IRC`), except English words (`ART`,
+`ACT`) and a final `NS`. A longer token is spelled when its last two letters
+end no word (`ISBN`). It is not spelled when it ends in a consonant and `S`
+(`BARS`), a double letter, `CK`, `NG`, `TH`, `SH`, `CH`, `GH`, `CT`, `PT`, `FT`,
+`XT`, `L`, `M`, `N` or `R` and a consonant (`FORD`, `SPORT`, `FILM`), or `ST`,
+`SK` or `SP`. A token that starts with two consonants that start no word is
+spelled too (`BPI`, `TVI`). The onsets of Portuguese words and loan words
+(`BR`, `PS`, `PN`, `GN`, `TH`, `CH` and others) and an initial `S` do not count.
+`Y` is a vowel. The reading is the same in `pt-PT` and `pt-BR`. A table spells
+acronyms that the shape test lets pass (`UE`, `EUA`, `IUC`, `TSE`, `URSS`,
+`INSS`, `ICMS`). A small table keeps words and names that the shape would spell
+(`JOHN`, `ONG`, `FNAC`). `IVA` is a word in both lects.
 
 ```python
 normalize_text("A EDP Renováveis subiu.")
