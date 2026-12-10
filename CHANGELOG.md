@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.4a1](https://github.com/TigreGotico/tugaphone/tree/4.1.4a1) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.3a1...4.1.4a1)
+
+**Merged pull requests:**
+
+- fix: expand weekday abbreviations with evidence and the glued V.Exa. forms [\#645](https://github.com/TigreGotico/tugaphone/pull/645) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.1.3a1](https://github.com/TigreGotico/tugaphone/tree/4.1.3a1) (2026-12-10)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.2a2...4.1.3a1)
@@ -378,7 +386,6 @@
 
 - fix: pass tugalex noun genders to text2spoken [\#518](https://github.com/TigreGotico/tugaphone/pull/518) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix\(bench\): pair confusions by whole segments [\#516](https://github.com/TigreGotico/tugaphone/pull/516) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix: keep D. before an article in capitals [\#512](https://github.com/TigreGotico/tugaphone/pull/512) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.5a2](https://github.com/TigreGotico/tugaphone/tree/3.6.5a2) (2026-11-29)
 
