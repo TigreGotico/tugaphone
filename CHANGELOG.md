@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.5a1](https://github.com/TigreGotico/tugaphone/tree/4.1.5a1) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.4a1...4.1.5a1)
+
+**Merged pull requests:**
+
+- fix: read glued digits and vowel-less tokens \(pt-BR\) [\#647](https://github.com/TigreGotico/tugaphone/pull/647) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.1.4a1](https://github.com/TigreGotico/tugaphone/tree/4.1.4a1) (2026-12-10)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.3a1...4.1.4a1)
@@ -385,7 +393,6 @@
 **Merged pull requests:**
 
 - fix: pass tugalex noun genders to text2spoken [\#518](https://github.com/TigreGotico/tugaphone/pull/518) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix\(bench\): pair confusions by whole segments [\#516](https://github.com/TigreGotico/tugaphone/pull/516) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.5a2](https://github.com/TigreGotico/tugaphone/tree/3.6.5a2) (2026-11-29)
 
