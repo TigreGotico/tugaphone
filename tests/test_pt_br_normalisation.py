@@ -99,16 +99,16 @@ def test_month_year_both_lects(text, spoken):
     assert normalize_text(text, PT) == spoken
 
 
-# Forms that pt-PT reads as written: the pt-BR rules do not apply to it.
+# The pt-BR rules do not apply to pt-PT: it reads these forms as written, or as text2spoken reads them.
 PT_UNCHANGED = {
-    "O notebook tem 16 GB.": "O notebook tem dezasseis GB.",
-    "A fonte é de 65 W.": "A fonte é de sessenta e cinco W.",
+    "O notebook tem 16 GB.": "O notebook tem dezasseis gigabytes.",
+    "A fonte é de 65 W.": "A fonte é de sessenta e cinco watts.",
     "Moro no apto. 31.": "Moro no apto. trinta e um.",
-    "Contrato com a Silva Ltda.": "Contrato com a Silva Ltda.",
+    "Contrato com a Silva Ltda.": "Contrato com a Silva limitada.",
     "A equipe de TI.": "A equipe de TI.",
     "Disque 0800 agora.": "Disque 0800 agora.",
     "O CEP é 01310-100.": "O CEP é 01310 a cem.",
-    'A tela é de 55" e 4K.': 'A tela é de cinquenta e cinco" e 4K.',
+    'A tela é de 55" e 4K.': "A tela é de cinquenta e cinco polegadas e quatro capa.",
     "Obs.: nota": "Obs.: nota",
     "Ex.: nota": "Ex.: nota",
     "Use o LLM e o mp3 e o KM.": "Use o éle éle éme e o éme pê três e o capa éme.",
