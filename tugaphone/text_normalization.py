@@ -744,7 +744,7 @@ def _spell_letters(acronym: str, lang: str = "pt-PT") -> str:
 
 _FIXED_ACRONYMS = {"IA": "i á", "EU": "e u"}
 _SPELLED_ACRONYMS = frozenset((
-    "LLM UTC TTS PT GPS USB PDF SMS CPU URL API IVA IRS NIF SNS PS PSD").split())
+    "LLM UTC TTS PT GPS USB PDF SMS CPU URL API IRS NIF SNS PS PSD UE EUA IUC").split())
 # Brazilians spell these, and each has a vowel letter. No source lists them;
 # they are the common ones in Brazilian text. Acronyms that Brazilians read as
 # words (CEP, ONU, SUS, RAM, LED, NASA) stay out.
@@ -776,14 +776,35 @@ def _in_caps_text(cores: list[str], i: int, trails: list[str] | None = None) -> 
 
 
 _CONSONANT_ONLY = re.compile(r"[BCDFGHJKLMNPQRSTVWXZ]{2,}")
+# A token of 2 to 5 capitals with a vowel letter is spelled when no Portuguese
+# word has its shape: it ends in two consonants ("EDP", "OMS", "ISBN") or it
+# starts with two consonants that are no onset ("BPI", "TVI"). "NS" ends
+# plurals, S starts loan words ("SPA"), and Y counts as a vowel.
+_CONSONANTS = frozenset("BCDFGHJKLMNPQRSTVWXZ")
+_ONSETS = frozenset("BR BL CR CL DR FR FL GR GL PR PL TR VR CH LH NH".split())
+
+
+# Words and names in capitals that the shape test would spell: read as a word.
+_WORD_SHAPES = frozenset("PSOL KANT JOHN SARS MERS CERN SICK JAWS THE TALKS BING FEST ONG".split())
+
+
+def _has_unreadable_shape(core: str) -> bool:
+    if (not (2 <= len(core) <= 5 and core.isascii() and core.isalpha() and core.isupper())
+            or core in _WORD_SHAPES):
+        return False
+    if core[-2:] != "NS" and core[-1] in _CONSONANTS and core[-2] in _CONSONANTS:
+        return True
+    return (core[0] in _CONSONANTS and core[0] != "S" and core[1] in _CONSONANTS
+            and core[:2] not in _ONSETS)
 
 
 def _is_consonant_acronym(core: str, prev_core: str, cores: list[str], i: int) -> bool:
-    """Whether an all-caps token with no vowel letter is spelled. A Roman
+    """Whether an all-caps token is spelled although it is no table entry: it
+    has no vowel letter, or it has the shape of no Portuguese word. A Roman
     numeral ("CD", "MM") keeps its reading, and so does a unit symbol after a
     number ("100 KM"). Headline text in capitals is not spelled."""
-    return (_CONSONANT_ONLY.fullmatch(core) is not None
-            and _roman_value(core) is None
+    return (_roman_value(core) is None
+            and (_CONSONANT_ONLY.fullmatch(core) is not None or _has_unreadable_shape(core))
             and _SIGNED_NUMBER.fullmatch(prev_core) is None
             and not _in_caps_text(cores, i))
 
