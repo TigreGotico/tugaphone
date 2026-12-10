@@ -745,7 +745,7 @@ def _spell_letters(acronym: str, lang: str = "pt-PT") -> str:
 _FIXED_ACRONYMS = {"IA": "i á", "EU": "e u"}
 _SPELLED_ACRONYMS = frozenset((
     "LLM UTC TTS PT GPS USB PDF SMS CPU URL API IRS NIF SNS PS PSD UE EUA IUC "
-    "TSE URSS IPMF INSS ICMS MNE PSA ICNF").split())
+    "TSE URSS IPMF INSS ICMS MNE PSA ICNF ISBN ADPF ESPN ABCD IEFP IRPJ IRPF FIVB UNHCR").split())
 # Brazilians spell these, and each has a vowel letter. No source lists them;
 # they are the common ones in Brazilian text. Acronyms that Brazilians read as
 # words (CEP, ONU, SUS, RAM, LED, NASA) stay out.
@@ -777,38 +777,32 @@ def _in_caps_text(cores: list[str], i: int, trails: list[str] | None = None) -> 
 
 
 _CONSONANT_ONLY = re.compile(r"[BCDFGHJKLMNPQRSTVWXZ]{2,}")
-# A token of 2 to 5 capitals with a vowel letter is spelled when no Portuguese
-# word or common loan word has its shape. A token of 3 letters that ends in two
-# consonants is spelled ("EDP", "OMS"), except English words ("ART"). A longer
-# token is spelled when its last two consonants end no word ("ISBN"), or when it
-# starts with two consonants that start no word ("BPI", "TVI"). An initial S is
-# never counted, and Y counts as a vowel.
+# A token of 2 to 5 capitals with a vowel letter is spelled when it cannot be a
+# word: it starts with two consonants that start no Portuguese, English or
+# loan word ("BPI", "TVI", "DNA"), or it has three letters and ends in two
+# consonants ("EDP", "OMS") and is no English word ("ART", "OWL"). An initial
+# S or X is never counted, and Y counts as a vowel. A longer token that ends in
+# consonants has the shape of an English word ("NIGHT", "FORD"), so only the
+# tables spell it.
 _CONSONANTS = frozenset("BCDFGHJKLMNPQRSTVWXZ")
-_ONSETS = frozenset(
-    "BR BL CR CL DR FR FL GR GL PR PL TR VR CH LH NH PN PS GN PT MN CZ TS KN PH TH WH RH".split())
-_WORD_ENDINGS = frozenset("CK NG TH SH CH GH CT PT FT XT".split())
-_ENGLISH_WORDS = frozenset("ALL ADD AND ANT ARC ARK ARM ART ASH ASK ACT EGG ELF ELM END "
-                           "ILL INK INN ODD OFF OLD".split())
+_ONSETS = frozenset((
+    "BR BL CR CL DR FR FL GR GL PR PL TR VR CH LH NH PN PS GN PT MN CZ TS KN PH TH WH RH "
+    "GH WR KH KL KR VL BJ FJ GW DW TW TZ LL ZH").split())
+_ENGLISH_WORDS = frozenset((
+    "ACT ADD ADS AFT ALL ALP ALT AMP AND ANT APP APT ARC ARK ARM ART ASH ASK ASP ASS "
+    "EBB EFF EGG ELF ELK ELL ELM END ERR EST ETC ILK ILL IMP INC INK INN IRK ITS "
+    "ODD OFF OFT OHM OLD OPS OPT ORB ORC OWL OWN UGH URN").split())
 # Words and names that the shape test would spell. They are read as words.
-_WORD_SHAPES = frozenset("JOHN ONG FNAC LIDL XBOX".split())
-
-
-def _ends_like_a_word(core: str) -> bool:
-    first, last = core[-2:]
-    return (last == "S" or first == last and first in "LSFZT" or core[-2:] in _WORD_ENDINGS
-            or first in "LMNR" or first == "S" and last in "TKP")
+_WORD_SHAPES = frozenset("JOHN ONG FNAC LIDL TCHAU".split())
 
 
 def _has_unreadable_shape(core: str) -> bool:
     if (not (2 <= len(core) <= 5 and core.isascii() and core.isalpha() and core.isupper())
             or core in _WORD_SHAPES):
         return False
-    if core[-1] in _CONSONANTS and core[-2] in _CONSONANTS:
-        if len(core) == 3:
-            return core not in _ENGLISH_WORDS and core[-2:] != "NS"
-        if not _ends_like_a_word(core):
-            return True
-    return (core[0] in _CONSONANTS and core[0] != "S" and core[1] in _CONSONANTS
+    if len(core) == 3 and core[1] in _CONSONANTS and core[2] in _CONSONANTS and core[0] not in _CONSONANTS:
+        return core not in _ENGLISH_WORDS and core[1:] != "NS"
+    return (core[0] in _CONSONANTS and core[0] not in "SX" and core[1] in _CONSONANTS
             and core[:2] not in _ONSETS)
 
 

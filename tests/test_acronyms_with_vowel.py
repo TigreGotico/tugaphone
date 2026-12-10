@@ -52,7 +52,9 @@ FIXED = [
 
 
 WORDS = ("ROCK JAZZ FORD DELL BARS GOLS WALT FACT SPORT ARTS KISS ROLLS SMART CROSS FULL BLACK "
-         "TECH BANK FNAC LIDL XBOX SIBS PNEU GNU PSOL GOLF FILM MARS SHELL WEST KING TSUNAMI").split()
+         "TECH BANK FNAC LIDL XBOX SIBS PNEU GNU PSOL GOLF FILM MARS SHELL WEST KING TSUNAMI "
+         "ITS OWN OWL ERR ASS EBB URN ELK IMP ALT ETC OPS INC EST ADS APP NIGHT LIGHT EIGHT RIGHT "
+         "GHOST BJORN XRAY SESC TCHAU WORLD FIRST DEPTH MONTH TWIN WRAP KHAN").split()
 
 
 @pytest.mark.parametrize("lang", ["pt-PT", "pt-BR"])
@@ -67,6 +69,9 @@ def test_word_in_capitals_is_not_spelled(word, lang):
     ("A TSE decidiu.", "A tê ésse é decidiu."), ("Pagou o INSS.", "Pagou o i éne ésse ésse."),
     ("Pagou o ICMS.", "Pagou o i cê éme ésse."), ("Vem da URSS.", "Vem da u érre ésse ésse."),
     ("O ART é velho.", "O ART é velho."), ("Foi o ACT.", "Foi o ACT."),
+    ("O ISBN do livro.", "O i ésse bê éne do livro."), ("Vi na ESPN.", "Vi na é ésse pê éne."),
+    ("A ADPF foi julgada.", "A á dê pê éfe foi julgada."), ("O DJE publicou.", "O dê jota é publicou."),
+    ("O TCU decidiu.", "O tê cê u decidiu."), ("O ABS travou.", "O á bê ésse travou."),
 ])
 def test_table_and_english_three_letter_rows(text, expected, lang):
     if lang == "pt-BR":
