@@ -453,7 +453,7 @@ spelled too (`BPI`, `TVI`). The onsets of Portuguese words and loan words
 `Y` is a vowel. The reading is the same in `pt-PT` and `pt-BR`. A table spells
 acronyms that the shape test lets pass (`UE`, `EUA`, `IUC`, `TSE`, `URSS`,
 `INSS`, `ICMS`). A small table keeps words and names that the shape would spell
-(`JOHN`, `ONG`, `FNAC`). `IVA` is a word in both lects.
+(`JOHN`, `ONG`, `FNAC`, `LIDL`, `XBOX`). `IVA` is a word in both lects.
 
 ```python
 normalize_text("A EDP Renováveis subiu.")

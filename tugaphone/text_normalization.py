@@ -790,7 +790,7 @@ _WORD_ENDINGS = frozenset("CK NG TH SH CH GH CT PT FT XT".split())
 _ENGLISH_WORDS = frozenset("ALL ADD AND ANT ARC ARK ARM ART ASH ASK ACT EGG ELF ELM END "
                            "ILL INK INN ODD OFF OLD".split())
 # Words and names that the shape test would spell. They are read as words.
-_WORD_SHAPES = frozenset("JOHN ONG FNAC".split())
+_WORD_SHAPES = frozenset("JOHN ONG FNAC LIDL XBOX".split())
 
 
 def _ends_like_a_word(core: str) -> bool:
