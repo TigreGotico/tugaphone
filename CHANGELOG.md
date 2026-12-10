@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.7a1](https://github.com/TigreGotico/tugaphone/tree/4.1.7a1) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.6a2...4.1.7a1)
+
+**Merged pull requests:**
+
+- fix\(text-normalization\): spell all-caps acronyms with a vowel letter that no word looks like [\#651](https://github.com/TigreGotico/tugaphone/pull/651) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.1.6a2](https://github.com/TigreGotico/tugaphone/tree/4.1.6a2) (2026-12-10)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.6a1...4.1.6a2)
