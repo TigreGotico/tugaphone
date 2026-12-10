@@ -104,7 +104,7 @@ ph = TugaPhonemizer()
 for code in ["pt-PT", "pt-BR", "pt-AO", "pt-MZ", "pt-TL"]:
     print(code, "→", ph.phonemize_sentence("O gato dorme.", code))
 # pt-PT → u ˈɡatu ˈdɔɾmɨ
-# pt-BR → u ˈɡatu ˈdoɾmi
+# pt-BR → u ˈɡatu ˈdɔɾmi
 # pt-AO → ʊ ˈɡatʊ ˈdɔʁmɨ
 # pt-MZ → u ˈɡatu ˈdɔrme
 # pt-TL → o ˈɡato ˈdɔrme

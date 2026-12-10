@@ -47,7 +47,7 @@ and `"es"`, `"fr"` or `"en"` forces one contact lattice. Any other value raises
 from tugaphone import TugaPhonemizer
 
 ph = TugaPhonemizer()
-ph.phonemize_sentence("O gato dorme.", "pt-BR")        # 'u ˈɡatu ˈdoɾmi'
+ph.phonemize_sentence("O gato dorme.", "pt-BR")        # 'u ˈɡatu ˈdɔɾmi'
 ph.phonemize_sentence("O vinho é bom.", "pt-PT-x-porto")  # 'u ˈbiɲu ˈjɛ ˈbõ'
 ```
 
@@ -97,7 +97,7 @@ and `contact` arguments and the same return value.
 ```python
 import tugaphone
 
-tugaphone.phonemize("O gato dorme.", "pt-BR")   # 'u ˈɡatu ˈdoɾmi'
+tugaphone.phonemize("O gato dorme.", "pt-BR")   # 'u ˈɡatu ˈdɔɾmi'
 ```
 
 ## `tugaphone.accent`
@@ -184,7 +184,7 @@ import tugaphone
 
 engine = G2P("pt-BR", pipeline=tugaphone.pipeline("pt-BR"))
 print(engine.transcribe("o gato dorme"))
-# u ˈɡatu ˈdoɾmi
+# u ˈɡatu ˈdɔɾmi
 ```
 
 ## `tugaphone.revision`

@@ -14,7 +14,7 @@ stress markers.
 ```
 O gato dorme.
 pt-PT → u ˈɡatu ˈdɔɾmɨ
-pt-BR → u ˈɡatu ˈdoɾmi
+pt-BR → u ˈɡatu ˈdɔɾmi
 ```
 
 ## 1. Install
@@ -54,7 +54,7 @@ from tugaphone import TugaPhonemizer
 
 ph = TugaPhonemizer()
 print(ph.phonemize_sentence("O gato dorme.", "pt-PT"))   # u ˈɡatu ˈdɔɾmɨ
-print(ph.phonemize_sentence("O gato dorme.", "pt-BR"))   # u ˈɡatu ˈdoɾmi
+print(ph.phonemize_sentence("O gato dorme.", "pt-BR"))   # u ˈɡatu ˈdɔɾmi
 ```
 
 The return value is a space-separated phoneme string: one token per word, with

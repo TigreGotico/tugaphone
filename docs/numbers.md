@@ -91,12 +91,12 @@ with digits gives a `tugaphone.number_utils.UnreadFormWarning` that names the
 form and the text:
 
 ```python
-normalize_numbers("um filme 3D")
-# 'um filme 3D'
+normalize_numbers("um código A3D2")
+# 'um código A3D2'
 ```
 
 The call also emits this warning:
-`UnreadFormWarning: pt-PT: no reading for '3D' in 'um filme 3D'; its digits are dropped`.
+`UnreadFormWarning: pt-PT: no reading for 'A3D2' in 'um código A3D2'; its digits are dropped`.
 
 With `strict=True`, the default, an error in text2spoken raises. With
 `strict=False`, the text comes back as written.
