@@ -744,7 +744,8 @@ def _spell_letters(acronym: str, lang: str = "pt-PT") -> str:
 
 _FIXED_ACRONYMS = {"IA": "i á", "EU": "e u"}
 _SPELLED_ACRONYMS = frozenset((
-    "LLM UTC TTS PT GPS USB PDF SMS CPU URL API IVA IRS NIF SNS PS PSD").split())
+    "LLM UTC TTS PT GPS USB PDF SMS CPU URL API IRS NIF SNS PS PSD UE EUA IUC "
+    "TSE URSS IPMF INSS ICMS MNE PSA ICNF ISBN ADPF ESPN ABCD IEFP IRPJ IRPF FIVB UNHCR").split())
 # Brazilians spell these, and each has a vowel letter. No source lists them;
 # they are the common ones in Brazilian text. Acronyms that Brazilians read as
 # words (CEP, ONU, SUS, RAM, LED, NASA) stay out.
@@ -776,14 +777,43 @@ def _in_caps_text(cores: list[str], i: int, trails: list[str] | None = None) -> 
 
 
 _CONSONANT_ONLY = re.compile(r"[BCDFGHJKLMNPQRSTVWXZ]{2,}")
+# A token of 2 to 5 capitals with a vowel letter is spelled when it cannot be a
+# word: it starts with two consonants that start no Portuguese, English or
+# loan word ("BPI", "TVI", "DNA"), or it has three letters and ends in two
+# consonants ("EDP", "OMS") and is no English word ("ART", "OWL"). An initial
+# S or X is never counted, and Y counts as a vowel. A longer token that ends in
+# consonants has the shape of an English word ("NIGHT", "FORD"), so only the
+# tables spell it.
+_CONSONANTS = frozenset("BCDFGHJKLMNPQRSTVWXZ")
+_ONSETS = frozenset((
+    "BR BL CR CL DR FR FL GR GL PR PL TR VR CH LH NH PN PS GN PT MN CZ TS KN PH TH WH RH "
+    "GH WR KH KL KR VL BJ FJ GW DW TW TZ LL ZH").split())
+_ENGLISH_WORDS = frozenset((
+    "ACK ACT ADD ADS ADZ AFT ALL ALP ALT AMP AND ANN ANT APP APT ARC ARK ARM ART ASH ASK ASP ASS "
+    "AWL AWN AWW EBB EFF EGG ELD ELF ELK ELL ELM END ENG ERG ERM ERR ESS EST ETC ICH ICK IFS ILK "
+    "ILL IMP INC ING INK INN IRK ISH ISM ITS OCH ODD OFF OFT OHM OLD OPS OPT ORB ORC ORT OWL OWN "
+    "UGH UMP UND URN").split())
+# Words that the shape test would spell. They are read as words.
+_WORD_SHAPES = frozenset("ONG FNAC TCHAU".split())
+
+
+def _has_unreadable_shape(core: str) -> bool:
+    if (not (2 <= len(core) <= 5 and core.isascii() and core.isalpha() and core.isupper())
+            or core in _WORD_SHAPES):
+        return False
+    if len(core) == 3 and core[1] in _CONSONANTS and core[2] in _CONSONANTS and core[0] not in _CONSONANTS:
+        return core not in _ENGLISH_WORDS and core[1:] != "NS"
+    return (core[0] in _CONSONANTS and core[0] not in "SX" and core[1] in _CONSONANTS
+            and core[:2] not in _ONSETS)
 
 
 def _is_consonant_acronym(core: str, prev_core: str, cores: list[str], i: int) -> bool:
-    """Whether an all-caps token with no vowel letter is spelled. A Roman
+    """Whether an all-caps token is spelled although it is no table entry: it
+    has no vowel letter, or it has the shape of no Portuguese word. A Roman
     numeral ("CD", "MM") keeps its reading, and so does a unit symbol after a
     number ("100 KM"). Headline text in capitals is not spelled."""
-    return (_CONSONANT_ONLY.fullmatch(core) is not None
-            and _roman_value(core) is None
+    return (_roman_value(core) is None
+            and (_CONSONANT_ONLY.fullmatch(core) is not None or _has_unreadable_shape(core))
             and _SIGNED_NUMBER.fullmatch(prev_core) is None
             and not _in_caps_text(cores, i))
 

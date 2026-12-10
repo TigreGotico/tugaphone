@@ -440,6 +440,29 @@ capitalised token with no vowel letter is spelled by its letters too: `CTT`
 in a run of all-caps words stay as written. Acronyms with a vowel that are read
 as words (NASA, UNESCO, FIFA, NATO/OTAN, SIDA, OVNI) pass through unspelled.
 
+A token of two to five capitals with a vowel letter is spelled when it cannot
+be a word. Two shapes cannot be a word. The first shape is a token that starts
+with two consonants that start no Portuguese, English or loan word (`BPI`,
+`TVI`, `DNA`, `FBI`). The onsets of words (`BR`, `PS`, `PN`, `GN`, `TH`, `CH`,
+`GH`, `WR` and others) do not count, and an initial `S` or `X` does not count.
+The second shape is a token of three letters that ends in two consonants (`EDP`,
+`OMS`, `IRC`), except English words of that shape (`ART`, `OWL`, `ITS`) and a
+final `NS`. `Y` is a vowel. A longer token that ends in consonants has the shape
+of an English word (`NIGHT`, `FORD`, `SPORT`), so the shape test does not spell
+it. A table spells the acronyms that the shape test lets pass (`UE`, `EUA`,
+`IUC`, `ISBN`, `URSS`, `INSS`, `ICMS`, `ESPN`). A small table keeps words
+that the shape test would spell (`ONG`, `FNAC`, `TCHAU`).
+`IVA` is a word in both lects. The reading is the same in `pt-PT` and `pt-BR`.
+
+```python
+normalize_text("A EDP Renováveis subiu.")
+# 'A é dê pê Renováveis subiu.'
+normalize_text("O BPI e a TVI.")
+# 'O bê pê i e a tê vê i.'
+normalize_text("Os preços incluem IVA.")
+# 'Os preços incluem IVA.'
+```
+
 A run of two or more single capital letters ("H Q", "P H D", "G N R") reads by
 letter names in every lect: "A G N R registou" reads "A gê éne érre registou"
 in `pt-PT`. A leading A, E or O of the run is a letter, with two exceptions. At
