@@ -440,6 +440,23 @@ capitalised token with no vowel letter is spelled by its letters too: `CTT`
 in a run of all-caps words stay as written. Acronyms with a vowel that are read
 as words (NASA, UNESCO, FIFA, NATO/OTAN, SIDA, OVNI) pass through unspelled.
 
+A token of two to five capitals with a vowel letter is spelled when no
+Portuguese word has its shape. It ends in two consonants (`EDP`, `OMS`, `ISBN`),
+or it starts with two consonants that no word starts with (`BPI`, `TVI`). A
+final `NS` and an initial `S` do not count, and `Y` is not a consonant. The
+reading is the same in `pt-PT` and `pt-BR`. A table spells `UE`, `EUA` and
+`IUC`. A small table keeps words and names that the shape would spell (`PSOL`,
+`CERN`, `ONG`, `KANT`). `IVA` is a word in both lects.
+
+```python
+normalize_text("A EDP Renováveis subiu.")
+# 'A é dê pê Renováveis subiu.'
+normalize_text("O BPI e a TVI.")
+# 'O bê pê i e a tê vê i.'
+normalize_text("Os preços incluem IVA.")
+# 'Os preços incluem IVA.'
+```
+
 A run of two or more single capital letters ("H Q", "P H D", "G N R") reads by
 letter names in every lect: "A G N R registou" reads "A gê éne érre registou"
 in `pt-PT`. A leading A, E or O of the run is a letter, with two exceptions. At
