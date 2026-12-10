@@ -242,7 +242,7 @@ def test_apto_at_a_sentence_end_is_the_adjective(text):
 
 @pytest.mark.parametrize("text, spoken", [
     ("Moro no apto. 302.", "Moro no apartamento trezentos e dois."),
-    ("Apto. 12B", "apartamento 12B"),
+    ("Apto. 12B", "apartamento doze bê"),
     ("apto. A", "apartamento A"),
 ])
 def test_apto_before_a_label_is_apartamento(text, spoken):
@@ -349,7 +349,7 @@ def test_apto_and_bl_after_a_verb_stay(text):
 
 @pytest.mark.parametrize("text, spoken", [
     ("apto. 302", "apartamento trezentos e dois"),
-    ("Apto. 12B", "apartamento 12B"),
+    ("Apto. 12B", "apartamento doze bê"),
     ("apto. A", "apartamento A"),
     ("APTO. 302", "apartamento trezentos e dois"),
     ("Apto.: 302", "apartamento: trezentos e dois"),
@@ -406,7 +406,7 @@ def test_toll_free_inside_another_phone_shape_keeps_the_digits(text, spoken):
 
 @pytest.mark.parametrize("text, spoken", [
     ("apto. 302", "apartamento trezentos e dois"),
-    ("Apto. 12B", "apartamento 12B"),
+    ("Apto. 12B", "apartamento doze bê"),
     ("APTO. 302", "apartamento trezentos e dois"),
     ("Apto.: 302", "apartamento: trezentos e dois"),
     ("apto. (302)", "apartamento (trezentos e dois)"),
