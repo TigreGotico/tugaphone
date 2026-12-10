@@ -453,6 +453,79 @@ expand_acronyms("ia ao mercado")
 # 'ia ao mercado'
 ```
 
+## Last-resort readings
+
+Two rules run after every other step. A form that an earlier step reads keeps
+its reading. These rules take only what is left, so no digit is dropped and no
+token reads as a bare consonant cluster.
+
+### Digits that no reader owns
+
+In pt-BR, a token that still holds a digit next to a letter is split into
+digit runs and letter runs. A token with digits only, a clock-like form
+(`25:00`) and a fraction of units (`50/60Hz`) stay as written.
+Each digit run is a masculine cardinal. A leading `-` before the first digit
+run reads "menos". After digits, an English ordinal suffix (`st`, `nd`, `rd`,
+`th`) is dropped. A letter run is spelled by letter names when it is in
+capitals, has no vowel letter or has three letters or fewer. Any other letter
+run stays a word. In a voltage or current pair such as `380/220V`, the first
+number is read alone and the second keeps its reading.
+
+```python
+from tugaphone.text_normalization import normalize_text
+
+normalize_text("Uma área de 12ha.", "pt-BR")
+# 'Uma área de doze agá á.'
+normalize_text("Sinal de -13dBm.", "pt-BR")
+# 'Sinal de menos treze dê bê eme.'
+normalize_text("East 40th Street.", "pt-BR")
+# 'East quarenta Street.'
+normalize_text("Taxa de 3anos fixa.", "pt-BR")
+# 'Taxa de três anos fixa.'
+```
+
+### Tokens with no vowel letter
+
+In pt-BR, a run of one to five letters with no vowel letter (a e i o u y and
+their accented forms) is spelled by letter names. The rule applies to each
+letter run of a token, and to each part of a hyphenated token. A single capital
+is spelled only as an initial: it has a period and a capitalised word follows
+(`Steven S. DeKnight`), a dash follows it, or a given name comes before it
+(`Clara C`). A lowercase single letter is spelled when it has a period. A noun
+that a letter labels before it (`vitamina D`, `Bloco B`) keeps the letter as
+written. These forms stay as written: a plain token of
+capitals (the acronym step decides it), text in capitals, a unit symbol, a
+Roman numeral, an interjection (`hm`, `hmm`, `shh`, `psst`, `pff`, `tsc`, `brr`,
+`zzz`), `bl.`, a token with digits, a token with an apostrophe, a web address
+and an e-mail address.
+
+```python
+normalize_text("Steven S. DeKnight dirigiu.", "pt-BR")
+# 'Steven ésse. DeKnight dirigiu.'
+normalize_text("Silva Jr. e a Rcl.", "pt-BR")
+# 'Silva Júnior e a érre cê éle.'
+normalize_text("Atlético-MG venceu.", "pt-BR")
+# 'Atlético eme gê venceu.'
+```
+
+### Short abbreviations
+
+`Jr.` after a capitalised name reads "Júnior". `n.` before a number reads
+"número". `p. ex.` reads "por exemplo". `&` between two groups of capitals
+spells both groups with "e" between them. A lowercase `x` between two
+capitalised words reads "versus". These rules apply to pt-PT as well.
+
+```python
+normalize_text("Silva Jr. chegou.", "pt-BR")
+# 'Silva Júnior chegou.'
+normalize_text("Veja n. 5 da lista.", "pt-BR")
+# 'Veja número cinco da lista.'
+normalize_text("AT&T anunciou.", "pt-BR")
+# 'á tê e tê anunciou.'
+normalize_text("São Paulo x Red Bull.", "pt-BR")
+# 'São Paulo versus Red Bull.'
+```
+
 ## Brazilian Portuguese
 
 The rules of this section apply to the `pt-BR` lects only. The month and year

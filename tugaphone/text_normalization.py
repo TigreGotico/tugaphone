@@ -88,6 +88,8 @@ _UNCONDITIONAL_ABBREVIATIONS = {
     "N.º": "número",
     "Nº": "número",
     "n.os": "números",
+    "nºs": "números",
+    "Nºs": "números",
     "N.os": "números",
     "Sr.ª": "Senhora",
     "Sr.as": "Senhoras",
@@ -907,6 +909,175 @@ def expand_letter_digit_codes(text: str, lang: str = "pt-PT") -> str:
     return " ".join(out)
 
 
+# ---------------------------------------------------------------------------
+# Last-resort readings. They run after every other step, so a form that an
+# earlier step reads keeps its reading. A digit that no reader owns, and a
+# token with no vowel letter, would otherwise vanish or come out as a bare
+# consonant cluster in the IPA.
+# ---------------------------------------------------------------------------
+_JUNIOR = re.compile(r"[Jj]r\.")
+_AMPERSAND_PAIR = re.compile(r"([A-Z]+)&([A-Z]+)")
+_ENGLISH_ORDINALS = frozenset({"st", "nd", "rd", "th"})
+_VOWELS = frozenset("aeiouyáàâãäéèêëíìîïóòôõöúùûüÿ")
+# Interjections written with no vowel: the lexicon and the lattice read them.
+_NO_VOWEL_INTERJECTIONS = frozenset("hm hmm shh psst pff tsc brr zzz".split())
+# "bl." reads "bloco" only before a label: elsewhere it stays as written.
+_KEPT_WITHOUT_VOWEL = _NO_VOWEL_INTERJECTIONS | {"bl"}
+_DIGIT_PIECES = re.compile(r"\d+(?:[.,]\d+)*|[^\W\d_]+|[^\w\s]")
+_PLAIN_CAPITALS = re.compile(r"[A-Z]{2,}")
+_INITIALS = re.compile(r"(?:[A-Za-z]\.)+[A-Za-z]")
+_LETTER_RUN = re.compile(r"[^\W\d_]+")
+_SLASH_NUMBER = re.compile(r"(\d+)/(\d+k?[VA])")
+_DIGIT_LETTER = re.compile(r"\d[^\W\d_]|[^\W\d_]\d")
+_CLOCK_LIKE = re.compile(r"\d+:\d+")
+_FRACTION_UNIT = re.compile(r"\d+/\d+(?!k?[VA]$)\D")
+
+
+def expand_short_abbreviations(text: str, lang: str = "pt-PT") -> str:
+    """"Silva Jr. chegou" -> "Silva Júnior chegou"; "n. 5" -> "número 5";
+    "AT&T" -> "A T e T" by letters; "p. ex." -> "por exemplo"; "São Paulo x Red
+    Bull" -> "São Paulo versus Red Bull". "Jr." reads "Júnior" after a capitalised name, "n." only
+    before a number, "&" between two groups of capitals, and a lowercase "x"
+    only between two capitalised words."""
+    words = text.split()
+    for i, w in enumerate(words):
+        lead, core, trail = _split_edges(w)
+        previous = _split_edges(words[i - 1])[1] if i else ""
+        following = _split_edges(words[i + 1])[1] if i + 1 < len(words) else ""
+        if core in ("Jr", "jr") and trail.startswith(".") and previous[:1].isupper():
+            words[i] = lead + "Júnior" + (trail if i == len(words) - 1 else trail[1:])
+        elif core == "n" and trail == "." and following[:1].isdigit():
+            words[i] = lead + "número"
+        elif core == "p" and trail == "." and i + 1 < len(words) and words[i + 1].startswith("ex."):
+            words[i] = lead + "por"
+            words[i + 1] = words[i + 1].replace("ex.", "exemplo", 1)
+        elif core == "x" and not trail and previous[:1].isupper() and following[:1].isupper():
+            words[i] = lead + "versus"
+        elif (pair := _AMPERSAND_PAIR.fullmatch(core)):
+            left, right = pair.groups()
+            words[i] = f"{lead}{_spell_letters(left, lang)} e {_spell_letters(right, lang)}{trail}"
+    return " ".join(words)
+
+
+def _read_digit_token(token: str, lang: str) -> str:
+    """Read the digit runs of a token that no reader owns, and its letter
+    runs by name or as words."""
+    slash = _SLASH_NUMBER.fullmatch(token)
+    if slash:
+        tail = read_numbers(slash[2], lang)
+        if re.search(r"\d", tail):
+            tail = _read_digit_token(tail, lang)
+        return f"{text2spoken_reading(slash[1], lang, gender='masculine')} {tail}"
+    out = []
+    after_digits = False
+    for k, piece in enumerate(_DIGIT_PIECES.findall(token)):
+        if piece[0].isdigit():
+            number = text2spoken_reading(piece, lang, gender="masculine")
+            negative = k == 1 and out == ["-"]
+            out = [f"menos {number}"] if negative else out + [number]
+            after_digits = True
+            continue
+        letters = piece.lower()
+        if piece.isalpha():
+            if not (after_digits and letters in _ENGLISH_ORDINALS):
+                spelled = (piece.isupper() or not _VOWELS & set(letters) or len(piece) <= 3) \
+                    and piece.isascii()
+                out.append(_spell_letters(piece.upper(), lang) if spelled else piece)
+        else:
+            out.append(piece)
+        after_digits = False
+    return " ".join(out)
+
+
+def read_unowned_digits(text: str, lang: str = "pt-PT") -> str:
+    """Read each token that still holds a digit after every other step, so no
+    digit is dropped: "12ha" -> "doze agá á"; "4000k" -> "quatro mil cá";
+    "40th" -> "quarenta"; "-13dBm" -> "menos treze dê bê eme"; "3anos" ->
+    "três anos"; "380/220V" -> "trezentos e oitenta" and the reading of
+    "220V". A digit run is a masculine cardinal. After digits an English
+    ordinal suffix is dropped. A run of letters is spelled when it is in
+    capitals, has no vowel letter or has three letters or fewer, and is a
+    word otherwise."""
+    def read(match: re.Match) -> str:
+        lead, core, trail = _split_edges(match.group())
+        if not _DIGIT_LETTER.search(core) or _CLOCK_LIKE.fullmatch(core) or _FRACTION_UNIT.match(core):
+            return match.group()
+        return lead + _read_digit_token(core, lang) + trail
+    if text2spoken_tag(lang) != "pt-BR":
+        return text
+    return re.sub(r"\S*\d\S*", read, text)
+
+
+def _spell_no_vowel(part: str, lang: str) -> str | None:
+    """The letter names of a word of one to five letters with no vowel letter,
+    or None when the word is read as it stands."""
+    if (not 1 <= len(part) <= 5 or not part.isascii() or not part.isalpha()
+            or _VOWELS & set(part.lower()) or part.lower() in _KEPT_WITHOUT_VOWEL
+            or part in UNIT_NAMES):
+        return None
+    return _spell_letters(part.upper(), lang)
+
+
+def _is_initial(cores: list[str], trails: list[str], i: int) -> bool:
+    """Whether the single letter cores[i] is spelled. A lowercase letter with a
+    period ("n.", "j.") is. A capital is when it has a period and a capitalised
+    word follows, when a dash follows ("R — Vá"), or when a given name comes
+    before it ("Clara C"). A noun that a letter labels before it ("vitamina
+    D. Depois") rules this out."""
+    core, previous = cores[i], cores[i - 1] if i else ""
+    if previous.lower() in _LETTER_LABEL_NOUNS:
+        return False
+    following = cores[i + 1] if i + 1 < len(cores) else ""
+    if core.islower():
+        return trails[i].startswith(".")
+    return ((trails[i].startswith(".") and following[:1].isupper())
+            or (following in _DASHES and not trails[i])
+            or (previous[:1].isupper() and TugaLexicon.get_given_name_gender(previous) is not None))
+
+
+def _is_kept_numeral(core: str, trail: str) -> bool:
+    """A Roman numeral that the regnal step leaves ("XL", "CD", "eu vi X")
+    keeps its form. A single V or X with a period is an initial."""
+    if _roman_value(core) is None:
+        return False
+    return len(core) > 1 or core in ("V", "X") and not trail.startswith(".")
+
+
+def spell_vowelless_words(text: str, lang: str = "pt-PT") -> str:
+    """"V. N. Conceição" -> "vê. ene. Conceição"; "Mr" -> "eme érre";
+    "Atlético-MG" -> "Atlético eme gê"; "RJ/SP" -> "érre jota/ésse pê";
+    "S.B.C.R." -> "ésse bê cê érre". A single letter is spelled only as an
+    initial: with its period, before a capitalised word. Each run of letters
+    in a token is read alone. Text in capitals, a unit symbol, an
+    interjection such as "hmm", a plain token of capitals (the acronym step
+    decides it), a token with digits, an address and an e-mail
+    stay as written."""
+    if text2spoken_tag(lang) != "pt-BR":
+        return text
+    words = text.split()
+    edges = [_split_edges(w) for w in words]
+    cores = [e[1] for e in edges]
+    trails = [e[2] for e in edges]
+    out = []
+    for i, (lead, core, trail) in enumerate(edges):
+        if (any(m in core for m in ("@", "://", "www", "'", "’")) or any(c.isdigit() for c in core)
+                or (_is_caps_word(core) and _in_caps_text(cores, i, trails))
+                or _is_kept_numeral(core, trail) or _PLAIN_CAPITALS.fullmatch(core)
+                or (len(core) == 1 and not _is_initial(cores, trails, i))):
+            out.append(words[i])
+            continue
+        initials = _INITIALS.fullmatch(core) is not None
+        if initials:
+            out.append(lead + " ".join(_spell_letters(c.upper(), lang) for c in core if c != ".") + trail)
+            continue
+        parts = core.split("-")
+        read = [_LETTER_RUN.sub(
+            lambda m: m.group() if len(m.group()) == 1 and len(core) > 1
+            else _spell_no_vowel(m.group(), lang) or m.group(), p) for p in parts]
+        out.append(lead + (" ".join(read) if read != parts else core) + trail)
+    return " ".join(out)
+
+
 def normalize_text(text: str, lang: str = "pt-PT") -> str:
     """The words a speaker of ``lang`` says for ``text``.
 
@@ -918,9 +1089,10 @@ def normalize_text(text: str, lang: str = "pt-PT") -> str:
     spelled out comes back unchanged. A form with digits that is still
     unread gives an :class:`tugaphone.number_utils.UnreadFormWarning`.
     """
-    spoken = expand_abbreviations(text, lang)
+    spoken = expand_short_abbreviations(expand_abbreviations(text, lang), lang)
     spoken = expand_acronyms(spoken, lang)
     spoken = expand_letter_digit_codes(spoken, lang)
     spoken = expand_regnal_numerals(read_numbers(spoken, lang), lang)
+    spoken = spell_vowelless_words(read_unowned_digits(spoken, lang), lang)
     warn_unread_digits(spoken, text, lang)
     return spoken
