@@ -184,7 +184,6 @@ _MASCULINE_LIST = frozenset("aos nos todo todos cada".split())
 # After a list word the abbreviation needs one of these, or a time, a day number or "de"
 # and a part of the day: "seg." and "dom." are also "seguinte" and "dom" ("nos dom. espirituais").
 _AFTER_LIST_WORD = frozenset("e ou a o as os à às ao até pela pelo".split())
-_CLAUSE_MARKS = ".!?…:;,([—–-"
 _CLAUSE_WORDS = frozenset("na no nesta neste".split())
 _PLURAL_BEFORE_WEEKDAY = frozenset("aos às nos nas todos todas".split())
 _WEEKDAY_PLURALS = {
@@ -297,12 +296,39 @@ def _is_weekday(words: list[str], i: int, line_starts: frozenset[int] = frozense
 
 
 def _opens_clause(words: list[str], i: int, line_starts: frozenset[int]) -> bool:
-    """Whether ``words[i]`` is the first token of the text or of a line, follows a mark
-    that opens a clause, or follows "na", "no", "nesta", "neste", "e" or "ou"."""
+    """Whether ``words[i]`` opens a clause that a day number or a time may follow: it is
+    the first token of the text or of a line, follows "(", "[", ".", "!", "?", "…", "na",
+    "no", "nesta" or "neste"; or it follows a comma, a semicolon, a colon, a dash, "e" or
+    "ou" and another weekday abbreviation stands in the same sentence."""
     if i == 0 or i in line_starts or words[i][:1] in "([":
         return True
     previous = words[i - 1]
-    return previous[-1] in _CLAUSE_MARKS or previous.lower() in _CLAUSE_WORDS | {"e", "ou"}
+    if previous[-1] in ".!?…" or previous.lower() in _CLAUSE_WORDS:
+        return True
+    if previous[-1] in ",;:—–-" or previous.lower() in ("e", "ou"):
+        return _weekday_in_sentence(words, i, line_starts)
+    return False
+
+
+def _weekday_in_sentence(words: list[str], i: int, line_starts: frozenset[int]) -> bool:
+    """Whether another weekday abbreviation in the sentence of ``words[i]`` is "sáb." or
+    opens its own clause before a day number or a time."""
+    for step in (-1, 1):
+        j = i + step
+        while 0 <= j < len(words):
+            if _abbreviation_edges(words[j])[1].lower() in _WEEKDAYS:
+                if (_abbreviation_edges(words[j])[1].lower() == "sáb."
+                        or (_opens_strongly(words, j, line_starts) and _day_or_time_follows(words, j))):
+                    return True
+            elif _ends_sentence(words[j]):
+                break
+            j += step
+    return False
+
+
+def _opens_strongly(words: list[str], j: int, line_starts: frozenset[int]) -> bool:
+    return (j == 0 or j in line_starts or words[j][:1] in "([" or words[j - 1][-1] in ".!?…"
+            or words[j - 1].lower() in _CLAUSE_WORDS)
 
 
 def _day_or_time_follows(words: list[str], i: int) -> bool:
@@ -325,6 +351,8 @@ def _after_list_word(words: list[str], i: int, before: list[str], core: str) -> 
         return False
     list_words = _MASCULINE_LIST if core in ("sáb.", "dom.") else _FEMININE_LIST
     determiner = before[-1]
+    if core == "seg." and determiner == "cada":
+        return False  # "cada seg." is "each second"; "cada seg. e qua." has a partner
     if determiner in ("os", "as") and len(before) > 1:
         determiner = {"todos": "todos", "todas": "todas"}.get(before[0], "")
     if determiner not in list_words:

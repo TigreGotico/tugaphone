@@ -292,15 +292,18 @@ expands only with evidence of a weekday:
   word such as "e", "a", "ou" or "até" ("seg. a sex.", "Ter. e qui.").
 * A day number or a time right after it, when the abbreviation opens its
   clause: "(8)", "8/12", "11h", "dia 8", "8 de dezembro", "às 11h". It opens
-  its clause when it is the first word of the text or of a line, when the word
-  before it ends in a full stop, "!", "?", "…", ":", ";", ",", "(", "[" or a
-  dash, or when "na", "no", "nesta", "neste", "e" or "ou" stands before it.
-  "Qui. 12/12 tem reunião." and "Horário: sex. às 11h." read. "Reunião sex.
-  15h." and "É bom ter. 10h é o horário." stay as written. A capital "Às"
-  after the abbreviation starts a new sentence and is no evidence.
+  its clause when it is the first word of the text or of a line, when it
+  follows "(", "[", a full stop, "!", "?", "…", "na", "no", "nesta" or "neste",
+  or when it follows a comma, a semicolon, a colon, a dash, "e" or "ou" and
+  `sáb.` or another abbreviation that opens its clause stands in the same
+  sentence. "Qui. 12/12 tem reunião." and "Seg. 10h, ter. 11h e qua. 12h." read.
+  "Horário: sex. às 11h.", "Reunião, qui. 15h." and "É bom ter. 10h é o
+  horário." stay as written. A capital "Às" after the abbreviation starts a new
+  sentence and is no evidence.
 * A list word of the gender of the day right before it: "às", "nas", "toda",
   "todas as", "cada" before `seg.` to `sex.`, and "aos", "nos", "todo",
-  "todos os", "cada" before `sáb.` and `dom.`. The end of the text, a mark
+  "todos os", "cada" before `sáb.` and `dom.`. "cada" before `seg.` is no evidence
+  without a partner ("cada seg. a mais" is "each second"). The end of the text, a mark
   after the abbreviation, a link word ("e", "ou", "a", "o", "as", "os", "à",
   "às", "ao", "até", "pela", "pelo"), "das" and a time, "de" and a part of the
   day, or a time or a day number must follow it. "Aos dom., a loja fecha."
