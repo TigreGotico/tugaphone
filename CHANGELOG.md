@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.7a3](https://github.com/TigreGotico/tugaphone/tree/4.1.7a3) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.7a2...4.1.7a3)
+
+**Merged pull requests:**
+
+- chore: floors for the bifonia, o2i-lexicons, text2spoken and orthography2ipa alphas; unit symbols after a space [\#658](https://github.com/TigreGotico/tugaphone/pull/658) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.1.7a2](https://github.com/TigreGotico/tugaphone/tree/4.1.7a2) (2026-12-10)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.7a1...4.1.7a2)
@@ -397,10 +405,6 @@
 ## [3.6.9a1](https://github.com/TigreGotico/tugaphone/tree/3.6.9a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.8a2...3.6.9a1)
-
-**Merged pull requests:**
-
-- fix: require text2spoken 0.0.2a202, drop 4 t2s \#789 xfails [\#526](https://github.com/TigreGotico/tugaphone/pull/526) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.8a2](https://github.com/TigreGotico/tugaphone/tree/3.6.8a2) (2026-11-29)
 
