@@ -101,17 +101,17 @@ def test_a_plain_engine_stays_on_the_rules_in_a_fresh_process():
     # A plain G2P reads each word the same before and after tugaphone runs.
     script = textwrap.dedent("""
         from orthography2ipa import G2P
-        before = G2P("pt-BR").transcribe_word("táxi"), G2P("pt-PT").transcribe_word("basebol")
+        before = G2P("pt-BR").transcribe_word("mulher"), G2P("pt-PT").transcribe_word("basebol")
         from tugaphone import phonemize
-        tugaphone = phonemize("táxi", "pt-BR"), phonemize("basebol", "pt-PT")
-        after = G2P("pt-BR").transcribe_word("táxi"), G2P("pt-PT").transcribe_word("basebol")
+        tugaphone = phonemize("mulher", "pt-BR"), phonemize("basebol", "pt-PT")
+        after = G2P("pt-BR").transcribe_word("mulher"), G2P("pt-PT").transcribe_word("basebol")
         print(*before, *tugaphone, *after)
     """)
     run = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True,
                          check=True)
     rules_br, rules_pt, lexicon_br, lexicon_pt, after_br, after_pt = run.stdout.split()
     assert (after_br, after_pt) == (rules_br, rules_pt)
-    assert (lexicon_br, lexicon_pt) == (packaged("pt-BR")["táxi"], packaged("pt-PT")["basebol"])
+    assert (lexicon_br, lexicon_pt) == (packaged("pt-BR")["mulher"], packaged("pt-PT")["basebol"])
     assert (rules_br, rules_pt) != (lexicon_br, lexicon_pt)
 
 
