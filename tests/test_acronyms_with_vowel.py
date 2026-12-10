@@ -51,6 +51,29 @@ FIXED = [
 ]
 
 
+WORDS = ("ROCK JAZZ FORD DELL BARS GOLS WALT FACT SPORT ARTS KISS ROLLS SMART CROSS FULL BLACK "
+         "TECH BANK FNAC SIBS PNEU GNU PSOL GOLF FILM MARS SHELL WEST KING TSUNAMI").split()
+
+
+@pytest.mark.parametrize("lang", ["pt-PT", "pt-BR"])
+@pytest.mark.parametrize("word", WORDS)
+def test_word_in_capitals_is_not_spelled(word, lang):
+    text = f"Ouvi o {word} ontem."
+    assert normalize_text(text, lang) == text
+
+
+@pytest.mark.parametrize("lang", ["pt-PT", "pt-BR"])
+@pytest.mark.parametrize("text,expected", [
+    ("A TSE decidiu.", "A tê ésse é decidiu."), ("Pagou o INSS.", "Pagou o i éne ésse ésse."),
+    ("Pagou o ICMS.", "Pagou o i cê éme ésse."), ("Vem da URSS.", "Vem da u érre ésse ésse."),
+    ("O ART é velho.", "O ART é velho."), ("Foi o ACT.", "Foi o ACT."),
+])
+def test_table_and_english_three_letter_rows(text, expected, lang):
+    if lang == "pt-BR":
+        expected = expected.replace("éme", "eme").replace("éne", "ene")
+    assert normalize_text(text, lang) == expected
+
+
 @pytest.mark.parametrize("lang", ["pt-PT", "pt-BR"])
 @pytest.mark.parametrize("text,expected", SPELLED)
 def test_acronym_is_spelled(text, expected, lang):

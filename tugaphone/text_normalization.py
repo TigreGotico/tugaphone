@@ -744,7 +744,8 @@ def _spell_letters(acronym: str, lang: str = "pt-PT") -> str:
 
 _FIXED_ACRONYMS = {"IA": "i á", "EU": "e u"}
 _SPELLED_ACRONYMS = frozenset((
-    "LLM UTC TTS PT GPS USB PDF SMS CPU URL API IRS NIF SNS PS PSD UE EUA IUC").split())
+    "LLM UTC TTS PT GPS USB PDF SMS CPU URL API IRS NIF SNS PS PSD UE EUA IUC "
+    "TSE URSS IPMF INSS ICMS MNE PSA ICNF").split())
 # Brazilians spell these, and each has a vowel letter. No source lists them;
 # they are the common ones in Brazilian text. Acronyms that Brazilians read as
 # words (CEP, ONU, SUS, RAM, LED, NASA) stay out.
@@ -777,23 +778,36 @@ def _in_caps_text(cores: list[str], i: int, trails: list[str] | None = None) -> 
 
 _CONSONANT_ONLY = re.compile(r"[BCDFGHJKLMNPQRSTVWXZ]{2,}")
 # A token of 2 to 5 capitals with a vowel letter is spelled when no Portuguese
-# word has its shape: it ends in two consonants ("EDP", "OMS", "ISBN") or it
-# starts with two consonants that are no onset ("BPI", "TVI"). "NS" ends
-# plurals, S starts loan words ("SPA"), and Y counts as a vowel.
+# word or common loan word has its shape. A token of 3 letters that ends in two
+# consonants is spelled ("EDP", "OMS"), except English words ("ART"). A longer
+# token is spelled when its last two consonants end no word ("ISBN"), or when it
+# starts with two consonants that start no word ("BPI", "TVI"). An initial S is
+# never counted, and Y counts as a vowel.
 _CONSONANTS = frozenset("BCDFGHJKLMNPQRSTVWXZ")
-_ONSETS = frozenset("BR BL CR CL DR FR FL GR GL PR PL TR VR CH LH NH".split())
+_ONSETS = frozenset(
+    "BR BL CR CL DR FR FL GR GL PR PL TR VR CH LH NH PN PS GN PT MN CZ TS KN PH TH WH RH".split())
+_WORD_ENDINGS = frozenset("CK NG TH SH CH GH CT PT FT XT".split())
+_ENGLISH_WORDS = frozenset("ALL ADD AND ANT ARC ARK ARM ART ASH ASK ACT EGG ELF ELM END "
+                           "ILL INK INN ODD OFF OLD".split())
+# Words and names that the shape test would spell. They are read as words.
+_WORD_SHAPES = frozenset("JOHN ONG FNAC".split())
 
 
-# Words and names in capitals that the shape test would spell: read as a word.
-_WORD_SHAPES = frozenset("PSOL KANT JOHN SARS MERS CERN SICK JAWS THE TALKS BING FEST ONG".split())
+def _ends_like_a_word(core: str) -> bool:
+    first, last = core[-2:]
+    return (last == "S" or first == last and first in "LSFZT" or core[-2:] in _WORD_ENDINGS
+            or first in "LMNR" or first == "S" and last in "TKP")
 
 
 def _has_unreadable_shape(core: str) -> bool:
     if (not (2 <= len(core) <= 5 and core.isascii() and core.isalpha() and core.isupper())
             or core in _WORD_SHAPES):
         return False
-    if core[-2:] != "NS" and core[-1] in _CONSONANTS and core[-2] in _CONSONANTS:
-        return True
+    if core[-1] in _CONSONANTS and core[-2] in _CONSONANTS:
+        if len(core) == 3:
+            return core not in _ENGLISH_WORDS and core[-2:] != "NS"
+        if not _ends_like_a_word(core):
+            return True
     return (core[0] in _CONSONANTS and core[0] != "S" and core[1] in _CONSONANTS
             and core[:2] not in _ONSETS)
 
