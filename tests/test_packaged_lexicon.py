@@ -46,9 +46,10 @@ def test_both_kinds_of_entry_reach_the_output(lect, kind, word):
 
 
 def test_a_packaged_entry_reaches_the_pt_br_output():
-    # The pt-BR rules read this ⟨x⟩ as a fricative. The reading below is the
+    # The pt-BR rules read this ⟨e⟩ close. The reading below is the
     # Brazilian one written by hand, so it does not come from the packaged file.
-    assert phonemize("táxi", "pt-BR") == "ˈtaksi"
+    assert phonemize("mulher", "pt-BR") == "muˈʎɛɾ"
+    assert G2P("pt-BR", pipeline=Pipeline(lexicon={})).transcribe_word("mulher") == "muˈʎeɾ"
 
 
 # VOP lemma 56027: "fractura - nome feminino ... Brasil ... variante AO de : fratura". The
