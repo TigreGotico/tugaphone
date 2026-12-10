@@ -330,7 +330,6 @@ def test_european_english_vowels_unchanged(word, expected):
     ("laptop", "pt-PT", "laptɔp"),
     # <e> keeps the spelling reading: Assis 2007 p.192 §4.3.6, /ə/ → /e/.
     ("ticket", "pt-BR", "tiket"),
-    ("closet", "pt-BR", "klɔzet"),
 ])
 def test_compound_part_keeps_full_vowel(word, lang, expected):
     assert phonemize(word, lang, contact="en") == expected
@@ -340,6 +339,7 @@ def test_compound_part_keeps_full_vowel(word, lang, expected):
 @pytest.mark.parametrize("word, expected", [
     ("desktop", "dɛskiˈtɔpi"),  # en.wiktionary, Brazil /ˌdɛs.kiˈtɔ.pi/
     ("pickup", "piˈkapi"),      # en.wiktionary 'pick-up', Brazil /piˈka.pi/
+    ("closet", "ˈklozet͡ʃi"),   # en.wiktionary, Brazil /ˈklo.ze.t͡ʃi/
 ])
 def test_a_respelled_word_reads_the_same_with_and_without_contact(word, expected):
     assert phonemize(word, "pt-BR", contact="en") == phonemize(word, "pt-BR") == expected

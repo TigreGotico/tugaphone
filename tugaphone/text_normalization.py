@@ -334,14 +334,22 @@ def expand_abbreviations(text: str, lang: str = "pt-PT") -> str:
     words = text.split()
     # The first word after a line break starts a line, as the text start does.
     line_starts = frozenset(i for i, m in enumerate(re.finditer(r"\s*\S+", text)) if "\n" in m.group()[:len(m.group()) - len(m.group().lstrip())])
+    brazilian = text2spoken_tag(lang) == "pt-BR"
+    spelled = set()
+    if brazilian:
+        edges = [_split_edges(w) for w in words]
+        spelled = _spelled_letter_indices([e[1] for e in edges], [e[2] for e in edges])
+        # "Bloco A R. das Flores": the period before a lower-case word or a digit ends a street name.
+        spelled = {j for j in spelled if not ("." in edges[j][2] and j + 1 < len(words)
+                                              and (words[j + 1][0].islower() or words[j + 1][0].isdigit()))}
     out = []
     for i, w in enumerate(words):
-        expansion = _expansion(words, i, lang, line_starts)
+        expansion = None if i in spelled else _expansion(words, i, lang, line_starts)
         if expansion is None:
             out.append(w)
             continue
         lead, core, trail = _abbreviation_edges(w)
-        if (i == len(words) - 1 and not trail and text2spoken_tag(lang) == "pt-BR"
+        if (i == len(words) - 1 and not trail and brazilian
                 and (core == _BR_LETTER_ABBREVIATION or core.lower() in _BR_ABBREVIATIONS)):
             trail = "."  # the abbreviation's period also ends the sentence
         out.append(lead + expansion + trail)
@@ -585,18 +593,53 @@ def _is_consonant_acronym(core: str, prev_core: str, cores: list[str], i: int) -
             and not _in_caps_text(cores, i))
 
 
+_ACCENTED_CAPITALS = frozenset("ÁÉÍÓÚÂÊÔÃÕÀÇ")
+
+
+def _is_run_letter(core: str) -> bool:
+    return len(core) == 1 and ((core.isascii() and core.isupper()) or core in _ACCENTED_CAPITALS)
+
+
 def _letter_run(cores: list[str], trails: list[str], start: int) -> range:
     """The run of single capital letters that starts at ``start``. Only the
     last letter of a run has trailing punctuation ("P H D."). A leading A, E
-    or O is the article or the conjunction, so the run starts after it."""
+    or O may be the article or the conjunction: at a sentence start one of
+    them is, and in all-caps text all of them are. Elsewhere they are letters.
+    A run needs two letters with a name, and an accented capital belongs to
+    the run without one."""
     end = start
-    while end < len(cores) and len(cores[end]) == 1 and cores[end].isascii() and cores[end].isupper():
+    while end < len(cores) and _is_run_letter(cores[end]):
         end += 1
         if trails[end - 1]:
             break
-    while start < end and cores[start] in "AEO":
-        start += 1
+    if (end - start >= 2 and cores[end - 1] == "R" and "." in trails[end - 1]
+            and end < len(cores) and cores[end][:1].isupper()):
+        end -= 1  # "Quadra B R. Sete": "R." before a name is "Rua"
+    before = start - 1
+    while before >= 0 and (not any(c.isalpha() for c in cores[before]) or cores[before] == "R$"):
+        before -= 1  # numbers, "10%", "R$" and dashes do not end an all-caps text
+    previous = cores[before] if before >= 0 else None
+    if start == 0 or any(c in trails[start - 1] for c in ".!?…"):
+        if start < end and cores[start] in "AEO":
+            start += 1
+    elif previous is not None and sum(c.isalpha() for c in previous) >= 2 and previous.isupper():
+        while start < end and cores[start] in "AEO":
+            start += 1
+    named = [c for c in cores[start:end] if c.isascii()]
+    if len(named) < 2 or all(c in "AEO" for c in named):
+        return range(end, end)
     return range(start, end)
+
+
+def _spelled_letter_indices(cores: list[str], trails: list[str]) -> set[int]:
+    """Indices of the single letters that a pt-BR run spells by name."""
+    spelled = set()
+    i = 0
+    while i < len(cores):
+        run = _letter_run(cores, trails, i)
+        spelled.update(j for j in run if cores[j].isascii())
+        i = max(run.stop, i + 1)
+    return spelled
 
 
 def expand_acronyms(text: str, lang: str = "pt-PT") -> str:
@@ -609,14 +652,7 @@ def expand_acronyms(text: str, lang: str = "pt-PT") -> str:
     edges = [_split_edges(w) for w in words]
     cores = [e[1] for e in edges]
     trails = [e[2] for e in edges]
-    spelled_letters = set()
-    if brazilian:
-        i = 0
-        while i < len(words):
-            run = _letter_run(cores, trails, i)
-            if len(run) >= 2:
-                spelled_letters.update(run)
-            i = max(run.stop, i + 1)
+    spelled_letters = _spelled_letter_indices(cores, trails) if brazilian else set()
     out = []
     for i, w in enumerate(words):
         lead, core, trail = edges[i]
