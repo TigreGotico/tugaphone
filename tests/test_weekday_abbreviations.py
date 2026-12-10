@@ -5,27 +5,29 @@ import pytest
 from tugaphone.text_normalization import expand_abbreviations, normalize_text
 
 LECTS = ["pt-BR", "pt-PT"]
-DAYS = [("seg.", "segunda-feira", "segundas-feiras"), ("ter.", "terça-feira", "terças-feiras"),
-        ("qua.", "quarta-feira", "quartas-feiras"), ("qui.", "quinta-feira", "quintas-feiras"),
-        ("sex.", "sexta-feira", "sextas-feiras"), ("sáb.", "sábado", "sábados"),
-        ("dom.", "domingo", "domingos")]
-# Each frame is evidence of a weekday: a partner (b), a day number or a time (c), a
-# list or range word before the abbreviation (d). The partner is "sáb.".
+DAYS = [("seg.", "segunda-feira", "segundas-feiras", "f"), ("ter.", "terça-feira", "terças-feiras", "f"),
+        ("qua.", "quarta-feira", "quartas-feiras", "f"), ("qui.", "quinta-feira", "quintas-feiras", "f"),
+        ("sex.", "sexta-feira", "sextas-feiras", "f"), ("sáb.", "sábado", "sábados", "m"),
+        ("dom.", "domingo", "domingos", "m")]
+GENDER = {"f": {"to": "toda", "ao": "às", "Ao": "Às", "all": "todas as"}, "m": {"to": "todo", "ao": "aos", "Ao": "Aos", "all": "todos os"}}
+# Each frame is evidence of a weekday: a partner (b); a day number or a time after an
+# abbreviation that opens its clause (c); a list word of the gender of the day (d).
 FRAMES = [
     ("Aberto de {a} a sáb.", "Aberto de {n} a sábado."),
     ("Fecha {a}, sáb. e feriados.", "Fecha {n}, sábado e feriados."),
-    ("Reunião {a} (8) às nove.", "Reunião {n} (8) às nove."),
-    ("Passeio {a} dia 8 cedo.", "Passeio {n} dia 8 cedo."),
-    ("Festa {a} 8 de dezembro.", "Festa {n} 8 de dezembro."),
-    ("Abre {a} às 11h.", "Abre {n} às 11h."),
-    ("Abre toda {a}", "Abre toda {n}."),
-    ("Fecha aos {a} de manhã.", "Fecha aos {p} de manhã."),
-    ("Fecha às {a} de manhã.", "Fecha às {p} de manhã."),
-    ("Fecha todos os {a} de manhã.", "Fecha todos os {p} de manhã."),
+    ("Reunião: {a} (8) às nove.", "Reunião: {n} (8) às nove."),
+    ("Passeio: {a} dia 8 cedo.", "Passeio: {n} dia 8 cedo."),
+    ("Festa, {a} 8 de dezembro.", "Festa, {n} 8 de dezembro."),
+    ("Horário: {a} às 11h.", "Horário: {n} às 11h."),
+    ("Abre {to} {a}", "Abre {to} {n}."),
+    ("Fecha {ao} {a} de manhã.", "Fecha {ao} {p} de manhã."),
+    ("Fecha {all} {a} de manhã.", "Fecha {all} {p} de manhã."),
+    ("Vem cada {a}", "Vem cada {n}."),
+    ("{Ao} {a}, a loja fecha.", "{Ao} {p}, a loja fecha."),
     ("Abre {a} e dom. à noite.", "Abre {n} e domingo à noite."),
-    ("Vem cada {a} sem falta.", "Vem cada {n} sem falta."),
 ]
-ROWS = [(f.format(a=a), e.format(n=n, p=p)) for a, n, p in DAYS for f, e in FRAMES]
+ROWS = [(f.format(a=a, **GENDER[g]), e.format(n=n, p=p, **GENDER[g]))
+        for a, n, p, g in DAYS for f, e in FRAMES]
 
 
 @pytest.mark.parametrize("lect", LECTS)
@@ -44,10 +46,17 @@ def test_weekday_with_evidence_expands(text, spoken, lect):
     ("Fecha aos sáb. e dom.", "Fecha aos sábados e domingos."),
     ("Aberto todas as sex. e sáb. à noite.", "Aberto todas as sextas-feiras e sábados à noite."),
     ("Abre às sex.", "Abre às sextas-feiras."),
+    ("Qui. 12/12 tem reunião.", "Quinta-feira 12/12 tem reunião."),
+    ("Qua. 15h: reunião.", "Quarta-feira 15h: reunião."),
+    ("Horário: sex. às 11h.", "Horário: sexta-feira às 11h."),
+    ("Reunião, qui. 15h.", "Reunião, quinta-feira 15h."),
+    ("Aos dom. a loja abre às 10h.", "Aos domingos a loja abre às 10h."),
+    ("Aos dom., a loja fecha.", "Aos domingos, a loja fecha."),
+    ("Abre às sex. das 9h às 18h.", "Abre às sextas-feiras das 9h às 18h."),
+    ("Na última qua. feira.", "Na última quarta feira."),
     ("Abre toda sex.", "Abre toda sexta-feira."),
     ("Vem cada sex.", "Vem cada sexta-feira."),
     ("Aula de seg. a sex.", "Aula de segunda-feira a sexta-feira."),
-    ("Abre seg. às 11h.", "Abre segunda-feira às 11h."),
     ("Fecha as sex. e sáb.", "Fecha as sextas-feiras e sábados."),
     ("Aos sáb. ou dom. fecha", "Aos sábados ou domingos fecha"),
     ("Horário: seg. a sáb., 8h às 22h; dom. e feriados, 9h às 20h.",
@@ -79,6 +88,13 @@ CONTROLS = [
     "Pode seg. Pode ter.", "Fecha dom.", "Dom. Quixote é livro.", "Comprei sex. shop.",
     "Que bom ter.", "Preciso ter. 3 casas.", "Foi seg. a ordem.",
     "Tel. 213 456 789 seg. a sex.", "Na ter. à noite eu vou.",
+    "Eu podia ter. Às 9h saio.", "Ele vai ter. Às 11h começa a reunião.", "É bom ter. 8/12 é o prazo.",
+    "É bom ter. 10h é o horário.", "Ele vai ter. 5 de maio é o dia.", "Quero ter. dia 5 volto.",
+    "Pena não ter. (1) Ver nota.", "Perdi meu dom. 10h é tarde.", "Que dom. Às 9h ele canta.",
+    "Recebeu o dom. (8) Leia o salmo.", "Leia nos seg. artigos.", "Veja todas as seg. páginas.",
+    "Nas seg. linhas há erros.", "Cada seg. conta.", "Nos dom. espirituais.",
+    "Todos os dom. do Espírito.", "Aos dom. de Deus agradeço.", "Aos dom. abrimos.",
+    "Reunião sex. 15h.", "Abre seg. às 11h.", "Leia seg. importa.", "Ganhei um dom. E feriados ganhei.",
     "No ter. e não ter, ele escolheu ter.", "Na dom. passada choveu.", "Os dom. são bons.",
     "Na seg. fase começa.", "No qua. passado falei.", "Quero ter. Que feriados.",
 ]

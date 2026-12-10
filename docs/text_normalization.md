@@ -290,10 +290,23 @@ expands only with evidence of a weekday:
 * `sáb.` always.
 * Another weekday abbreviation in the same sentence, joined by a comma or by a
   word such as "e", "a", "ou" or "até" ("seg. a sex.", "Ter. e qui.").
-* A day number or a time right after it: "(8)", "8/12", "11h", "dia 8",
-  "8 de dezembro", "às 11h".
-* A word of a list or a range right before it: "aos", "às", "nos", "nas",
-  "toda", "todo", "todos os", "todas as", "cada".
+* A day number or a time right after it, when the abbreviation opens its
+  clause: "(8)", "8/12", "11h", "dia 8", "8 de dezembro", "às 11h". It opens
+  its clause when it is the first word of the text or of a line, when the word
+  before it ends in a full stop, "!", "?", "…", ":", ";", ",", "(", "[" or a
+  dash, or when "na", "no", "nesta", "neste", "e" or "ou" stands before it.
+  "Qui. 12/12 tem reunião." and "Horário: sex. às 11h." read. "Reunião sex.
+  15h." and "É bom ter. 10h é o horário." stay as written. A capital "Às"
+  after the abbreviation starts a new sentence and is no evidence.
+* A list word of the gender of the day right before it: "às", "nas", "toda",
+  "todas as", "cada" before `seg.` to `sex.`, and "aos", "nos", "todo",
+  "todos os", "cada" before `sáb.` and `dom.`. The end of the text, a mark
+  after the abbreviation, a link word ("e", "ou", "a", "o", "as", "os", "à",
+  "às", "ao", "até", "pela", "pelo"), "das" and a time, "de" and a part of the
+  day, or a time or a day number must follow it. "Aos dom., a loja fecha."
+  and "Abre às sex." read. "Nos dom. espirituais." and "Leia nos seg.
+  artigos." stay as written, because `dom.` and `seg.` are also "dom" and
+  "seguinte".
 * A holiday beside it: "dom. e feriados", "dom. ou feriado", "Feriados e dom.".
 * A relative day: "na sex. passada", "na qui. que vem", "nesta qua.", "na
   próxima ter.", "no último sáb.". The determiner has the gender of the day:
@@ -304,7 +317,8 @@ first abbreviation of a list joined by "e", "ou" or a comma makes every
 abbreviation of the list plural: "aos sáb. e dom." reads "aos sábados e
 domingos" and "às sex." reads "às sextas-feiras". The determiners are "aos",
 "às", "nos", "nas", "todos", "todas" and "os" or "as" when another rule shows
-a weekday ("os dom. e feriados"). "toda sex.", "cada sex." and "de seg. a
+a weekday ("os dom. e feriados"). "feira" after the abbreviation is not
+repeated: "na última qua. feira" reads "na última quarta feira". "toda sex.", "cada sex." and "de seg. a
 sex." stay singular. A weekday abbreviation at the end of the text keeps its
 full stop.
 

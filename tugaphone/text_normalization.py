@@ -179,7 +179,13 @@ _WEEKDAYS = {
 }
 # Words that join two weekday abbreviations ("seg. a sex.", "sáb. e dom.").
 _WEEKDAY_LINKS = frozenset("e a ou às as até ao aos de dia - – — / &".split())
-_BEFORE_WEEKDAY = frozenset("aos às nos nas toda todo todas todos cada".split())
+_FEMININE_LIST = frozenset("às nas toda todas cada".split())
+_MASCULINE_LIST = frozenset("aos nos todo todos cada".split())
+# After a list word the abbreviation needs one of these, or a time, a day number or "de"
+# and a part of the day: "seg." and "dom." are also "seguinte" and "dom" ("nos dom. espirituais").
+_AFTER_LIST_WORD = frozenset("e ou a o as os à às ao até pela pelo".split())
+_CLAUSE_MARKS = ".!?…:;,([—–-"
+_CLAUSE_WORDS = frozenset("na no nesta neste".split())
 _PLURAL_BEFORE_WEEKDAY = frozenset("aos às nos nas todos todas".split())
 _WEEKDAY_PLURALS = {
     "segunda-feira": "segundas-feiras", "terça-feira": "terças-feiras",
@@ -257,23 +263,21 @@ def _is_weekday_plural(words: list[str], i: int) -> bool:
     return determiner in _PLURAL_BEFORE_WEEKDAY or determiner in ("os", "as")
 
 
-def _is_weekday(words: list[str], i: int) -> bool:
+def _is_weekday(words: list[str], i: int, line_starts: frozenset[int] = frozenset()) -> bool:
     """Whether the weekday abbreviation ``words[i]`` stands for a weekday here:
     "sáb." always; any other when another weekday abbreviation is in the same
-    sentence, joined by a word or a comma ("seg. a sex."); when a day number or
-    a time follows ("dom. (8)", "sex. às 11h"); or when a word of a list or a
-    range comes before it ("aos dom.", "toda sex."), or in a frame of a holiday
-    ("dom. e feriados") or of a relative day ("na sex. passada"). After a number "seg." is
-    seconds ("30 seg.")."""
+    sentence, joined by a word or a comma ("seg. a sex."); in a frame of a holiday
+    ("dom. e feriados") or of a relative day ("na sex. passada"); when a list
+    word of its gender comes before it and a mark, a link word or a time follows
+    ("aos dom.", "toda sex."); or when it opens a clause and a day number or a
+    time follows ("Qui. 12/12", "Horário: sex. às 11h"). After a number "seg."
+    is seconds ("30 seg.")."""
     core = _abbreviation_edges(words[i])[1].lower()
     if core == "sáb.":
         return True
     if i and re.fullmatch(r"[\d.,]+", _split_edges(words[i - 1])[1]):
         return False
     before = [_split_edges(w)[1].lower() for w in words[max(i - 2, 0):i]]
-    if before and (before[-1] in _BEFORE_WEEKDAY or (len(before) > 1 and before[-1] in ("os", "as")
-                                                     and before[0] in ("todos", "todas"))):
-        return True
     if _near_holiday(words, i) or _relative_day(words, i, before):
         return True
     for step in (1, -1):
@@ -288,16 +292,53 @@ def _is_weekday(words: list[str], i: int) -> bool:
                                           or _split_edges(words[j])[1].lower() in _WEEKDAY_LINKS):
                 break
             j += step
-    after = [_split_edges(w)[1].lower() for w in words[i + 1:i + 4]]
+    return (_after_list_word(words, i, before, core)
+            or (_opens_clause(words, i, line_starts) and _day_or_time_follows(words, i)))
+
+
+def _opens_clause(words: list[str], i: int, line_starts: frozenset[int]) -> bool:
+    """Whether ``words[i]`` is the first token of the text or of a line, follows a mark
+    that opens a clause, or follows "na", "no", "nesta", "neste", "e" or "ou"."""
+    if i == 0 or i in line_starts or words[i][:1] in "([":
+        return True
+    previous = words[i - 1]
+    return previous[-1] in _CLAUSE_MARKS or previous.lower() in _CLAUSE_WORDS | {"e", "ou"}
+
+
+def _day_or_time_follows(words: list[str], i: int) -> bool:
+    after = [_split_edges(w)[1] for w in words[i + 1:i + 4]]
     if not after:
         return False
     if _DAY_NUMBER.fullmatch(words[i + 1].rstrip(",;:.")):
         return True
     if after[0] == "dia" and len(after) > 1 and after[1].isdigit():
         return True
-    if len(after) > 2 and after[0].isdigit() and after[1] == "de" and after[2] in _MONTH_NAMES:
+    if len(after) > 2 and after[0].isdigit() and after[1] == "de" and after[2].lower() in _MONTH_NAMES:
         return True
     return len(after) > 1 and after[0] in ("às", "as") and _TIME.fullmatch(after[1]) is not None
+
+
+def _after_list_word(words: list[str], i: int, before: list[str], core: str) -> bool:
+    """A list word of the gender of the day stands before the abbreviation, and the
+    end of the text, a mark, a link word or a time follows it."""
+    if not before:
+        return False
+    list_words = _MASCULINE_LIST if core in ("sáb.", "dom.") else _FEMININE_LIST
+    determiner = before[-1]
+    if determiner in ("os", "as") and len(before) > 1:
+        determiner = {"todos": "todos", "todas": "todas"}.get(before[0], "")
+    if determiner not in list_words:
+        return False
+    if i + 1 == len(words) or _abbreviation_edges(words[i])[2] != "":
+        return True
+    following = [_split_edges(w)[1] for w in words[i + 1:i + 3]]
+    if following[0] in _AFTER_LIST_WORD:
+        return True
+    if following[0] == "das":
+        return len(following) > 1 and _TIME.fullmatch(following[1]) is not None
+    if following[0] == "de":
+        return len(following) > 1 and following[1] in ("manhã", "tarde", "noite")
+    return _day_or_time_follows(words, i)
 
 
 def _is_number(word: str) -> bool:
@@ -369,10 +410,12 @@ def _expansion(words: list[str], i: int, lang: str = "pt-PT",
             return _BR_LABELS[core]
         if core.lower() == "bl." and _labels_unit(words, i, line_starts):
             return "bloco"
-    if core.lower() in _WEEKDAYS and _is_weekday(words, i):
+    if core.lower() in _WEEKDAYS and _is_weekday(words, i, line_starts):
         weekday = _WEEKDAYS[core.lower()]
         if _is_weekday_plural(words, i):
             weekday = _WEEKDAY_PLURALS[weekday]
+        if following is not None and following.lower().startswith(("feira", "-feira")):
+            weekday = weekday.split("-")[0]  # "qua. feira" is "quarta feira"
         return weekday.capitalize() if core[0].isupper() else weekday
     possessive = _POSSESSIVES.get(core)
     if possessive is not None and following in _EXCELENCIA_PLURAL:
