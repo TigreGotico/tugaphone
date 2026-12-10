@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.3a1](https://github.com/TigreGotico/tugaphone/tree/4.1.3a1) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.2a2...4.1.3a1)
+
+**Merged pull requests:**
+
+- fix: read instalment marks and pt-BR letter runs by context [\#639](https://github.com/TigreGotico/tugaphone/pull/639) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.1.2a2](https://github.com/TigreGotico/tugaphone/tree/4.1.2a2) (2026-12-09)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.2a1...4.1.2a2)
@@ -387,11 +395,6 @@
 ## [3.6.4a1](https://github.com/TigreGotico/tugaphone/tree/3.6.4a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.3a1...3.6.4a1)
-
-**Merged pull requests:**
-
-- fix: keep D. a letter before a capitalised article [\#510](https://github.com/TigreGotico/tugaphone/pull/510) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix: other rio- places no longer resolve to Rio de Janeiro [\#509](https://github.com/TigreGotico/tugaphone/pull/509) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.3a1](https://github.com/TigreGotico/tugaphone/tree/3.6.3a1) (2026-11-28)
 
