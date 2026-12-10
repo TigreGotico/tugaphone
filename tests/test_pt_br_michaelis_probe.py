@@ -1,4 +1,4 @@
-"""pt-BR readings of Michaelis that tugaphone does not give.
+"""pt-BR readings of Michaelis, one segment per row.
 
 ``tests/data/pt_br_michaelis_probe.tsv`` holds rows of the Hugging Face dataset
 TigreGotico/portuguese-unified-pronunciation-lexicon at revision
@@ -28,14 +28,13 @@ _STRESSED = re.compile(f"ˈ[^{_IPA_VOWELS}]*([{_IPA_VOWELS}])")
 _NUCLEI = re.compile(f"(?:[{_IPA_VOWELS}]̃?(?:[jw]̃?(?![{_IPA_VOWELS}]))?)+")
 _LETTER_NUCLEI = re.compile(f"[{_LETTER_VOWELS}]+")
 
-#: Mid-vowel rows that the o2i-lexicons floor already reads right.
+#: Mid-vowel rows that the o2i-lexicons floor reads right. Each x row reads right.
 READ_RIGHT = frozenset(
     "amarelo certo copo escola ferro festa guerra hora inverno loja melhor neve nosso nota nova obra pedra perna porta projeto prova resposta roda rosa sucesso velho volta zero".split()
 )
 
 REASONS = {
     "mid-vowel": "pt-BR stressed open mid vowel reads closed (needs orthography2ipa data)",
-    "x": "pt-BR ⟨x⟩ between vowels reads [ʃ] for [s] or [ks] (orthography2ipa #2630)",
 }
 
 
@@ -82,7 +81,7 @@ def test_gold_row_has_its_segment(word, gold, kind, gold_segment, wrong_segment)
     [
         pytest.param(
             word, kind, gold_segment,
-            marks=() if kind == "mid-vowel" and word in READ_RIGHT else pytest.mark.xfail(
+            marks=() if kind == "x" or word in READ_RIGHT else pytest.mark.xfail(
                 strict=True, raises=AssertionError,
                 reason=f"{REASONS[kind]}: reads [{wrong_segment}], Michaelis [{gold_segment}]",
             ),
