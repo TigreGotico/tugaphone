@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.6a2](https://github.com/TigreGotico/tugaphone/tree/4.1.6a2) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.6a1...4.1.6a2)
+
+**Merged pull requests:**
+
+- test: the Michaelis x probes pass, and the lexicon floor is 0.8.7a1 [\#653](https://github.com/TigreGotico/tugaphone/pull/653) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.1.6a1](https://github.com/TigreGotico/tugaphone/tree/4.1.6a1) (2026-12-10)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.5a1...4.1.6a1)
@@ -381,10 +389,6 @@
 ## [3.6.8a2](https://github.com/TigreGotico/tugaphone/tree/3.6.8a2) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.8a1...3.6.8a2)
-
-**Merged pull requests:**
-
-- test: match the t2s \#789 xfails independent of the pytest rootdir [\#519](https://github.com/TigreGotico/tugaphone/pull/519) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.8a1](https://github.com/TigreGotico/tugaphone/tree/3.6.8a1) (2026-11-29)
 
