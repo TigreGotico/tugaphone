@@ -232,9 +232,9 @@ under every `contact` value, because a respelling is a Portuguese pronunciation.
 
 ```python
 ph.phonemize_sentence("o scanner novo", "pt-PT")
-# 'u ˈʃkɐnɛɾ ˈnovu'
+# 'u ˈskɐnɛɾ ˈnovu'
 ph.phonemize_sentence("o scânèr novo", "pt-PT")
-# 'u ˈʃkɐnɛɾ ˈnovu'
+# 'u ˈskɐnɛɾ ˈnovu'
 ```
 
 The lookup ignores case and keeps the punctuation of the sentence. A word with

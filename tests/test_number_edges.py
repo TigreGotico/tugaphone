@@ -28,8 +28,8 @@ class TestNumberTouchingPunctuation:
     @pytest.mark.parametrize("lang", ["pt-PT", "pt-BR"])
     def test_number_keeps_its_reading(self, mark, lang):
         texts = [f"casa {mark}7{mark} casa", f"casa {mark}7 casa", f"casa 7{mark} casa"]
-        if lang == "pt-BR" and mark == '"':
-            texts.pop()  # 7" is the inch mark in pt-BR
+        if mark == '"':
+            texts.pop()  # 7" is the inch mark
             assert spoken('casa 7" casa', lang) == "casa sete polegadas casa"
         for text in texts:
             assert spoken(text, lang) == text.replace("7", "sete")
@@ -49,13 +49,13 @@ class TestNumberTouchingPunctuation:
 class TestUnreadFormWarning:
     def test_the_warning_names_the_form_and_the_text(self):
         with pytest.warns(UnreadFormWarning) as caught:
-            spoken("um filme 3D chegou", "pt-PT")
+            spoken("um código A3D2 chegou", "pt-PT")
         assert [str(w.message) for w in caught] == [
-            "pt-PT: no reading for '3D' in 'um filme 3D chegou'; its digits are dropped"]
+            "pt-PT: no reading for 'A3D2' in 'um código A3D2 chegou'; its digits are dropped"]
 
     def test_the_public_path_warns_too(self):
-        with pytest.warns(UnreadFormWarning, match="3D"):
-            phonemize("um filme 3D", "pt-PT")
+        with pytest.warns(UnreadFormWarning, match="A3D2"):
+            phonemize("um código A3D2", "pt-PT")
 
     def test_text_with_every_number_read_does_not_warn(self):
         with warnings.catch_warnings():

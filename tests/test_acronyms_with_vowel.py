@@ -40,7 +40,7 @@ FIXED = [
     ("A EDP SUBIU E A BPI CAIU", "A EDP SUBIU E A BPI CAIU"),
     ("Século XV foi longo.", "Século quinze foi longo."),
     ("Pesa 5 KG.", "Pesa cinco KG."), ("Mede 100 KM.", "Mede cem KM."),
-    ("Foram 10 MB.", "Foram dez MB."),
+    ("Foram 10 MB.", "Foram dez megabytes."),
     ("Vi a TV.", "Vi a tê vê."), ("Comprei um PC.", "Comprei um pê cê."),
     ("Gravei um CD.", "Gravei um CD."), ("Vi um DVD.", "Vi um dê vê dê."),
     ("Uso uma USB.", "Uso uma u ésse bê."), ("Abri o PDF.", "Abri o pê dê éfe."),
