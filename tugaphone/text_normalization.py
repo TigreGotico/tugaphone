@@ -145,6 +145,8 @@ _POSSESSIVES = {
     "S.": ("Sua", "Suas"),
 }
 _EXCELENCIA_PLURAL = {"Ex.as": True, "Exas.": True, "Ex.ª": False, "Exa.": False}
+# The possessive written with no space before the form ("V.Exa.").
+_GLUED_POSSESSIVE = re.compile(r"(?<![\w.])(VV?|Vv|S)\.(?=Ex(?:\.ª|\.as|as?\.))")
 # Punctuation after an abbreviation's own period ("V. Ex.ª, obrigado").
 _ABBREVIATION_TRAIL = ",;:!?)\"”»"
 
@@ -167,6 +169,23 @@ _BR_LETTER_ABBREVIATION = "S.A."
 _BLOCK_LABEL = re.compile(r"[A-Z]|\d+[A-Za-z]?")
 _BLOCK_CAPITAL = re.compile(r"[A-Z]")
 
+# Weekday abbreviations. No dictionary lists them; they are the common ones in
+# calendars and opening hours. Most of them are also a word ("dom", "ter") or
+# end a sentence, so they expand only with evidence of a weekday, see
+# ``_is_weekday``. "sáb." is no other word.
+_WEEKDAYS = {
+    "seg.": "segunda-feira", "ter.": "terça-feira", "qua.": "quarta-feira",
+    "qui.": "quinta-feira", "sex.": "sexta-feira", "sáb.": "sábado", "dom.": "domingo",
+}
+# Words that join two weekday abbreviations ("seg. a sex.", "sáb. e dom.").
+_WEEKDAY_LINKS = frozenset("e a ou às as até ao aos de dia - – — / &".split())
+_BEFORE_WEEKDAY = frozenset("aos às nos nas toda todo todas todos cada".split())
+_MONTH_NAMES = ("janeiro fevereiro março abril maio junho julho agosto setembro "
+                "outubro novembro dezembro").split()
+_DAY_NUMBER = re.compile(r"\(\d{1,2}\)|\d{1,2}/\d{1,2}(?:/\d{2,4})?|\d{1,2}(?:h\d{0,2}|:\d\d)")
+_TIME = re.compile(r"\d{1,2}(?:h\d{0,2}|:\d\d)")
+_SENTENCE_END = (".", "!", "?", "…")
+
 _LEAD_PUNCT = "(“\"'¿¡«"
 
 
@@ -181,6 +200,48 @@ def _abbreviation_edges(word: str) -> tuple[str, str, str]:
     body = word.lstrip(_LEAD_PUNCT)
     core = body.rstrip(_ABBREVIATION_TRAIL)
     return word[:len(word) - len(body)], core, body[len(core):]
+
+
+def _ends_sentence(word: str) -> bool:
+    return word.rstrip(")\"”»'").endswith(_SENTENCE_END)
+
+
+def _is_weekday(words: list[str], i: int) -> bool:
+    """Whether the weekday abbreviation ``words[i]`` stands for a weekday here:
+    "sáb." always; any other when another weekday abbreviation is in the same
+    sentence, joined by a word or a comma ("seg. a sex."); when a day number or
+    a time follows ("dom. (8)", "sex. às 11h"); or when a word of a list or a
+    range comes before it ("aos dom.", "toda sex."). After a number "seg." is
+    seconds ("30 seg.")."""
+    core = _abbreviation_edges(words[i])[1].lower()
+    if core == "sáb.":
+        return True
+    if i and _split_edges(words[i - 1])[1][:1].isdigit():
+        return False
+    if i and _split_edges(words[i - 1])[1].lower() in _BEFORE_WEEKDAY:
+        return True
+    for step in (1, -1):
+        j = i + step
+        while 0 <= j < len(words) and abs(j - i) <= 4:
+            token = _abbreviation_edges(words[j])[1].lower()
+            if token in _WEEKDAYS and (abs(j - i) > 1 or words[min(i, j)].endswith((".,", ".;"))):
+                seconds = token == "seg." and _split_edges(words[j - 1])[1][:1].isdigit()
+                if not seconds:
+                    return True
+            if token in _WEEKDAYS or not (_DAY_NUMBER.fullmatch(words[j].rstrip(",;:."))
+                                          or _split_edges(words[j])[1].lower() in _WEEKDAY_LINKS):
+                break
+            j += step
+    after = [_split_edges(w)[1].lower() for w in words[i + 1:i + 4]]
+    if not after:
+        return False
+    if _DAY_NUMBER.fullmatch(words[i + 1].rstrip(",;:.")):
+        return True
+    if after[0] == "dia" and len(after) > 1 and after[1].isdigit():
+        return True
+    if len(after) > 2 and after[0].isdigit() and after[1] == "de" and after[2] in _MONTH_NAMES:
+        return True
+    return len(after) > 1 and after[0] in ("às", "as") and _TIME.fullmatch(after[1]) is not None
 
 
 def _is_number(word: str) -> bool:
@@ -252,6 +313,9 @@ def _expansion(words: list[str], i: int, lang: str = "pt-PT",
             return _BR_LABELS[core]
         if core.lower() == "bl." and _labels_unit(words, i, line_starts):
             return "bloco"
+    if core.lower() in _WEEKDAYS and _is_weekday(words, i):
+        weekday = _WEEKDAYS[core.lower()]
+        return weekday.capitalize() if core[0].isupper() else weekday
     possessive = _POSSESSIVES.get(core)
     if possessive is not None and following in _EXCELENCIA_PLURAL:
         return possessive[_EXCELENCIA_PLURAL[following]]
@@ -331,7 +395,7 @@ def expand_abbreviations(text: str, lang: str = "pt-PT") -> str:
     "número 4"; "Av." and "R." -> "Avenida" and "Rua" before any word or at a
     sentence end; "Cap. 3" -> "Capítulo 3"; "(art. 5.º)" -> "(artigo 5.º)".
     pt-BR also expands the forms of ``_BR_ABBREVIATIONS``: "Ltda." -> "limitada"."""
-    words = text.split()
+    words = _GLUED_POSSESSIVE.sub(r"\1. ", text).split()
     # The first word after a line break starts a line, as the text start does.
     line_starts = frozenset(i for i, m in enumerate(re.finditer(r"\s*\S+", text)) if "\n" in m.group()[:len(m.group()) - len(m.group().lstrip())])
     brazilian = text2spoken_tag(lang) == "pt-BR"
@@ -351,6 +415,8 @@ def expand_abbreviations(text: str, lang: str = "pt-PT") -> str:
         lead, core, trail = _abbreviation_edges(w)
         if (i == len(words) - 1 and not trail and brazilian
                 and (core == _BR_LETTER_ABBREVIATION or core.lower() in _BR_ABBREVIATIONS)):
+            trail = "."  # the abbreviation's period also ends the sentence
+        if core.lower() in _WEEKDAYS and not trail and i == len(words) - 1:
             trail = "."  # the abbreviation's period also ends the sentence
         out.append(lead + expansion + trail)
     return " ".join(out)

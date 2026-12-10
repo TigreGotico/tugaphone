@@ -272,16 +272,41 @@ unconditionally: `Sr.ª`, `Sr.as`, `Dr.ª`, `Eng.ª`, `Prof.ª`, `n.os`/`N.os`
 ("números"), `Ex.mo`/`Ex.ma` and their plurals, and the "Excelência" forms
 `Ex.ª`, `Ex.as`, `Exa.`, `Exas.`. Before an "Excelência" form, `V.` reads
 "Vossa", `VV.` or `Vv.` reads "Vossas" and `S.` reads "Sua"; alone, `V.` and
-`S.` are left for the other rules. The expansions follow the *Vocabulário Ortográfico*
+`S.` are left for the other rules. The possessive and the form may stand with
+no space between them: `V.Exa.` is "Vossa Excelência". `V. Sa.`, `V. Sas.` and
+`V. S.ª` are not in the table and stay as written. The expansions follow the *Vocabulário Ortográfico*
 of the Academia das Ciências de Lisboa and the vocabularies quoted by
 Ciberdúvidas (answers 33650 and 15826). An opening bracket or quotation mark
 before the abbreviation stays in place, and so does a comma, colon, closing
 bracket or similar mark after its own period: "(art. 5.º)" is "(artigo
 5.º)".
 
+**Weekdays.** `seg.`, `ter.`, `qua.`, `qui.`, `sex.`, `sáb.` and `dom.` read
+"segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira",
+"sábado" and "domingo", in both lects, and keep a capital letter. Most of them
+are also a word or the end of a sentence ("um dom.", "É bom ter."), so one
+expands only with evidence of a weekday:
+
+* `sáb.` always.
+* Another weekday abbreviation in the same sentence, joined by a comma or by a
+  word such as "e", "a", "ou" or "até" ("seg. a sex.", "Ter. e qui.").
+* A day number or a time right after it: "(8)", "8/12", "11h", "dia 8",
+  "8 de dezembro", "às 11h".
+* A word of a list or a range right before it: "aos", "nos", "às", "toda",
+  "todo", "cada".
+
+After a number, `seg.` is seconds ("30 seg."). A plural is not read: "aos sáb. e dom." reads "aos sábado e domingo".
+A weekday abbreviation at the end of the text keeps its full stop.
+
 ```python
 from tugaphone.text_normalization import expand_abbreviations
 
+expand_abbreviations("Sáb. (7) e dom. (8): 11h às 20h.")
+# 'Sábado (7) e domingo (8): 11h às 20h.'
+expand_abbreviations("Ele tem um dom. Canta bem.")
+# 'Ele tem um dom. Canta bem.'
+expand_abbreviations("V.Exas. querem café?")
+# 'Vossas Excelências querem café?'
 expand_abbreviations("Obrigado, V. Ex.ª, pela visita.")
 # 'Obrigado, Vossa Excelência, pela visita.'
 expand_abbreviations("Vv. Ex.as sabem que a Sr.ª Ana chegou.")
