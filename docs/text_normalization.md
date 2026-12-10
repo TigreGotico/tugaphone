@@ -450,8 +450,8 @@ The second shape is a token of three letters that ends in two consonants (`EDP`,
 final `NS`. `Y` is a vowel. A longer token that ends in consonants has the shape
 of an English word (`NIGHT`, `FORD`, `SPORT`), so the shape test does not spell
 it. A table spells the acronyms that the shape test lets pass (`UE`, `EUA`,
-`IUC`, `ISBN`, `URSS`, `INSS`, `ICMS`, `ESPN`). A small table keeps words and
-names that the shape test would spell (`JOHN`, `ONG`, `FNAC`, `LIDL`, `TCHAU`).
+`IUC`, `ISBN`, `URSS`, `INSS`, `ICMS`, `ESPN`). A small table keeps words
+that the shape test would spell (`ONG`, `FNAC`, `TCHAU`).
 `IVA` is a word in both lects. The reading is the same in `pt-PT` and `pt-BR`.
 
 ```python

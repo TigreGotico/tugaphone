@@ -789,11 +789,12 @@ _ONSETS = frozenset((
     "BR BL CR CL DR FR FL GR GL PR PL TR VR CH LH NH PN PS GN PT MN CZ TS KN PH TH WH RH "
     "GH WR KH KL KR VL BJ FJ GW DW TW TZ LL ZH").split())
 _ENGLISH_WORDS = frozenset((
-    "ACT ADD ADS AFT ALL ALP ALT AMP AND ANT APP APT ARC ARK ARM ART ASH ASK ASP ASS "
-    "EBB EFF EGG ELF ELK ELL ELM END ERR EST ETC ILK ILL IMP INC INK INN IRK ITS "
-    "ODD OFF OFT OHM OLD OPS OPT ORB ORC OWL OWN UGH URN").split())
-# Words and names that the shape test would spell. They are read as words.
-_WORD_SHAPES = frozenset("JOHN ONG FNAC LIDL TCHAU".split())
+    "ACK ACT ADD ADS ADZ AFT ALL ALP ALT AMP AND ANN ANT APP APT ARC ARK ARM ART ASH ASK ASP ASS "
+    "AWL AWN AWW EBB EFF EGG ELD ELF ELK ELL ELM END ENG ERG ERM ERR ESS EST ETC ICH ICK IFS ILK "
+    "ILL IMP INC ING INK INN IRK ISH ISM ITS OCH ODD OFF OFT OHM OLD OPS OPT ORB ORC ORT OWL OWN "
+    "UGH UMP UND URN").split())
+# Words that the shape test would spell. They are read as words.
+_WORD_SHAPES = frozenset("ONG FNAC TCHAU".split())
 
 
 def _has_unreadable_shape(core: str) -> bool:
