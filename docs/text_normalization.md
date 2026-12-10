@@ -272,16 +272,68 @@ unconditionally: `Sr.ª`, `Sr.as`, `Dr.ª`, `Eng.ª`, `Prof.ª`, `n.os`/`N.os`
 ("números"), `Ex.mo`/`Ex.ma` and their plurals, and the "Excelência" forms
 `Ex.ª`, `Ex.as`, `Exa.`, `Exas.`. Before an "Excelência" form, `V.` reads
 "Vossa", `VV.` or `Vv.` reads "Vossas" and `S.` reads "Sua"; alone, `V.` and
-`S.` are left for the other rules. The expansions follow the *Vocabulário Ortográfico*
+`S.` are left for the other rules. The possessive and the form may stand with
+no space between them: `V.Exa.` is "Vossa Excelência". `V. Sa.`, `V. Sas.` and
+`V. S.ª` are not in the table and stay as written. The expansions follow the *Vocabulário Ortográfico*
 of the Academia das Ciências de Lisboa and the vocabularies quoted by
 Ciberdúvidas (answers 33650 and 15826). An opening bracket or quotation mark
 before the abbreviation stays in place, and so does a comma, colon, closing
 bracket or similar mark after its own period: "(art. 5.º)" is "(artigo
 5.º)".
 
+**Weekdays.** `seg.`, `ter.`, `qua.`, `qui.`, `sex.`, `sáb.` and `dom.` read
+"segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira",
+"sábado" and "domingo", in both lects, and keep a capital letter. Most of them
+are also a word or the end of a sentence ("um dom.", "É bom ter."), so one
+expands only with evidence of a weekday:
+
+* `sáb.` always.
+* Another weekday abbreviation in the same sentence, joined by a comma or by a
+  word such as "e", "a", "ou" or "até" ("seg. a sex.", "Ter. e qui.").
+* A day number or a time right after it, when the abbreviation opens its
+  clause: "(8)", "8/12", "11h", "dia 8", "8 de dezembro", "às 11h". It opens
+  its clause when it is the first word of the text or of a line, when it
+  follows "(", "[", a full stop, "!", "?", "…", "na", "no", "nesta" or "neste",
+  or when it follows a comma, a semicolon, a colon, a dash, "e" or "ou" and
+  `sáb.` or another abbreviation that opens its clause stands in the same
+  sentence. "Qui. 12/12 tem reunião." and "Seg. 10h, ter. 11h e qua. 12h." read.
+  "Horário: sex. às 11h.", "Reunião, qui. 15h." and "É bom ter. 10h é o
+  horário." stay as written. A capital "Às" after the abbreviation starts a new
+  sentence and is no evidence.
+* A list word of the gender of the day right before it: "às", "nas", "toda",
+  "todas as", "cada" before `seg.` to `sex.`, and "aos", "nos", "todo",
+  "todos os", "cada" before `sáb.` and `dom.`. "cada" before `seg.` is no evidence
+  without a partner ("cada seg. a mais" is "each second"). The end of the text, a mark
+  after the abbreviation, a link word ("e", "ou", "a", "o", "as", "os", "à",
+  "às", "ao", "até", "pela", "pelo"), "das" and a time, "de" and a part of the
+  day, or a time or a day number must follow it. "Aos dom., a loja fecha."
+  and "Abre às sex." read. "Nos dom. espirituais." and "Leia nos seg.
+  artigos." stay as written, because `dom.` and `seg.` are also "dom" and
+  "seguinte".
+* A holiday beside it: "dom. e feriados", "dom. ou feriado", "Feriados e dom.".
+* A relative day: "na sex. passada", "na qui. que vem", "nesta qua.", "na
+  próxima ter.", "no último sáb.". The determiner has the gender of the day:
+  "No dom. passado" reads and "Na dom. passada" stays.
+
+After a number, `seg.` is seconds ("30 seg."). A plural determiner before the
+first abbreviation of a list joined by "e", "ou" or a comma makes every
+abbreviation of the list plural: "aos sáb. e dom." reads "aos sábados e
+domingos" and "às sex." reads "às sextas-feiras". The determiners are "aos",
+"às", "nos", "nas", "todos", "todas" and "os" or "as" when another rule shows
+a weekday ("os dom. e feriados"). "feira" after the abbreviation is not
+repeated: "na última qua. feira" reads "na última quarta feira". "toda sex.", "cada sex." and "de seg. a
+sex." stay singular. A weekday abbreviation at the end of the text keeps its
+full stop.
+
 ```python
 from tugaphone.text_normalization import expand_abbreviations
 
+expand_abbreviations("Sáb. (7) e dom. (8): 11h às 20h.")
+# 'Sábado (7) e domingo (8): 11h às 20h.'
+expand_abbreviations("Ele tem um dom. Canta bem.")
+# 'Ele tem um dom. Canta bem.'
+expand_abbreviations("V.Exas. querem café?")
+# 'Vossas Excelências querem café?'
 expand_abbreviations("Obrigado, V. Ex.ª, pela visita.")
 # 'Obrigado, Vossa Excelência, pela visita.'
 expand_abbreviations("Vv. Ex.as sabem que a Sr.ª Ana chegou.")
