@@ -530,13 +530,11 @@ def expand_abbreviations(text: str, lang: str = "pt-PT") -> str:
     # The first word after a line break starts a line, as the text start does.
     line_starts = frozenset(i for i, m in enumerate(re.finditer(r"\s*\S+", text)) if "\n" in m.group()[:len(m.group()) - len(m.group().lstrip())])
     brazilian = text2spoken_tag(lang) == "pt-BR"
-    spelled = set()
-    if brazilian:
-        edges = [_split_edges(w) for w in words]
-        spelled = _spelled_letter_indices([e[1] for e in edges], [e[2] for e in edges])
-        # "Bloco A R. das Flores": the period before a lower-case word or a digit ends a street name.
-        spelled = {j for j in spelled if not ("." in edges[j][2] and j + 1 < len(words)
-                                              and (words[j + 1][0].islower() or words[j + 1][0].isdigit()))}
+    edges = [_split_edges(w) for w in words]
+    spelled = _spelled_letter_indices([e[1] for e in edges], [e[2] for e in edges])
+    # "Bloco A R. das Flores": the period before a lower-case word or a digit ends a street name.
+    spelled = {j for j in spelled if not ("." in edges[j][2] and j + 1 < len(words)
+                                          and (words[j + 1][0].islower() or words[j + 1][0].isdigit()))}
     out = []
     for i, w in enumerate(words):
         expansion = None if i in spelled else _expansion(words, i, lang, line_starts)
@@ -829,7 +827,7 @@ def _letter_run(cores: list[str], trails: list[str], start: int) -> range:
 
 
 def _spelled_letter_indices(cores: list[str], trails: list[str]) -> set[int]:
-    """Indices of the single letters that a pt-BR run spells by name."""
+    """Indices of the single letters that a run spells by name."""
     spelled = set()
     i = 0
     while i < len(cores):
@@ -841,15 +839,15 @@ def _spelled_letter_indices(cores: list[str], trails: list[str]) -> set[int]:
 
 def expand_acronyms(text: str, lang: str = "pt-PT") -> str:
     """"IA" -> "i á"; lowercase "ia"/"eu" (ordinary words) are untouched;
-    "CTT" -> "cê tê tê". pt-BR also spells "TI" and the acronyms of
-    ``_BR_SPELLED_ACRONYMS``, and a run of two or more single capital letters
-    ("H Q" -> "agá quê")."""
+    "CTT" -> "cê tê tê"; a run of two or more single capital letters is
+    spelled ("H Q" -> "agá quê"). pt-BR also spells "TI" and the acronyms of
+    ``_BR_SPELLED_ACRONYMS``."""
     brazilian = text2spoken_tag(lang) == "pt-BR"
     words = text.split()
     edges = [_split_edges(w) for w in words]
     cores = [e[1] for e in edges]
     trails = [e[2] for e in edges]
-    spelled_letters = _spelled_letter_indices(cores, trails) if brazilian else set()
+    spelled_letters = _spelled_letter_indices(cores, trails)
     out = []
     for i, w in enumerate(words):
         lead, core, trail = edges[i]

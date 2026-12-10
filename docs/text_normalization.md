@@ -440,6 +440,25 @@ capitalised token with no vowel letter is spelled by its letters too: `CTT`
 in a run of all-caps words stay as written. Acronyms with a vowel that are read
 as words (NASA, UNESCO, FIFA, NATO/OTAN, SIDA, OVNI) pass through unspelled.
 
+A run of two or more single capital letters ("H Q", "P H D", "G N R") reads by
+letter names in every lect: "A G N R registou" reads "A gê éne érre registou"
+in `pt-PT`. A leading A, E or O of the run is a letter, with two exceptions. At
+a sentence start, one leading A, E or O is the article or the conjunction ("A O
+A B retirou a queixa" reads "A ó á bê retirou a queixa"). After an all-caps
+word of two or more letters, every leading A, E or O is a word. Numbers, `R$`
+and tokens with no letter between that word and the run do not end the all-caps
+text ("EM 2020 E A CRISE" stays as written). A run whose letters are all A, E
+or O is not a run ("Plano A E O Plano B" stays as written). A single capital
+letter with a period that ends a run is a letter, not an abbreviation: "Q R."
+reads "quê érre". It stays an abbreviation when a lower-case word or a digit
+follows, so "Bloco A R. das Flores" reads "Bloco A Rua das Flores". "R." also
+stays "Rua" before a capitalised word: "Quadra B R. Sete" reads "Quadra B Rua
+Sete", and "O código Q R. Depois veja." reads "Q Rua Depois". An accented
+capital belongs to the run, and it keeps its written form: "C Ô C O." reads "cê
+Ô cê ó". A capitalised word after the letter ("Ala B D. Pedro II") is not
+handled: the letters read by name. The rules do not see a sentence start after
+a dash, a colon or a line break.
+
 ```python
 from tugaphone.text_normalization import expand_acronyms
 
@@ -568,24 +587,7 @@ adjective.
 `pt-PT`.
 
 **Acronyms that Brazilians spell.** `TI`, `HDMI`, `IPVA`, `IP`, `INSS`, `IPTU`,
-`IBGE` and `OAB` read by letter names. `TI` stays a word in all-caps text. A run
-of two or more single capital letters ("H Q", "P H D") reads by letter names.
-A leading A, E or O of the run is a letter, with two exceptions. At a sentence
-start, one leading A, E or O is the article or the conjunction ("A O A B
-retirou a queixa" reads "A ó á bê retirou a queixa"). After an all-caps word of
-two or more letters, every leading A, E or O is a word. Numbers, `R$` and
-tokens with no letter between that word and the run do not end the all-caps
-text ("EM 2020 E A CRISE" stays as written). A run whose letters are all A, E
-or O is not a run ("Plano A E O Plano B" stays as written). A single capital
-letter with a period that ends a run is a letter, not an abbreviation: "Q R."
-reads "quê érre". It stays an abbreviation when a lower-case word or a digit
-follows, so "Bloco A R. das Flores" reads "Bloco A Rua das Flores". "R." also
-stays "Rua" before a capitalised word: "Quadra B R. Sete" reads "Quadra B Rua
-Sete", and "O código Q R. Depois veja." reads "Q Rua Depois". An accented
-capital belongs to the run, and it keeps its written form: "C Ô C O." reads
-"cê Ô cê ó". A capitalised word after the letter ("Ala B D. Pedro II") is not
-handled: the letters read by name. The rules do not see a sentence start after
-a dash, a colon or a line break.
+`IBGE` and `OAB` read by letter names. `TI` stays a word in all-caps text.
 
 **Digit labels.** `2D`, `3D`, `4D`, `3G`, `4G`, `5G`, `4K` and `8K` read the digit
 and the letter name: "4K" is "quatro cá". Other digit and capital forms are

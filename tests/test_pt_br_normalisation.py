@@ -106,7 +106,6 @@ PT_UNCHANGED = {
     "Moro no apto. 31.": "Moro no apto. trinta e um.",
     "Contrato com a Silva Ltda.": "Contrato com a Silva Ltda.",
     "A equipe de TI.": "A equipe de TI.",
-    "Tu gosta de ler H Q?": "Tu gosta de ler H Q?",
     "Disque 0800 agora.": "Disque 0800 agora.",
     "O CEP é 01310-100.": "O CEP é 01310 a cem.",
     'A tela é de 55" e 4K.': 'A tela é de cinquenta e cinco" e 4K.',
@@ -483,29 +482,29 @@ def test_pt_br_letter_runs(text, spoken):
     assert normalize_text(text, BR) == spoken
 
 
-# pt-PT reads every row of LETTER_RUN_ROWS as origin/dev does.
+# pt-PT spells the same runs, with its own letter names (éme, éne, capa).
 LETTER_RUN_PT = {
-    'Meu nome se escreve A R T U R.': 'Meu nome se escreve A R T U Rua',
-    'Ansioso se soletra A N S I O S O.': 'Ansioso se soletra A N S I O S O.',
-    'Ele foi morar nos E U A ano passado.': 'Ele foi morar nos E U A ano passado.',
-    'O que disse a O M S sobre o uso de mascaras.': 'O que disse a O M S sobre o uso de mascaras.',
-    'Você acha que a U E ainda é importante?': 'Você acha que a U E ainda é importante?',
-    'A O A B retirou a queixa.': 'A O A B retirou a queixa.',
-    'O P C caiu.': 'O P C caiu.',
-    'A U F M G é uma ótima universidade.': 'A U F M G é uma ótima universidade.',
-    'O H C G é muito longe.': 'O H C G é muito longe.',
-    'ELA E O P C VIU.': 'ELA E O P C VIU.',
-    'Escaneie o código Q R.': 'Escaneie o código Q Rua',
+    'Meu nome se escreve A R T U R.': 'Meu nome se escreve á érre tê u érre.',
+    'Ansioso se soletra A N S I O S O.': 'Ansioso se soletra á éne ésse i ó ésse ó.',
+    'Ele foi morar nos E U A ano passado.': 'Ele foi morar nos é u á ano passado.',
+    'O que disse a O M S sobre o uso de mascaras.': 'O que disse a ó éme ésse sobre o uso de mascaras.',
+    'Você acha que a U E ainda é importante?': 'Você acha que a u é ainda é importante?',
+    'A O A B retirou a queixa.': 'A ó á bê retirou a queixa.',
+    'O P C caiu.': 'O pê cê caiu.',
+    'A U F M G é uma ótima universidade.': 'A u éfe éme gê é uma ótima universidade.',
+    'O H C G é muito longe.': 'O agá cê gê é muito longe.',
+    'ELA E O P C VIU.': 'ELA E O pê cê VIU.',
+    'Escaneie o código Q R.': 'Escaneie o código quê érre.',
     'Mora na R. das Flores.': 'Mora na Rua das Flores.',
     'R. Augusta, 100': 'Rua Augusta, cem',
     'A R. das Flores é longa.': 'A Rua das Flores é longa.',
-    'A fruta se soletra C Ô C O.': 'A fruta se soletra C Ô C O.',
+    'A fruta se soletra C Ô C O.': 'A fruta se soletra cê Ô cê ó.',
     'É A hora.': 'É A hora.',
 }
 
 
 @pytest.mark.parametrize("text, spoken", LETTER_RUN_PT.items())
-def test_letter_runs_read_as_before_in_pt_pt(text, spoken):
+def test_pt_pt_letter_runs(text, spoken):
     assert normalize_text(text, PT) == spoken
 
 
@@ -523,7 +522,7 @@ AS_ON_DEV = {
     'DESCONTO DE 10% E A TAXA ZERO.': ('DESCONTO DE dez por cento E A TAXA ZERO.', 'DESCONTO DE dez por cento E A TAXA ZERO.'),
     'PROMOÇÃO — E A FESTA CONTINUA.': ('PROMOÇÃO — E A FESTA CONTINUA.', 'PROMOÇÃO — E A FESTA CONTINUA.'),
     'R$ 10 E A TAXA.': ('dez reais E A TAXA.', 'dez reais E A TAXA.'),
-    'EM 2020 E O P T GANHOU': ('EM dois mil e vinte E O pê tê GANHOU', 'EM dois mil e vinte E O P T GANHOU'),
+    'EM 2020 E O P T GANHOU': ('EM dois mil e vinte E O pê tê GANHOU', 'EM dois mil e vinte E O pê tê GANHOU'),
     'Mora no Bloco A R. das Flores.': ('Mora no Bloco A Rua das Flores.', 'Mora no Bloco A Rua das Flores.'),
     # a block or lot letter before "R." and a street name: "R." is "Rua"
     'Quadra B R. Sete.': ('Quadra B Rua Sete.', 'Quadra B Rua Sete.'),
