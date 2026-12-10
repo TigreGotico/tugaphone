@@ -292,11 +292,21 @@ expands only with evidence of a weekday:
   word such as "e", "a", "ou" or "até" ("seg. a sex.", "Ter. e qui.").
 * A day number or a time right after it: "(8)", "8/12", "11h", "dia 8",
   "8 de dezembro", "às 11h".
-* A word of a list or a range right before it: "aos", "nos", "às", "toda",
-  "todo", "cada".
+* A word of a list or a range right before it: "aos", "às", "nos", "nas",
+  "toda", "todo", "todos os", "todas as", "cada".
+* A holiday beside it: "dom. e feriados", "dom. ou feriado", "Feriados e dom.".
+* A relative day: "na sex. passada", "na qui. que vem", "nesta qua.", "na
+  próxima ter.", "no último sáb.". The determiner has the gender of the day:
+  "No dom. passado" reads and "Na dom. passada" stays.
 
-After a number, `seg.` is seconds ("30 seg."). A plural is not read: "aos sáb. e dom." reads "aos sábado e domingo".
-A weekday abbreviation at the end of the text keeps its full stop.
+After a number, `seg.` is seconds ("30 seg."). A plural determiner before the
+first abbreviation of a list joined by "e", "ou" or a comma makes every
+abbreviation of the list plural: "aos sáb. e dom." reads "aos sábados e
+domingos" and "às sex." reads "às sextas-feiras". The determiners are "aos",
+"às", "nos", "nas", "todos", "todas" and "os" or "as" when another rule shows
+a weekday ("os dom. e feriados"). "toda sex.", "cada sex." and "de seg. a
+sex." stay singular. A weekday abbreviation at the end of the text keeps its
+full stop.
 
 ```python
 from tugaphone.text_normalization import expand_abbreviations

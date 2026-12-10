@@ -5,8 +5,10 @@ import pytest
 from tugaphone.text_normalization import expand_abbreviations, normalize_text
 
 LECTS = ["pt-BR", "pt-PT"]
-DAYS = [("seg.", "segunda-feira"), ("ter.", "terça-feira"), ("qua.", "quarta-feira"),
-        ("qui.", "quinta-feira"), ("sex.", "sexta-feira"), ("sáb.", "sábado"), ("dom.", "domingo")]
+DAYS = [("seg.", "segunda-feira", "segundas-feiras"), ("ter.", "terça-feira", "terças-feiras"),
+        ("qua.", "quarta-feira", "quartas-feiras"), ("qui.", "quinta-feira", "quintas-feiras"),
+        ("sex.", "sexta-feira", "sextas-feiras"), ("sáb.", "sábado", "sábados"),
+        ("dom.", "domingo", "domingos")]
 # Each frame is evidence of a weekday: a partner (b), a day number or a time (c), a
 # list or range word before the abbreviation (d). The partner is "sáb.".
 FRAMES = [
@@ -17,10 +19,13 @@ FRAMES = [
     ("Festa {a} 8 de dezembro.", "Festa {n} 8 de dezembro."),
     ("Abre {a} às 11h.", "Abre {n} às 11h."),
     ("Abre toda {a}", "Abre toda {n}."),
-    ("Fecha aos {a} de manhã.", "Fecha aos {n} de manhã."),
+    ("Fecha aos {a} de manhã.", "Fecha aos {p} de manhã."),
+    ("Fecha às {a} de manhã.", "Fecha às {p} de manhã."),
+    ("Fecha todos os {a} de manhã.", "Fecha todos os {p} de manhã."),
+    ("Abre {a} e dom. à noite.", "Abre {n} e domingo à noite."),
     ("Vem cada {a} sem falta.", "Vem cada {n} sem falta."),
 ]
-ROWS = [(f.format(a=a), e.format(n=n)) for a, n in DAYS for f, e in FRAMES if not (a == "sáb." and "partner" in f)]
+ROWS = [(f.format(a=a), e.format(n=n, p=p)) for a, n, p in DAYS for f, e in FRAMES]
 
 
 @pytest.mark.parametrize("lect", LECTS)
@@ -36,6 +41,25 @@ def test_weekday_with_evidence_expands(text, spoken, lect):
     ("Aula de seg. até sex.", "Aula de segunda-feira até sexta-feira."),
     ("Vem no sáb.", "Vem no sábado."),
     ("Dom. 11h na praça.", "Domingo 11h na praça."),
+    ("Fecha aos sáb. e dom.", "Fecha aos sábados e domingos."),
+    ("Aberto todas as sex. e sáb. à noite.", "Aberto todas as sextas-feiras e sábados à noite."),
+    ("Abre às sex.", "Abre às sextas-feiras."),
+    ("Abre toda sex.", "Abre toda sexta-feira."),
+    ("Vem cada sex.", "Vem cada sexta-feira."),
+    ("Aula de seg. a sex.", "Aula de segunda-feira a sexta-feira."),
+    ("Abre seg. às 11h.", "Abre segunda-feira às 11h."),
+    ("Fecha as sex. e sáb.", "Fecha as sextas-feiras e sábados."),
+    ("Aos sáb. ou dom. fecha", "Aos sábados ou domingos fecha"),
+    ("Horário: seg. a sáb., 8h às 22h; dom. e feriados, 9h às 20h.",
+     "Horário: segunda-feira a sábado, 8h às 22h; domingo e feriados, 9h às 20h."),
+    ("Feriados e dom.: fechado", "Feriados e domingo: fechado"),
+    ("Abre dom. ou feriado.", "Abre domingo ou feriado."),
+    ("Chegou na sex. passada.", "Chegou na sexta-feira passada."),
+    ("Na próxima ter. tem jogo.", "Na próxima terça-feira tem jogo."),
+    ("Vejo você na qui. que vem.", "Vejo você na quinta-feira que vem."),
+    ("Foi nesta qua. de manhã.", "Foi nesta quarta-feira de manhã."),
+    ("No dom. passado choveu.", "No domingo passado choveu."),
+    ("Foi no último sáb. do mês.", "Foi no último sábado do mês."),
 ])
 def test_weekday_examples(text, spoken, lect):
     assert expand_abbreviations(text, lect) == spoken
@@ -54,7 +78,9 @@ CONTROLS = [
     "Ele precisa ter. Qui. é tarde.", "Seg. Pedro e Dom. Luís chegaram.",
     "Pode seg. Pode ter.", "Fecha dom.", "Dom. Quixote é livro.", "Comprei sex. shop.",
     "Que bom ter.", "Preciso ter. 3 casas.", "Foi seg. a ordem.",
-    "Tel. 213 456 789 seg. a sex.",
+    "Tel. 213 456 789 seg. a sex.", "Na ter. à noite eu vou.",
+    "No ter. e não ter, ele escolheu ter.", "Na dom. passada choveu.", "Os dom. são bons.",
+    "Na seg. fase começa.", "No qua. passado falei.", "Quero ter. Que feriados.",
 ]
 
 

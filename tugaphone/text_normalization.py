@@ -180,6 +180,17 @@ _WEEKDAYS = {
 # Words that join two weekday abbreviations ("seg. a sex.", "sáb. e dom.").
 _WEEKDAY_LINKS = frozenset("e a ou às as até ao aos de dia - – — / &".split())
 _BEFORE_WEEKDAY = frozenset("aos às nos nas toda todo todas todos cada".split())
+_PLURAL_BEFORE_WEEKDAY = frozenset("aos às nos nas todos todas".split())
+_WEEKDAY_PLURALS = {
+    "segunda-feira": "segundas-feiras", "terça-feira": "terças-feiras",
+    "quarta-feira": "quartas-feiras", "quinta-feira": "quintas-feiras",
+    "sexta-feira": "sextas-feiras", "sábado": "sábados", "domingo": "domingos",
+}
+_FEMININE_BEFORE = frozenset("na nesta esta próxima última".split())
+_MASCULINE_BEFORE = frozenset("no neste este próximo último".split())
+_STRONG_BEFORE = frozenset("próxima próximo última último nesta neste".split())
+_FEMININE_AFTER = frozenset("passada retrasada próxima".split())
+_MASCULINE_AFTER = frozenset("passado retrasado próximo".split())
 _MONTH_NAMES = ("janeiro fevereiro março abril maio junho julho agosto setembro "
                 "outubro novembro dezembro").split()
 _DAY_NUMBER = re.compile(r"\(\d{1,2}\)|\d{1,2}/\d{1,2}(?:/\d{2,4})?|\d{1,2}(?:h\d{0,2}|:\d\d)")
@@ -206,26 +217,71 @@ def _ends_sentence(word: str) -> bool:
     return word.rstrip(")\"”»'").endswith(_SENTENCE_END)
 
 
+def _near_holiday(words: list[str], i: int) -> bool:
+    """"dom. e feriados" and "feriados e dom.": a holiday beside the abbreviation."""
+    following = [_split_edges(w)[1] for w in words[i + 1:i + 3]]
+    if following[:1] and following[0].startswith("feriado"):
+        return True
+    if len(following) > 1 and following[0] in ("e", "ou") and following[1].startswith("feriado"):
+        return True
+    previous = [_split_edges(w)[1].lower() for w in words[max(i - 2, 0):i]]
+    return len(previous) > 1 and previous[0].startswith("feriado") and previous[1] in ("e", "ou")
+
+
+def _relative_day(words: list[str], i: int, before: list[str]) -> bool:
+    """"na sex. passada", "na qui. que vem", "na próxima ter.": a determiner of
+    the gender of the weekday, with a word after it that names a past or next
+    day, or a determiner that needs none."""
+    if not before:
+        return False
+    masculine = _abbreviation_edges(words[i])[1].lower() in ("sáb.", "dom.")
+    determiners = _MASCULINE_BEFORE if masculine else _FEMININE_BEFORE
+    if before[-1] not in determiners:
+        return False
+    after = [_split_edges(w)[1].lower() for w in words[i + 1:i + 3]]
+    names_day = after[:1] and after[0] in (_MASCULINE_AFTER if masculine else _FEMININE_AFTER)
+    return bool(before[-1] in _STRONG_BEFORE or names_day or after[:2] == ["que", "vem"])
+
+
+def _is_weekday_plural(words: list[str], i: int) -> bool:
+    """Whether the weekday abbreviation ``words[i]`` is plural: a plural determiner
+    stands before the first abbreviation of its chain ("aos sáb. e dom.")."""
+    start = i
+    while start >= 2 and _split_edges(words[start - 1])[1].lower() in ("e", "ou") and \
+            _abbreviation_edges(words[start - 2])[1].lower() in _WEEKDAYS:
+        start -= 2
+    while start >= 1 and words[start - 1].endswith((".,", ".;")) and \
+            _abbreviation_edges(words[start - 1])[1].lower() in _WEEKDAYS:
+        start -= 1
+    determiner = _split_edges(words[start - 1])[1].lower() if start else ""
+    return determiner in _PLURAL_BEFORE_WEEKDAY or determiner in ("os", "as")
+
+
 def _is_weekday(words: list[str], i: int) -> bool:
     """Whether the weekday abbreviation ``words[i]`` stands for a weekday here:
     "sáb." always; any other when another weekday abbreviation is in the same
     sentence, joined by a word or a comma ("seg. a sex."); when a day number or
     a time follows ("dom. (8)", "sex. às 11h"); or when a word of a list or a
-    range comes before it ("aos dom.", "toda sex."). After a number "seg." is
+    range comes before it ("aos dom.", "toda sex."), or in a frame of a holiday
+    ("dom. e feriados") or of a relative day ("na sex. passada"). After a number "seg." is
     seconds ("30 seg.")."""
     core = _abbreviation_edges(words[i])[1].lower()
     if core == "sáb.":
         return True
-    if i and _split_edges(words[i - 1])[1][:1].isdigit():
+    if i and re.fullmatch(r"[\d.,]+", _split_edges(words[i - 1])[1]):
         return False
-    if i and _split_edges(words[i - 1])[1].lower() in _BEFORE_WEEKDAY:
+    before = [_split_edges(w)[1].lower() for w in words[max(i - 2, 0):i]]
+    if before and (before[-1] in _BEFORE_WEEKDAY or (len(before) > 1 and before[-1] in ("os", "as")
+                                                     and before[0] in ("todos", "todas"))):
+        return True
+    if _near_holiday(words, i) or _relative_day(words, i, before):
         return True
     for step in (1, -1):
         j = i + step
         while 0 <= j < len(words) and abs(j - i) <= 4:
             token = _abbreviation_edges(words[j])[1].lower()
             if token in _WEEKDAYS and (abs(j - i) > 1 or words[min(i, j)].endswith((".,", ".;"))):
-                seconds = token == "seg." and _split_edges(words[j - 1])[1][:1].isdigit()
+                seconds = token == "seg." and re.fullmatch(r"[\d.,]+", _split_edges(words[j - 1])[1])
                 if not seconds:
                     return True
             if token in _WEEKDAYS or not (_DAY_NUMBER.fullmatch(words[j].rstrip(",;:."))
@@ -315,6 +371,8 @@ def _expansion(words: list[str], i: int, lang: str = "pt-PT",
             return "bloco"
     if core.lower() in _WEEKDAYS and _is_weekday(words, i):
         weekday = _WEEKDAYS[core.lower()]
+        if _is_weekday_plural(words, i):
+            weekday = _WEEKDAY_PLURALS[weekday]
         return weekday.capitalize() if core[0].isupper() else weekday
     possessive = _POSSESSIVES.get(core)
     if possessive is not None and following in _EXCELENCIA_PLURAL:
