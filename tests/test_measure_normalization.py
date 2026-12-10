@@ -111,6 +111,32 @@ def test_a_space_groups_thousands(text, expected, lang):
     assert read(text, lang) == expected
 
 
+# Unit names and their plurals: SI brochure §5.3 (watt, volt and ampere take a plural s).
+# "pol." is polegada and "Ltda." is limitada (Priberam, "pol." and "Lda.").
+UNIT_SENTENCES = [
+    ("Carregador de 65 W incluído.", "Carregador de sessenta e cinco watts incluído."),
+    ("Ecrã de 15,6 pol. de largura.", "Ecrã de quinze vírgula seis polegadas de largura."),
+    ("Silva Ltda. abre às 9 h.", "Silva limitada abre às nove horas."),
+    ("Fonte de 12 V e 2 A.", "Fonte de doze volts e dois amperes."),
+]
+
+
+@pytest.mark.parametrize("text,expected", UNIT_SENTENCES)
+def test_a_unit_symbol_after_a_space_reads_as_its_name(text, expected):
+    assert read(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", UNIT_SENTENCES[:3])
+def test_a_unit_symbol_after_a_space_reads_as_its_name_in_brazil(text, expected):
+    assert read(text, "pt-BR") == expected
+
+
+@pytest.mark.xfail(strict=True, reason="the pt-BR unit layer of tugaphone leaves the symbol A after a number; "
+                                       "text2spoken reads it as amperes")
+def test_the_ampere_symbol_reads_as_its_name_in_brazil():
+    assert read("Fonte de 12 V e 2 A.", "pt-BR") == "Fonte de doze volts e dois amperes."
+
+
 class TestEuro:
     @pytest.mark.parametrize("text,expected", [
         ("20 €", "vinte euros"),
