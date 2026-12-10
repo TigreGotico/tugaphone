@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.6a1](https://github.com/TigreGotico/tugaphone/tree/4.1.6a1) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.5a1...4.1.6a1)
+
+**Merged pull requests:**
+
+- fix\(pt-PT\): spell a run of single capital letters by letter names [\#649](https://github.com/TigreGotico/tugaphone/pull/649) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.1.5a1](https://github.com/TigreGotico/tugaphone/tree/4.1.5a1) (2026-12-10)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.4a1...4.1.5a1)
@@ -390,17 +398,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.5a2...3.6.6a1)
 
-**Merged pull requests:**
-
-- fix: pass tugalex noun genders to text2spoken [\#518](https://github.com/TigreGotico/tugaphone/pull/518) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [3.6.5a2](https://github.com/TigreGotico/tugaphone/tree/3.6.5a2) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.5a1...3.6.5a2)
-
-**Merged pull requests:**
-
-- test: strict xfail the noun-gender rows that text2spoken \#789 broke [\#517](https://github.com/TigreGotico/tugaphone/pull/517) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.5a1](https://github.com/TigreGotico/tugaphone/tree/3.6.5a1) (2026-11-29)
 
