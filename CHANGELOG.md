@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.8a1](https://github.com/TigreGotico/tugaphone/tree/4.1.8a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.7a7...4.1.8a1)
+
+**Merged pull requests:**
+
+- fix: the linguatag floor that orthography2ipa needs [\#669](https://github.com/TigreGotico/tugaphone/pull/669) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.1.7a7](https://github.com/TigreGotico/tugaphone/tree/4.1.7a7) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.7a6...4.1.7a7)
@@ -397,10 +405,6 @@
 ## [3.6.13a1](https://github.com/TigreGotico/tugaphone/tree/3.6.13a1) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.12a1...3.6.13a1)
-
-**Merged pull requests:**
-
-- fix: only a number link makes the third word decide the count [\#538](https://github.com/TigreGotico/tugaphone/pull/538) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.12a1](https://github.com/TigreGotico/tugaphone/tree/3.6.12a1) (2026-11-30)
 
