@@ -25,7 +25,7 @@ classifiers = [
     "Topic :: Multimedia :: Sound/Audio :: Speech",
 ]
 dependencies = [
-    "linguatag>=0.11.0a1",
+    "linguatag>=6.0.0a1",
     "tugalex>=3.10.2a3",
     "bifonia>=1.4.0a1",
     "orthography2ipa>=9.1.14a6",
