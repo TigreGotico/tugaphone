@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.7a5](https://github.com/TigreGotico/tugaphone/tree/4.1.7a5) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.7a4...4.1.7a5)
+
+**Merged pull requests:**
+
+- test: senhora reads open in pt-BR, remove its expected failure [\#664](https://github.com/TigreGotico/tugaphone/pull/664) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.1.7a4](https://github.com/TigreGotico/tugaphone/tree/4.1.7a4) (2026-12-10)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.7a3...4.1.7a4)
@@ -397,10 +405,6 @@
 ## [3.6.11a1](https://github.com/TigreGotico/tugaphone/tree/3.6.11a1) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.10a1...3.6.11a1)
-
-**Merged pull requests:**
-
-- fix: a feminine noun before a number keeps its gender [\#530](https://github.com/TigreGotico/tugaphone/pull/530) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.10a1](https://github.com/TigreGotico/tugaphone/tree/3.6.10a1) (2026-11-29)
 
