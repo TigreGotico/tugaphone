@@ -26,12 +26,12 @@ classifiers = [
 ]
 dependencies = [
     "linguatag>=0.11.0a1",
-    "tugalex>=3.10.1a1",
-    "bifonia>=1.1.2a1",
-    "orthography2ipa>=9.1.11a2",
-    "o2i-lexicons>=0.9.1a1",
+    "tugalex>=3.10.2a3",
+    "bifonia>=1.2.0a3",
+    "orthography2ipa>=9.1.14a6",
+    "o2i-lexicons>=0.10.0a1",
     "desacordo_ortografico>=0.3.25a1",
-    "text2spoken[pt]>=0.0.2a309",
+    "text2spoken[pt]>=0.0.2a313",
     "aportuguesador>=0.3.0a1",
     "packaging",
 ]

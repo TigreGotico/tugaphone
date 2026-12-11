@@ -30,7 +30,7 @@ _LETTER_NUCLEI = re.compile(f"[{_LETTER_VOWELS}]+")
 
 #: Mid-vowel rows that the o2i-lexicons floor reads right. Each x row reads right.
 READ_RIGHT = frozenset(
-    "amarelo certo copo escola ferro festa guerra hora inverno loja melhor neve nosso nota nova obra pedra perna porta projeto prova resposta roda rosa sucesso velho volta zero".split()
+    "amarelo certo copo escola ferro festa guerra hora inverno loja melhor neve nosso nota nova obra pedra perna porta projeto prova resposta roda rosa senhora sucesso velho volta zero".split()
 )
 
 REASONS = {
