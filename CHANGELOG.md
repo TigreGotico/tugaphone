@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.7a7](https://github.com/TigreGotico/tugaphone/tree/4.1.7a7) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.7a6...4.1.7a7)
+
+**Merged pull requests:**
+
+- test: logo reads the Michaelis open vowel in pt-BR [\#667](https://github.com/TigreGotico/tugaphone/pull/667) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.1.7a6](https://github.com/TigreGotico/tugaphone/tree/4.1.7a6) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.7a5...4.1.7a6)
@@ -397,10 +405,6 @@
 ## [3.6.12a1](https://github.com/TigreGotico/tugaphone/tree/3.6.12a1) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.11a2...3.6.12a1)
-
-**Merged pull requests:**
-
-- fix: a feminine noun before a final or noun-less number keeps its gender [\#535](https://github.com/TigreGotico/tugaphone/pull/535) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.11a2](https://github.com/TigreGotico/tugaphone/tree/3.6.11a2) (2026-11-30)
 
