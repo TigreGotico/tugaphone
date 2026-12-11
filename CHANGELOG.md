@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.7a6](https://github.com/TigreGotico/tugaphone/tree/4.1.7a6) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.7a5...4.1.7a6)
+
+**Merged pull requests:**
+
+- chore: raise dependency floors to the released stack [\#663](https://github.com/TigreGotico/tugaphone/pull/663) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.1.7a5](https://github.com/TigreGotico/tugaphone/tree/4.1.7a5) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.7a4...4.1.7a5)
@@ -397,10 +405,6 @@
 ## [3.6.11a2](https://github.com/TigreGotico/tugaphone/tree/3.6.11a2) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.11a1...3.6.11a2)
-
-**Merged pull requests:**
-
-- refactor: send text2spoken only the noun genders it reads [\#533](https://github.com/TigreGotico/tugaphone/pull/533) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.11a1](https://github.com/TigreGotico/tugaphone/tree/3.6.11a1) (2026-11-30)
 
