@@ -7,8 +7,7 @@ import textwrap
 
 import o2i_lexicons
 import pytest
-from orthography2ipa import G2P, clear_lexicons, register_lexicon
-from orthography2ipa.lexicon import parse_lexicon_text
+from orthography2ipa import G2P, Pipeline, load_lexicon, parse_lexicon_text
 
 from tugaphone import lattice_core, list_dialects, phonemize
 
@@ -34,7 +33,7 @@ def test_a_packaged_entry_reaches_the_pt_pt_output(word):
 
 
 @pytest.mark.parametrize("lect, kind, word", [
-    ("pt-PT", "exception", "táxi"),      # ⟨x⟩ as [ks]: the spelling cannot show it
+    ("pt-PT", "exception", "alvíxaras"), # ⟨x⟩ as [s]: the spelling cannot show it
     ("pt-PT", "patch", "indemnizar"),    # a rule could reach it
     ("pt-BR", "exception", "foto"),      # the height of a stressed mid vowel
     ("pt-BR", "patch", "joga"),          # the stem vowel of a rhizotonic verb form
@@ -47,15 +46,37 @@ def test_both_kinds_of_entry_reach_the_output(lect, kind, word):
 
 
 def test_a_packaged_entry_reaches_the_pt_br_output():
-    # The pt-BR rules read this ⟨x⟩ as a fricative. The reading below is the
+    # The pt-BR rules read this ⟨e⟩ close. The reading below is the
     # Brazilian one written by hand, so it does not come from the packaged file.
-    assert phonemize("táxi", "pt-BR") == "ˈtaksi"
+    assert phonemize("mulher", "pt-BR") == "muˈʎɛɾ"
+    assert G2P("pt-BR", pipeline=Pipeline(lexicon={})).transcribe_word("mulher") == "muˈʎeɾ"
+
+
+# VOP lemma 56027: "fractura - nome feminino ... Brasil ... variante AO de : fratura". The
+# pt-PT lexicon keys fractura, fracturamento and fracturar are pre-AO1990 spellings, so the
+# spelling step reads them as fratura, fraturamento and fraturar before the lexicon.
+PRE_AO1990_KEYS = {"pt-PT": {"fractura": "fratura", "fracturamento": "fraturamento",
+                             "fracturar": "fraturar"}, "pt-BR": {}}
 
 
 @pytest.mark.parametrize("lect", ["pt-PT", "pt-BR"])
 def test_every_entry_reaches_the_output(lect):
-    entries = packaged(lect)
+    entries = {word: ipa for word, ipa in packaged(lect).items()
+               if word not in PRE_AO1990_KEYS[lect]}
     assert {word: phonemize(word, lect) for word in entries} == entries
+
+
+def test_a_word_bifonia_marks_reaches_its_lexicon_entry():
+    # bifonia adds a trema to «equitativo» before the lexicon step.
+    assert phonemize("equitativo", "pt-PT") == packaged("pt-PT")["equitativo"]
+
+
+@pytest.mark.parametrize("lect", ["pt-PT", "pt-BR"])
+def test_a_pre_ao1990_key_reads_as_its_ao1990_form(lect):
+    rewritten = {word: lattice_core.normalize_spelling(word, lect) for word in packaged(lect)}
+    assert {word: new for word, new in rewritten.items() if new != word} == PRE_AO1990_KEYS[lect]
+    for old, new in PRE_AO1990_KEYS[lect].items():
+        assert phonemize(old, lect) == phonemize(new, lect)
 
 
 @pytest.mark.parametrize(
@@ -64,17 +85,15 @@ def test_every_other_lect_holds_an_empty_lexicon(lect):
     assert lattice_core.engine(lect).pipeline.lexicon == {}
 
 
-@pytest.mark.filterwarnings("ignore::DeprecationWarning")
-def test_a_process_wide_lexicon_does_not_reach_a_lect_without_one(tmp_path):
+def test_a_lexicon_of_another_engine_does_not_reach_a_lect_without_one(tmp_path):
     source = tmp_path / "pt-AO.tsv"
     source.write_text("gato\tˈzzz\n", encoding="utf-8")
-    register_lexicon("pt-AO", str(source))
+    own = G2P("pt-AO", pipeline=Pipeline(lexicon=load_lexicon(source)))
+    assert own.transcribe_word("gato") == "ˈzzz"
+    lattice_core.clear_caches()
     try:
-        assert G2P("pt-AO").transcribe_word("gato") == "ˈzzz"
-        lattice_core.clear_caches()
         assert phonemize("gato", "pt-AO") != "ˈzzz"
     finally:
-        clear_lexicons()
         lattice_core.clear_caches()
 
 
@@ -83,15 +102,32 @@ def test_a_plain_engine_stays_on_the_rules_in_a_fresh_process():
     # A plain G2P reads each word the same before and after tugaphone runs.
     script = textwrap.dedent("""
         from orthography2ipa import G2P
-        before = G2P("pt-BR").transcribe_word("táxi"), G2P("pt-PT").transcribe_word("basebol")
+        before = G2P("pt-BR").transcribe_word("mulher"), G2P("pt-PT").transcribe_word("basebol")
         from tugaphone import phonemize
-        tugaphone = phonemize("táxi", "pt-BR"), phonemize("basebol", "pt-PT")
-        after = G2P("pt-BR").transcribe_word("táxi"), G2P("pt-PT").transcribe_word("basebol")
+        tugaphone = phonemize("mulher", "pt-BR"), phonemize("basebol", "pt-PT")
+        after = G2P("pt-BR").transcribe_word("mulher"), G2P("pt-PT").transcribe_word("basebol")
         print(*before, *tugaphone, *after)
     """)
     run = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True,
                          check=True)
     rules_br, rules_pt, lexicon_br, lexicon_pt, after_br, after_pt = run.stdout.split()
     assert (after_br, after_pt) == (rules_br, rules_pt)
-    assert (lexicon_br, lexicon_pt) == (packaged("pt-BR")["táxi"], packaged("pt-PT")["basebol"])
+    assert (lexicon_br, lexicon_pt) == (packaged("pt-BR")["mulher"], packaged("pt-PT")["basebol"])
     assert (rules_br, rules_pt) != (lexicon_br, lexicon_pt)
+
+
+# AO1990 Nota Explicativa 4.2 b): a mute c or p does not keep the vowel before it open
+# (corar, padeiro stay open with no consonant; accionar, actual reduce beside it), so the
+# vowel is lexical and comes from the o2i-lexicons entry. The readings are Infopédia's in the
+# spec's symbols: afetar ɐfɛˈtar, receção ʀəsɛˈsɐ̃w̃, respetivo ʀəʃpɛˈtivu. The spelling step
+# gives the pre-AO1990 spellings the same reading.
+@pytest.mark.parametrize("word, reading", [
+    ("afetar", "ɐfɛˈtaɾ"),
+    ("receção", "ʁɨsɛˈsɐ̃w̃"),
+    ("respetivo", "ʁɨʃpɛˈtivu"),
+    ("afectar", "ɐfɛˈtaɾ"),
+    ("recepção", "ʁɨsɛˈsɐ̃w̃"),
+    ("respectivo", "ʁɨʃpɛˈtivu"),
+])
+def test_the_vowel_before_a_dropped_c_or_p_reads_open(word, reading):
+    assert phonemize(word, "pt-PT") == reading
