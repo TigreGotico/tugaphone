@@ -15,6 +15,8 @@ A loom bundle runs the orthography2ipa IR and carries no Python. The IR therefor
 .venv/bin/python scripts/build_loom_fragments.py --out build/fragments --lects pt-PT,pt-BR
 ```
 
+The build needs the `loom` extra (`uv pip install --prerelease=allow "tugaphone[loom]"`), because the export of the lexicon as the IR `words` table starts at orthography2ipa 10.1.0a1.
+
 The command writes `<lect>.json` in the output directory and prints, for each lect, the candidate words that went in and the rows that came out. `--lects` defaults to `pt-PT,pt-BR`. A fragment applies to its own lect code only, so a sub-regional lect needs its own file. The repository holds no generated fragment. Each build reads the installed `aportuguesador`, `desacordo_ortografico`, `bifonia` and `o2i-lexicons`.
 
 Pass the files to the export of orthography2ipa:

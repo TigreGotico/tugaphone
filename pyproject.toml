@@ -42,8 +42,13 @@ dependencies = [
 langdetect = [
     "markovonnx>=1.0.1",
 ]
+# The loom fragment build and export (scripts/build_loom_fragments.py).
+loom = [
+    "orthography2ipa>=10.1.0a1",
+]
 test = [
     "pytest",
+    "orthography2ipa>=10.1.0a1",
     "pytest-cov",
     "markovonnx>=1.0.1",
     "silabificador>=2.1.0a1",
