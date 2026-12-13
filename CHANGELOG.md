@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.8a2](https://github.com/TigreGotico/tugaphone/tree/4.1.8a2) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.8a1...4.1.8a2)
+
+**Merged pull requests:**
+
+- chore: build the loom respell fragments of each lect [\#671](https://github.com/TigreGotico/tugaphone/pull/671) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.1.8a1](https://github.com/TigreGotico/tugaphone/tree/4.1.8a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.7a7...4.1.8a1)
@@ -397,10 +405,6 @@
 ## [3.6.14a1](https://github.com/TigreGotico/tugaphone/tree/3.6.14a1) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.13a1...3.6.14a1)
-
-**Merged pull requests:**
-
-- fix: D. before a name in capitals takes the name's gender [\#540](https://github.com/TigreGotico/tugaphone/pull/540) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.13a1](https://github.com/TigreGotico/tugaphone/tree/3.6.13a1) (2026-11-30)
 
