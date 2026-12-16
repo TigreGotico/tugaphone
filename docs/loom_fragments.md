@@ -31,6 +31,7 @@ python -m orthography2ipa.export_to_loom --langs pt-PT,pt-BR \
 A fragment holds `respell.words`, an exact lookup from a lowercase word to the spelling that the rules read. One row gives the same spelling as the three steps of `phonemize`, in their order:
 
 1. The foreign respelling of `aportuguesador`. A word that the packaged lexicon or `data/loanword_vowels.json` already reads keeps its spelling, as it does in `phonemize`.
+   A loanword that loses its final [ɨ] (see the respelling section of `codeswitch.md`) cannot be a spelling row. The fragment holds its phones in the `words` table instead, and the word has no `respell` row.
 2. The spelling step of `desacordo_ortografico`. For the Brazilian lects it includes the step that turns ideia into idéia.
 3. The bifonia marks that do not depend on the context.
 

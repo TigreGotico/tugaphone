@@ -26,7 +26,7 @@ import desacordo_ortografico
 from bifonia import _DIACRITIZED, add_extra_diacritics
 from orthography2ipa import packaged_lexicon
 
-from tugaphone.codeswitch import respell_foreign
+from tugaphone.codeswitch import final_vowel_dropped, respell_foreign
 from tugaphone.lattice_core import normalize_spelling
 from tugaphone.registry import PACKAGED_LEXICON_LECTS, list_dialects
 
@@ -152,8 +152,9 @@ def _is_token(word: str) -> bool:
             and _LETTERS.fullmatch(word) is not None)
 
 
-def build_respell(lect: str) -> Tuple[Dict[str, str], dict]:
-    """The ``respell.words`` map of ``lect`` and the counts of its build."""
+def build_respell(lect: str) -> Tuple[Dict[str, str], Dict[str, str], dict]:
+    """The ``respell.words`` map of ``lect``, the ``words`` map of phones for the
+    loanwords that lose their final [ɨ], and the counts of the build."""
     lexicon = packaged_lexicon(lect, patches=True) if lect in PACKAGED_LEXICON_LECTS else {}
     foreign = foreign_words()
     spelling = desacordo_words()
@@ -162,12 +163,18 @@ def build_respell(lect: str) -> Tuple[Dict[str, str], dict]:
     candidates = foreign | spelling | set(lexicon) | bifonia_set | set(marks.values())
     candidates = {w.casefold() for w in candidates}
     words: Dict[str, str] = {}
+    phones: Dict[str, str] = {}
     marked = homographs = 0
     skipped = {"key not a token": 0, "value not a token": 0}
     for word in sorted(candidates):
         if not _is_token(word):
             skipped["key not a token"] += 1
             continue
+        if word not in lexicon:
+            ipa = final_vowel_dropped(word, respell_foreign(word, lect, lexicon), lect)
+            if ipa is not None:
+                phones[word] = ipa
+                continue
         out, has_mark = respelled(word, lect, lexicon, marks)
         out = out.casefold()
         if out == word:
@@ -182,17 +189,18 @@ def build_respell(lect: str) -> Tuple[Dict[str, str], dict]:
         "lect": lect,
         "candidates": len(candidates),
         "rows": len(words),
+        "phone_rows": len(phones),
         "bifonia_constant": len(marks),
         "bifonia_rows": marked,
         "rows_to_homograph": homographs,
         "skipped": skipped,
     }
-    return words, stats
+    return words, phones, stats
 
 
 def build_fragment(lect: str) -> Tuple[dict, dict]:
-    words, stats = build_respell(lect)
-    fragment = {"ir_version": 1, "langs": [lect],
+    words, phones, stats = build_respell(lect)
+    fragment = {"ir_version": 1, "langs": [lect], "words": phones,
                 "respell": {"words": words}, "unsupported": UNSUPPORTED}
     return fragment, stats
 

@@ -584,21 +584,30 @@ def respell_foreign(text: str, lect: str, lexicon: Container[str] = ()) -> str:
     return _respell(text, lect, lexicon, lambda old, new: new)
 
 
-def respell_phones(text: str, lect: str, lexicon: Container[str] = ()) -> str:
-    """Like :func:`respell_foreign`, but a word that ends in a consonant letter
-    and whose respelling ends in consonant plus ``e`` becomes a ``<phoneme>``
-    element without the final [ɨ] (Veloso 2005, p. 624: a final [ɨ] after a
-    consonant is epenthesis that speakers can always delete). Respelling the
-    letters instead would break digraphs: "blógue" would become "blógu"."""
-    from tugaphone.lattice_core import engine
+def final_vowel_dropped(word: str, respelling: str, lect: str) -> Optional[str]:
+    """The phones of *respelling* without the final [ɨ], or ``None`` when the
+    rule does not apply: *lect* is not European Portuguese, *word* ends in a
+    vowel letter, or *respelling* does not end in consonant plus ``e``.
 
+    The rule is tugaphone's own choice, matched to the optional final vowel of
+    Infopédia (chip ˈʃip, blog ˈblɔɡ(ə)). Veloso 2005, p. 624, supports it: he
+    describes the final [ɨ] of native words as deletable epenthesis. The phones
+    change, not the letters, because removing the letter breaks digraphs:
+    "blógue" would become "blógu"."""
+    from tugaphone.lattice_core import engine
+    if (not lect.startswith("pt-PT") or word[-1].lower() in _SOURCE_VOWELS
+            or not _RESPELLED_FINAL_E.search(respelling)):
+        return None
+    ipa = engine(lect).transcribe(respelling)
+    return ipa[:-1] if ipa.endswith("ɨ") else None
+
+
+def respell_phones(text: str, lect: str, lexicon: Container[str] = ()) -> str:
+    """Like :func:`respell_foreign`, but a word for which
+    :func:`final_vowel_dropped` gives phones becomes a ``<phoneme>`` element."""
     def render(old: str, new: str) -> str:
-        if old[-1].lower() in _SOURCE_VOWELS or not _RESPELLED_FINAL_E.search(new):
-            return new
-        ipa = engine(lect).transcribe(new)
-        if not ipa.endswith("ɨ"):
-            return new
-        return f'<phoneme ph="{ipa[:-1]}">{new}</phoneme>'
+        ipa = final_vowel_dropped(old, new, lect)
+        return new if ipa is None else f'<phoneme ph="{ipa}">{new}</phoneme>'
 
     return _respell(text, lect, lexicon, render)
 
