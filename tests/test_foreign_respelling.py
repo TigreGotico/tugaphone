@@ -12,27 +12,33 @@ from tugaphone import phonemize
 from tugaphone.codeswitch import _TOKEN, respell_foreign
 from tugaphone.registry import foreign_respell_lang
 
-#: (foreign word, Priberam respelling for pt-PT)
+#: (foreign word, Priberam respelling for pt-PT, whether the word loses the
+#: final [ɨ] of the respelling: its source ends in a consonant letter and the
+#: respelling in consonant plus "e")
 PT_PT_WORDS = [
-    ("download", "daunelôude"),
-    ("scanner", "scânèr"),
-    ("tweet", "tuíte"),
-    ("skate", "squeite"),
-    ("mouse", "máuze"),
-    ("upload", "âpelôude"),
+    ("download", "daunelôude", True),
+    ("scanner", "scânèr", False),
+    ("tweet", "tuíte", True),
+    ("skate", "squeite", False),
+    ("mouse", "máuze", False),
+    ("upload", "âpelôude", True),
 ]
 
 CONTACTS = ["none", "auto", "en", "es", "fr"]
 
 
-@pytest.mark.parametrize("word,spelling", PT_PT_WORDS)
+@pytest.mark.parametrize("word,spelling,drops_final", PT_PT_WORDS)
 @pytest.mark.parametrize("contact", CONTACTS)
-def test_pt_pt_foreign_word_reads_its_respelling(word, spelling, contact):
-    assert phonemize(word, "pt-PT", contact) == phonemize(spelling, "pt-PT")
+def test_pt_pt_foreign_word_reads_its_respelling(word, spelling, drops_final, contact):
+    expected = phonemize(spelling, "pt-PT")
+    if drops_final:
+        assert expected.endswith("ɨ")
+        expected = expected[:-1]
+    assert phonemize(word, "pt-PT", contact) == expected
 
 
 def test_gold_values_are_the_respellings():
-    for word, spelling in PT_PT_WORDS:
+    for word, spelling, _ in PT_PT_WORDS:
         assert aportuguesador.respell(word, "pt-PT") == spelling
 
 
@@ -104,3 +110,20 @@ def test_every_respelling_keeps_the_token_count():
             out = respell_foreign(key, "pt-PT")
             assert len(_TOKEN.findall(out)) == len(_TOKEN.findall(key)), key
             assert not re.search(r"\s", out), key
+
+
+@pytest.mark.parametrize("word,ipa", [
+    ("bit", "ˈbit"),    # respelling "bíte"; Veloso 2005 p. 624: final [ɨ] after a consonant is deletable
+    ("chip", "ˈʃip"),   # Infopédia
+    ("chat", "ˈʃɛt"),   # Priberam vowel kept; Infopédia ˈʃat is a different vowel
+    ("blog", "ˈblɔɡ"),  # respelling "blógue": the digraph stays, only the [ɨ] goes
+    ("site", "ˈsajtɨ"),  # the source ends in a vowel letter: unchanged
+])
+@pytest.mark.parametrize("contact", ["none", "auto"])
+def test_consonant_final_source_loses_the_final_reduced_vowel(word, ipa, contact):
+    assert phonemize(word, "pt-PT", contact) == ipa
+
+
+def test_the_dropped_vowel_keeps_the_neighbours_and_native_words():
+    assert phonemize("o blog novo", "pt-PT") == "u ˈblɔɡ ˈnovu"
+    assert phonemize("o Chip, a casa", "pt-PT") == "u ˈʃip ɐ ˈkazɐ"

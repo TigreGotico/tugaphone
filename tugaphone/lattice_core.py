@@ -40,7 +40,7 @@ from bifonia import add_extra_diacritics
 from desacordo_ortografico import convert as convert_spelling
 from orthography2ipa import G2P, Pipeline, packaged_lexicon
 
-from tugaphone.codeswitch import (respell_foreign, respell_runs, split_runs,
+from tugaphone.codeswitch import (respell_phones, respell_runs, split_runs,
                                   transcribe_contact)
 from tugaphone.registry import (PACKAGED_LEXICON_LECTS, default_contact,
                                 list_dialects, resolve_lect, spelling_norm)
@@ -208,7 +208,7 @@ def phonemize(text: str, lang: str = "pt-PT", contact: str = "none") -> str:
     lect = resolve_lect(lang)
     if contact == "none":
         return engine(lect).transcribe(
-            respell_foreign(text, lect, engine(lect).pipeline.lexicon))
+            respell_phones(text, lect, engine(lect).pipeline.lexicon))
 
     runs = respell_runs(
         split_runs(text, contact, default_side=default_contact(lect), lect=lect), text, lect,

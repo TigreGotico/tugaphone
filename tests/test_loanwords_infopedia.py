@@ -20,12 +20,11 @@ DATA = os.path.join(os.path.dirname(__file__), "data", "loanwords_infopedia.tsv"
 
 #: Words that read by letter rules today.
 LETTER_RULES = frozenset(
-    "email jazz".split()
+    "email".split()
 )
 
-#: aportuguesador respells these, and the respelling reads with a final
-#: reduced vowel that Infopédia does not give.
-RESPELLED = frozenset("chip chat".split())
+#: The Priberam respelling "chéte" has [ɛ]; Infopédia has [a].
+RESPELLED = frozenset(["chat"])
 
 
 def _rows():
@@ -47,7 +46,7 @@ def _param(word, ipa):
     if word in RESPELLED:
         marks = pytest.mark.xfail(
             strict=True, raises=AssertionError,
-            reason="the aportuguesador respelling ends in a final reduced vowel")
+            reason="Priberam respells the vowel [ɛ], Infopédia gives [a]")
     return pytest.param(word, ipa, id=word, marks=marks)
 
 
