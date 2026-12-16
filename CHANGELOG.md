@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.9a1](https://github.com/TigreGotico/tugaphone/tree/4.1.9a1) (2026-12-16)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.8a2...4.1.9a1)
+
+**Merged pull requests:**
+
+- fix: drop the final \[ɨ\] of a respelled loanword that ends in a consonant [\#673](https://github.com/TigreGotico/tugaphone/pull/673) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.1.8a2](https://github.com/TigreGotico/tugaphone/tree/4.1.8a2) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.8a1...4.1.8a2)
@@ -390,17 +398,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.14a2...3.6.15a1)
 
-**Merged pull requests:**
-
-- fix: the epenthesis count reads the vowel from the IPA [\#543](https://github.com/TigreGotico/tugaphone/pull/543) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [3.6.14a2](https://github.com/TigreGotico/tugaphone/tree/3.6.14a2) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.14a1...3.6.14a2)
-
-**Merged pull requests:**
-
-- docs: call machine-made fixtures references, not gold [\#542](https://github.com/TigreGotico/tugaphone/pull/542) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.14a1](https://github.com/TigreGotico/tugaphone/tree/3.6.14a1) (2026-11-30)
 
