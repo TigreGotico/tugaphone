@@ -115,18 +115,18 @@ def test_o_site_esta_em_baixo(ph):
         assert bad not in auto
 
 
-def test_comprei_um_airbag_novo(ph):
-    # The load-bearing case: "airbag" carries no non-Portuguese letter, no
+def test_comprei_um_mainframe_novo(ph):
+    # The load-bearing case: "mainframe" carries no non-Portuguese letter, no
     # English digraph and is not in the hand-picked stopword list, so the
     # orthographic heuristic on its own never flags it — only the lexicon
     # (or the detector's statistical fit, when available) does.
-    assert is_known_loanword("airbag")
-    auto = ph.phonemize_sentence("Comprei um airbag novo.", "pt-PT", contact="auto")
-    none = ph.phonemize_sentence("Comprei um airbag novo.", "pt-PT", contact="none")
+    assert is_known_loanword("mainframe")
+    auto = ph.phonemize_sentence("Comprei um mainframe novo.", "pt-PT", contact="auto")
+    none = ph.phonemize_sentence("Comprei um mainframe novo.", "pt-PT", contact="none")
     assert auto != none
     for bad in ("ɹ", "ɒ", "ʌ", "θ", "h", "ː"):
         assert bad not in auto
-    # "novo" (Portuguese) stays the same on both sides of "airbag".
+    # "novo" (Portuguese) stays the same on both sides of "mainframe".
     assert auto.split()[0] == none.split()[0]        # "comprei"
     assert auto.split()[-1] == none.split()[-1]       # "novo."
 
@@ -142,3 +142,24 @@ def test_packaged_data_file_loads_with_expected_size():
     words = _loanwords()
     assert len(words) > 600
     assert "airbag" in words
+
+
+# ---------------------------------------------------------------------------
+# Dictionary vowels of nativised loans (tugaphone/data/loanword_vowels.json).
+# Priberam DLPO respellings, saved as priberam_<word>.html in the papers
+# library. Priberam gives no variety label; the entries apply to pt-PT.
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("word, expected", [
+    # |ècsabáite|: written <a> is [a], not [ɛ].
+    ("exabyte", "ɛksabajt"),
+    # |cunquáte|: stressed [a].
+    ("kumquat", "kumkwat"),
+    # |glucagóne|: the unstressed <a> is kept as [a].
+    ("glucagon", "ɡlukaɡɔn"),
+    # |passuôrde|: first syllable [a]; -word is [woɾ] with a closed ô.
+    ("password", "paswoɾd"),
+])
+def test_priberam_loan_vowels_pt_pt(word, expected):
+    from tugaphone import phonemize
+    assert phonemize(word, "pt-PT", contact="en") == expected

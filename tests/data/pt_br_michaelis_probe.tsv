@@ -1,0 +1,50 @@
+# Michaelis pt-BR readings that tugaphone does not give.
+# Source: Hugging Face dataset TigreGotico/portuguese-unified-pronunciation-lexicon,
+# file portuguese_pronunciation_lexicon.jsonl,
+# revision 23898e1437dc77e84681bb7ce5580a9b3e2d04ba,
+# sha256 37805247f4fd796b9564f8e434beba67d13bb6029493f7c4eca4d4c693cc31d9.
+# Rows: region pt-BR with a michaelis_url. The ipa_narrow column is verbatim.
+# columns: word<TAB>ipa_narrow<TAB>class<TAB>gold_segment<TAB>wrong_segment
+hora	ˈɔɾɐ	mid-vowel	ɔ	o
+nova	ˈnɔvɐ	mid-vowel	ɔ	o
+festa	ˈfɛstɐ	mid-vowel	ɛ	e
+porta	ˈpɔɾtɐ	mid-vowel	ɔ	o
+escola	esˈkɔlɐ	mid-vowel	ɔ	o
+guerra	ˈɡɛʁɐ	mid-vowel	ɛ	e
+melhor	meˈʎɔɾ	mid-vowel	ɔ	o
+nosso	ˈnɔsu	mid-vowel	ɔ	o
+obra	ˈɔbɾɐ	mid-vowel	ɔ	o
+loja	ˈlɔʒɐ	mid-vowel	ɔ	o
+prova	ˈpɾɔvɐ	mid-vowel	ɔ	o
+volta	ˈvɔwtɐ	mid-vowel	ɔ	o
+roda	ˈʁɔdɐ	mid-vowel	ɔ	o
+nota	ˈnɔtɐ	mid-vowel	ɔ	o
+copo	ˈkɔpu	mid-vowel	ɔ	o
+rosa	ˈʁɔzɐ	mid-vowel	ɔ	o
+resposta	ʁesˈpɔstɐ	mid-vowel	ɔ	o
+senhora	seˈɲɔɾɐ	mid-vowel	ɔ	o
+logo	ˈlɔɡu	mid-vowel	ɔ	o
+certo	ˈsɛɾtu	mid-vowel	ɛ	e
+velho	ˈvɛʎu	mid-vowel	ɛ	e
+pedra	ˈpɛdɾɐ	mid-vowel	ɛ	e
+perna	ˈpɛɾnɐ	mid-vowel	ɛ	e
+ferro	ˈfɛʁu	mid-vowel	ɛ	e
+neve	ˈnɛvi	mid-vowel	ɛ	e
+inverno	ĩˈvɛɾnu	mid-vowel	ɛ	e
+sucesso	suˈsɛsu	mid-vowel	ɛ	e
+projeto	pɾoˈʒɛtu	mid-vowel	ɛ	e
+zero	ˈzɛɾu	mid-vowel	ɛ	e
+amarelo	amaˈɾɛlu	mid-vowel	ɛ	e
+próximo	ˈpɾɔsimu	x	s	ʃ
+máximo	ˈmasimu	x	s	ʃ
+auxílio	awˈsilju	x	s	ʃ
+fixo	ˈfiksu	x	ks	ʃ
+fluxo	ˈfluksu	x	ks	ʃ
+tóxico	ˈtɔksiku	x	ks	ʃ
+sexual	seksuˈaw	x	ks	ʃ
+fixar	fikˈsaɾ	x	ks	ʃ
+prefixo	pɾeˈfiksu	x	ks	ʃ
+sufixo	suˈfiksu	x	ks	ʃ
+léxico	ˈlɛksiku	x	ks	ʃ
+óxido	ˈɔksidu	x	ks	ʃ
+anexar	anekˈsaɾ	x	ks	ʃ

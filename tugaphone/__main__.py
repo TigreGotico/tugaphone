@@ -15,18 +15,12 @@ from __future__ import annotations
 
 import argparse
 import sys
+from pathlib import Path
 from typing import List, Optional
 
 from tugaphone.accent import AccentOverlay, force_accent
 from tugaphone.lattice_core import phonemize
 from tugaphone.registry import list_dialects
-
-
-def _load_overlay(path: Optional[str]) -> Optional[AccentOverlay]:
-    if not path:
-        return None
-    with open(path, "r", encoding="utf-8") as fh:
-        return AccentOverlay.from_json(fh.read())
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -61,9 +55,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.command == "phonemize":
         print(phonemize(args.text, args.lect))
     elif args.command == "force-accent":
+        overlay = (AccentOverlay.from_json(Path(args.overlay).read_text(encoding="utf-8"))
+                   if args.overlay else None)
         print(force_accent(args.text, args.lect, mode=args.mode,
-                           base_lect=args.base,
-                           overlay=_load_overlay(args.overlay)))
+                           base_lect=args.base, overlay=overlay))
     elif args.command == "list":
         for code in list_dialects():
             print(code)

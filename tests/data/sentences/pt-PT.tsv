@@ -41,6 +41,16 @@ pt-PT-plain-39	pt-PT	plain	O tempo é curto.	u ˈtẽpu ˈɛ ˈkuɾtu	upl@23898e
 pt-PT-plain-40	pt-PT	plain	O campo é verde.	u ˈkɐ̃pu ˈɛ ˈveɾdɨ	upl@23898e1 o=I campo=I é=W verde=I	gold
 pt-PT-plain-41	pt-PT	plain	O computador é rápido.	u kõputɐˈdoɾ ˈɛ ˈʁapidu	upl@23898e1 o=I computador=I é=W rápido=W	gold
 pt-PT-plain-42	pt-PT	plain	O jantar foi simples.	u ʒɐ̃ˈtaɾ ˈfoj ˈsĩplɨʃ	upl@23898e1 o=I jantar=I foi=W simples=I	gold
+pt-PT-plain-43	pt-PT	plain	A senhora é alta.	ɐ sɨˈɲoɾɐ ˈɛ ˈaɫtɐ	upl@23898e1 a=CF130 senhora=I é=W alta=I	gold
+pt-PT-plain-44	pt-PT	plain	A parede é alta.	ɐ pɐˈɾedɨ ˈɛ ˈaɫtɐ	upl@23898e1 a=CF130 parede=I é=W alta=I	gold
+pt-PT-plain-45	pt-PT	plain	O cabelo é grande.	u kɐˈbelu ˈɛ ˈɡɾɐ̃dɨ	upl@23898e1 o=I cabelo=I é=W grande=I	gold
+pt-PT-plain-46	pt-PT	plain	A gaveta é pequena.	ɐ ɡɐˈvetɐ ˈɛ pɨˈkenɐ	upl@23898e1 a=CF130 gaveta=I é=W pequena=I	gold
+pt-PT-plain-47	pt-PT	plain	O dedo é grande.	u ˈdedu ˈɛ ˈɡɾɐ̃dɨ	upl@23898e1 o=I dedo=I é=W grande=I	gold
+pt-PT-plain-48	pt-PT	plain	A cabeça é grande.	ɐ kɐˈbesɐ ˈɛ ˈɡɾɐ̃dɨ	upl@23898e1 a=CF130 cabeça=I é=W grande=I	gold
+pt-PT-plain-49	pt-PT	plain	O preço é baixo.	u ˈpɾesu ˈɛ ˈbajʃu	upl@23898e1 o=I preço=I é=W baixo=I	gold
+pt-PT-plain-50	pt-PT	plain	O medo é grande.	u ˈmedu ˈɛ ˈɡɾɐ̃dɨ	upl@23898e1 o=I medo=I é=W grande=I	gold
+pt-PT-plain-51	pt-PT	plain	O golo foi bonito.	u ˈɡolu ˈfoj buˈnitu	upl@23898e1 o=I golo=I foi=W bonito=I	gold
+pt-PT-plain-52	pt-PT	plain	A cebola é branca.	ɐ sɨˈbolɐ ˈɛ ˈbɾɐ̃kɐ	upl@23898e1 a=CF130 cebola=I é=W branca=I	gold
 pt-PT-number-01	pt-PT	number	É a página 25.	ˈɛ ɐ ˈpaʒinɐ ˈvĩtɨ i ˈsĩku	upl@23898e1 é=W a=CF130 página=I vinte=I e=I cinco=I | reading: C&C p.387 (e between tens and units), pp.390-391 (cardinals)	gold
 pt-PT-number-02	pt-PT	number	O quarto 12 é grande.	u ˈkwaɾtu ˈdozɨ ˈɛ ˈɡɾɐ̃dɨ	upl@23898e1 o=I quarto=I doze=I é=W grande=I | reading: C&C pp.390-391 (cardinals)	gold
 pt-PT-number-03	pt-PT	number	A sala 14 é aqui.	ɐ ˈsalɐ kɐˈtoɾzɨ ˈɛ ɐˈki	upl@23898e1 a=CF130 sala=I catorze=W é=W aqui=I | reading: C&C p.387 (catorze is the normal Portuguese form)	gold
