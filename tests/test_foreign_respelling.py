@@ -3,36 +3,48 @@
 Gold is independent: the respelling strings below are the Priberam forms typed
 out, and the expected IPA is the lattice output of that Portuguese spelling.
 """
+import os
 import re
+import sys
 
 import aportuguesador
 import pytest
 
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+
+import benchmark  # noqa: E402
+
 from tugaphone import phonemize
 from tugaphone.codeswitch import _TOKEN, respell_foreign
+from tugaphone.lattice_core import engine
 from tugaphone.registry import foreign_respell_lang
 
-#: (foreign word, Priberam respelling for pt-PT)
+#: (foreign word, Priberam respelling for pt-PT, pt-PT phones). Phones are fixed
+#: literals: the Portuguese lattice reading of the respelling, and for a word
+#: whose source ends in a consonant letter and whose respelling ends in
+#: consonant plus "e" without the final [ɨ] (Infopédia gives no final vowel).
 PT_PT_WORDS = [
-    ("download", "daunelôude"),
-    ("scanner", "scânèr"),
-    ("tweet", "tuíte"),
-    ("skate", "squeite"),
-    ("mouse", "máuze"),
-    ("upload", "âpelôude"),
+    ("download", "daunelôude", "dawnɨˈloud"),
+    ("scanner", "scânèr", "ˈskɐnɛɾ"),
+    ("tweet", "tuíte", "tuˈit"),
+    ("skate", "squeite", "ˈskejtɨ"),
+    ("mouse", "máuze", "ˈmawzɨ"),
+    ("upload", "âpelôude", "ˈɐpɨloud"),
 ]
+
+INFOPEDIA = os.path.join(os.path.dirname(__file__), "data", "loanwords_infopedia.tsv")
 
 CONTACTS = ["none", "auto", "en", "es", "fr"]
 
 
-@pytest.mark.parametrize("word,spelling", PT_PT_WORDS)
+@pytest.mark.parametrize("word,spelling,phones", PT_PT_WORDS)
 @pytest.mark.parametrize("contact", CONTACTS)
-def test_pt_pt_foreign_word_reads_its_respelling(word, spelling, contact):
-    assert phonemize(word, "pt-PT", contact) == phonemize(spelling, "pt-PT")
+def test_pt_pt_foreign_word_reads_its_respelling(word, spelling, phones, contact):
+    assert phonemize(word, "pt-PT", contact) == phones
 
 
 def test_gold_values_are_the_respellings():
-    for word, spelling in PT_PT_WORDS:
+    for word, spelling, _ in PT_PT_WORDS:
         assert aportuguesador.respell(word, "pt-PT") == spelling
 
 
@@ -104,3 +116,39 @@ def test_every_respelling_keeps_the_token_count():
             out = respell_foreign(key, "pt-PT")
             assert len(_TOKEN.findall(out)) == len(_TOKEN.findall(key)), key
             assert not re.search(r"\s", out), key
+
+
+def _gold(word):
+    with open(INFOPEDIA, encoding="utf-8") as f:
+        rows = [line.rstrip("\n").split("\t") for line in f if not line.startswith("#")]
+    gold = next(row[1] for row in rows[1:] if row[0] == word)
+    return [re.sub(r"\(([^)]*)\)", r"\1", gold), re.sub(r"\([^)]*\)", "", gold)]
+
+
+@pytest.mark.parametrize("word", ["chip", "blog", "site"])
+@pytest.mark.parametrize("contact", ["none", "auto"])
+def test_consonant_final_source_matches_infopedia(word, contact):
+    distance, _ = benchmark.score_word(phonemize(word, "pt-PT", contact), _gold(word), word=word)
+    assert distance == 0
+
+
+@pytest.mark.parametrize("word", ["chip", "blog"])
+def test_consonant_final_source_has_no_final_reduced_vowel(word):
+    assert not phonemize(word, "pt-PT").endswith("ɨ")
+
+
+def test_a_vowel_final_source_keeps_its_reduced_vowel():
+    assert aportuguesador.respell("skate", "pt-PT") == "squeite"
+    assert phonemize("skate", "pt-PT").endswith("ɨ")
+
+
+def test_the_dropped_vowel_keeps_the_neighbours():
+    assert phonemize("o blog novo", "pt-PT") == phonemize("o blog novo", "pt-PT", "auto")
+    assert phonemize("o Chip, a casa", "pt-PT").split()[1:3] == phonemize("chip", "pt-PT").split() + ["ɐ"]
+
+
+def test_other_lects_keep_the_final_reduced_vowel():
+    # the rule covers European Portuguese only; the respelling of chip is "chipe"
+    assert aportuguesador.respell("chip", "pt-PT") == "chipe"
+    assert phonemize("chip", "pt-AO") == engine("pt-AO").transcribe("chipe")
+    assert phonemize("chip", "pt-AO").endswith("ɨ")

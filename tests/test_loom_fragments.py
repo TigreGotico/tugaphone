@@ -61,7 +61,7 @@ def test_files_hold_one_fragment_for_each_lect(built):
         fragment = built[lect]
         assert fragment["ir_version"] == 1
         assert fragment["langs"] == [lect]
-        assert set(fragment) == {"ir_version", "langs", "respell", "unsupported"}
+        assert set(fragment) == {"ir_version", "langs", "words", "respell", "unsupported"}
         assert fragment["respell"]["words"]
         assert fragment["unsupported"] == build.UNSUPPORTED
 
@@ -152,7 +152,7 @@ def test_gold_words_parity(built, lect):
 
 @pytest.mark.parametrize("lect", LECTS)
 def test_map_keys_parity(built, lect):
-    keys = sorted(built[lect]["respell"]["words"])
+    keys = sorted(set(built[lect]["respell"]["words"]) | set(built[lect]["words"]))
     bad = _mismatches(lect, built[lect], keys)
     assert len(keys) - len(bad) >= KEY_FLOOR[lect], bad
     # a key that differs ends in a bifonia homograph, whose mark depends on the sentence

@@ -58,7 +58,7 @@ import functools
 import json
 import re
 from pathlib import Path
-from typing import Container, Dict, FrozenSet, List, Optional, Tuple
+from typing import Callable, Container, Dict, FrozenSet, List, Optional, Tuple
 
 from aportuguesador import respell_text
 from linguatag import with_default_region
@@ -546,12 +546,14 @@ def _has_dictionary_reading(word: str, lect: str, lexicon: Container[str]) -> bo
         lect.startswith(k) for k in _loanword_vowels().get(word, ()) if k != "source")
 
 
-def respell_foreign(text: str, lect: str, lexicon: Container[str] = ()) -> str:
-    """Replace each foreign word that aportuguesador respells with its
-    Portuguese-letter pronunciation for *lect*. Case, punctuation, spacing and
-    ``<phoneme>`` elements stay as they are. A word keeps its spelling when the
-    lect's packaged *lexicon* holds it, or when :data:`loanword_vowels.json`
-    holds dictionary vowels for it: both are readings of a dictionary entry."""
+#: A respelling that ends in a consonant letter plus ``e`` (``-que``, ``-gue``
+#: included): the ``e`` reads as a final [ɨ].
+_RESPELLED_FINAL_E = re.compile(r"(?:[^\W\d_aeiouáàâãéêíóôõúüy]|[qg]u)e$", re.IGNORECASE)
+_SOURCE_VOWELS = "aeiouyáàâãéêíóôõúü"
+
+
+def _respell(text: str, lect: str, lexicon: Container[str],
+             render: Callable[[str, str], str]) -> str:
     lang = foreign_respell_lang(lect)
 
     def segment(chunk: str) -> str:
@@ -562,7 +564,7 @@ def respell_foreign(text: str, lect: str, lexicon: Container[str] = ()) -> str:
         words = {w: next(new_words) for w in old_words}
         return _WORD.sub(
             lambda m: m.group() if _has_dictionary_reading(m.group(), lect, lexicon)
-            else words[m.group()],
+            else render(m.group(), words[m.group()]),
             chunk)
 
     out, pos = [], 0
@@ -573,6 +575,43 @@ def respell_foreign(text: str, lect: str, lexicon: Container[str] = ()) -> str:
     return "".join(out)
 
 
+def respell_foreign(text: str, lect: str, lexicon: Container[str] = ()) -> str:
+    """Replace each foreign word that aportuguesador respells with its
+    Portuguese-letter pronunciation for *lect*. Case, punctuation, spacing and
+    ``<phoneme>`` elements stay as they are. A word keeps its spelling when the
+    lect's packaged *lexicon* holds it, or when :data:`loanword_vowels.json`
+    holds dictionary vowels for it: both are readings of a dictionary entry."""
+    return _respell(text, lect, lexicon, lambda old, new: new)
+
+
+def final_vowel_dropped(word: str, respelling: str, lect: str) -> Optional[str]:
+    """The phones of *respelling* without the final [ɨ], or ``None`` when the
+    rule does not apply: *lect* is not European Portuguese, *word* ends in a
+    vowel letter, or *respelling* does not end in consonant plus ``e``.
+
+    The rule is tugaphone's own choice, matched to the optional final vowel of
+    Infopédia (chip ˈʃip, blog ˈblɔɡ(ə)). Veloso 2005, p. 624, supports it: he
+    describes the final [ɨ] of native words as deletable epenthesis. The phones
+    change, not the letters, because removing the letter breaks digraphs:
+    "blógue" would become "blógu"."""
+    from tugaphone.lattice_core import engine
+    if (not lect.startswith("pt-PT") or word[-1].lower() in _SOURCE_VOWELS
+            or not _RESPELLED_FINAL_E.search(respelling)):
+        return None
+    ipa = engine(lect).transcribe(respelling)
+    return ipa[:-1] if ipa.endswith("ɨ") else None
+
+
+def respell_phones(text: str, lect: str, lexicon: Container[str] = ()) -> str:
+    """Like :func:`respell_foreign`, but a word for which
+    :func:`final_vowel_dropped` gives phones becomes a ``<phoneme>`` element."""
+    def render(old: str, new: str) -> str:
+        ipa = final_vowel_dropped(old, new, lect)
+        return new if ipa is None else f'<phoneme ph="{ipa}">{new}</phoneme>'
+
+    return _respell(text, lect, lexicon, render)
+
+
 def respell_runs(runs: List[Tuple[Optional[str], str]], text: str, lect: str,
                  lexicon: Container[str] = ()) -> List[Tuple[Optional[str], str]]:
     """Turn each token of *runs* that has a respelling into a Portuguese token.
@@ -580,7 +619,7 @@ def respell_runs(runs: List[Tuple[Optional[str], str]], text: str, lect: str,
     *runs* is ``split_runs(text, ...)``. The respelling is Portuguese, so the
     token leaves the contact lattice whatever its route.
     """
-    respelled = _TOKEN.findall(respell_foreign(text, lect, lexicon))
+    respelled = _TOKEN.findall(respell_phones(text, lect, lexicon))
     return [(lang, token) if new == token else (None, new)
             for (lang, token), new in zip(runs, respelled, strict=True)]
 

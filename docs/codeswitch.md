@@ -245,6 +245,18 @@ the `pt-BR` respelling, and every other lect reads the `pt-PT` respelling.
 aportuguesador holds `pt-PT` respellings only, so a Brazilian lect has no word
 to respell.
 
+In European Portuguese (`pt-PT` and its sub-regional lects), a word whose source
+spelling ends in a consonant letter and whose respelling ends in a consonant
+plus `e` loses the final [ɨ] of that `e`: `chip` reads `ˈʃip`, not `ˈʃipɨ`, and
+`blog` reads `ˈblɔɡ`. This rule is a choice of tugaphone. It matches the
+optional final vowel of Infopédia (`chip` ˈʃip, `blog` ˈblɔɡ(ə)). Veloso 2005
+(*Revista da Faculdade de Letras do Porto, Línguas e Literaturas* XXII:
+621-632, p. 624) supports it: he describes the final [ɨ] of native words as a
+deletable epenthetic vowel. tugaphone removes the vowel from the phones of the
+word, not the letter from the respelling, because the letter belongs to a
+digraph in `-que` and `-gue`. A source word that ends in a vowel letter, such
+as `site`, keeps its [ɨ]. The other lects, such as `pt-AO`, keep it too.
+
 A word keeps its spelling when the packaged lexicon of the lect holds it, or
 when `tugaphone/data/loanword_vowels.json` holds dictionary vowels for it. Both
 are readings of a dictionary entry. A word that is also a native Portuguese
