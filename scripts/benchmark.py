@@ -165,9 +165,9 @@ _FOLDS_ON = True
 #: vowel /ɯ/ … is often represented as /ə/". The board writes that vowel ⟨ɨ⟩.
 #: European Portuguese has a tap ɾ against a strong ʁ (Cruz-Ferreira 1999, Handbook of
 #: the IPA, pp. 126-127: ˈpiɾɐ pira, ˈʁatu rato).
-#: Infopédia writes the tap as ⟨r⟩: its readings contrast caro ˈkaru with carro
-#: ˈkaʀu, and ⟨r⟩ stands in a tap position in 28,162 of 28,183 words
-#: (TigreGotico/portuguese-unified-pronunciation-lexicon@23898e1, ipa_narrow).
+#: Infopédia writes the tap as ⟨r⟩. Its article vibrante (infopedia.pt/artigos/$vibrante,
+#: Wayback snapshot 20250623071556): "vibrante anterior ápico-dental simples -
+#: [r] (ex: <querido>)".
 _INFOPEDIA = (("ə", "ɨ"), ("r", "ɾ"))
 _OTHER: tuple = ()
 

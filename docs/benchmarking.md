@@ -182,7 +182,7 @@ calls the same phone. Phone PER uses only these folds:
 | written | scored as | source |
 |---|---|---|
 | ⟨ə⟩ | ⟨ɨ⟩ in the Infopédia rows of pt-PT | Cruz-Ferreira (1999), *Handbook of the IPA* p. 127: the vowel "is often represented as /ə/" |
-| ⟨r⟩ | ⟨ɾ⟩ in the Infopédia rows of pt-PT | Infopédia's own readings: caro ˈkaru against carro ˈkaʀu, and ⟨r⟩ in a tap position in 28,162 of 28,183 words (`portuguese-unified-pronunciation-lexicon@23898e1`, `ipa_narrow`) |
+| ⟨r⟩ | ⟨ɾ⟩ in the Infopédia rows of pt-PT | Infopédia's article [*vibrante*](https://web.archive.org/web/20250623071556/https://www.infopedia.pt/artigos/$vibrante) (Wayback snapshot 20250623071556): "vibrante anterior ápico-dental simples - [r] (ex: &lt;querido&gt;)" |
 | ⟨ã⟩ | ⟨ɐ̃⟩ | Cruz-Ferreira (1999: 127) and Barbosa & Albano (2004), JIPA 34(2) p. 229 write the low nasal vowel ⟨ɐ̃⟩ |
 | ⟨tʃ dʒ⟩ | ⟨t͡ʃ d͡ʒ⟩ | the same affricate without its tie bar |
 | ⟨ⁿ ( ) '⟩ | removed | markup for optional segments and ASCII stress |
