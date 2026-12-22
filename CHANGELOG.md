@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.9a2](https://github.com/TigreGotico/tugaphone/tree/4.1.9a2) (2026-12-22)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.9a1...4.1.9a2)
+
+**Merged pull requests:**
+
+- docs\(benchmark\): source the Infopédia r→ɾ fold to Infopédia's article vibrante [\#675](https://github.com/TigreGotico/tugaphone/pull/675) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.1.9a1](https://github.com/TigreGotico/tugaphone/tree/4.1.9a1) (2026-12-16)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.8a2...4.1.9a1)
@@ -392,7 +400,6 @@
 **Merged pull requests:**
 
 - fix: Flores, Corvo and Santa Maria tags are supported pt-PT-x-acores aliases [\#548](https://github.com/TigreGotico/tugaphone/pull/548) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix: the epenthesis drop skips a stress mark [\#547](https://github.com/TigreGotico/tugaphone/pull/547) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.15a1](https://github.com/TigreGotico/tugaphone/tree/3.6.15a1) (2026-11-30)
 
