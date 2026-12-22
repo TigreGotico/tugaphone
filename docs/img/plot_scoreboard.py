@@ -1,4 +1,4 @@
-"""Draw docs/img/scoreboard.svg: rules-only PER and stress accuracy of each dialect with human gold.
+"""Draw docs/img/scoreboard.png: rules-only PER and stress accuracy of each dialect with human gold.
 
 Run from the repo root: python docs/img/plot_scoreboard.py
 """
