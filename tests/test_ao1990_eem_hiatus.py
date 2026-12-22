@@ -7,12 +7,16 @@ names the closed e for every such form, so antedeem (a derivative of deem) reads
 closed [e] like the listed forms; the list is examples.
 """
 import pytest
+from orthography2ipa import get
 
 from tugaphone import phonemize
 
-XFAIL = pytest.mark.xfail(strict=True, raises=AssertionError,
-                          reason="issue 593: unmarked -eem reads open [ɛ], circumflex reads closed [e]. "
-                          "passes from the orthography2ipa #2947 alpha")
+# The orthography2ipa rule PT_EEM_CLOSE closes the vowel. The mark follows the
+# rule and not a version number: the orthography2ipa pull request that adds the
+# rule runs this suite before a release carries it.
+ENGINE_CLOSES_EEM = any(rule.id == "PT_EEM_CLOSE" for rule in get("pt-PT").allophone_rules)
+XFAIL = pytest.mark.xfail(not ENGINE_CLOSES_EEM, strict=True, raises=AssertionError,
+                          reason="issue 593: unmarked -eem reads open [ɛ], circumflex reads closed [e]")
 
 PAIRS = ["deem dêem", "leem lêem", "veem vêem", "creem crêem", "antedeem antedêem"]
 
