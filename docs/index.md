@@ -9,10 +9,7 @@ see: README.md, AGENTS.md
 
 `tugaphone` turns Portuguese text into IPA for each Lusophone dialect.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="img/scoreboard-dark.svg">
-  <img alt="Rules-only phoneme error rate and stress accuracy of pt-PT and pt-BR against human gold. The Scoreboard page lists every value, and the agreement of six more dialects with Portal LUPo machine output." src="img/scoreboard.svg">
-</picture>
+![Rules-only phoneme error rate and stress accuracy of pt-PT and pt-BR against human gold. The Scoreboard page lists every value, and the agreement of six more dialects with Portal LUPo machine output.](img/scoreboard.png)
 
 The [Scoreboard](scoreboard.md) gives every value of this figure.
 
