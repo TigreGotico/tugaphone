@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.10a2](https://github.com/TigreGotico/tugaphone/tree/4.1.10a2) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.10a1...4.1.10a2)
+
+**Merged pull requests:**
+
+- test: accept the rising diphthongs of the European Portuguese rules [\#687](https://github.com/TigreGotico/tugaphone/pull/687) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.1.10a1](https://github.com/TigreGotico/tugaphone/tree/4.1.10a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.9a3...4.1.10a1)
@@ -396,10 +404,6 @@
 ## [3.6.17a2](https://github.com/TigreGotico/tugaphone/tree/3.6.17a2) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.17a1...3.6.17a2)
-
-**Merged pull requests:**
-
-- test: entre outras. 300 reads trezentos with text2spoken 0.0.2a210 [\#554](https://github.com/TigreGotico/tugaphone/pull/554) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.17a1](https://github.com/TigreGotico/tugaphone/tree/3.6.17a1) (2026-11-30)
 
