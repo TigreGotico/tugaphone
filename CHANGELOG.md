@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.10a1](https://github.com/TigreGotico/tugaphone/tree/4.1.10a1) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.9a3...4.1.10a1)
+
+**Merged pull requests:**
+
+- fix: a loanword keeps its Portuguese dictionary reading with contact="auto" [\#685](https://github.com/TigreGotico/tugaphone/pull/685) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.1.9a3](https://github.com/TigreGotico/tugaphone/tree/4.1.9a3) (2026-12-22)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.9a2...4.1.9a3)
@@ -384,10 +392,6 @@
 ## [3.6.18a1](https://github.com/TigreGotico/tugaphone/tree/3.6.18a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.17a2...3.6.18a1)
-
-**Merged pull requests:**
-
-- fix\(benchmark\): drop an inserted \[i\] before a stress mark [\#552](https://github.com/TigreGotico/tugaphone/pull/552) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.17a2](https://github.com/TigreGotico/tugaphone/tree/3.6.17a2) (2026-12-01)
 
