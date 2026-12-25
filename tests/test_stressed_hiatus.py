@@ -35,8 +35,6 @@ def ph():
 
 HIATUS = [
     ("proíbe", "pɾuˈibɨ"),
-    ("juízes", "ʒuˈizɨʃ"),
-    ("atribuído", "ɐtɾibuˈidu"),
     ("saída", "sɐˈidɐ"),
 ]
 
@@ -66,6 +64,17 @@ def test_saude_stress_on_the_accented_u(ph, lect):
     # Portal: sɐ.ˈu.dɨ. Only the stressed syllable is asserted: the lexicon
     # entry drops the final vowel, which is outside this rule.
     assert ph.phonemize_sentence("saúde", lect).startswith("sɐˈu")
+
+
+# Infopédia prints the glide [w] for ⟨u⟩ before a stressed ⟨í⟩ (Mateus &
+# d'Andrade 1998, §1.3: suíno). The other form keeps the two vowels.
+@pytest.mark.parametrize("lect", LECTS)
+@pytest.mark.parametrize("word,vowel,glide", [
+    ("juízes", "ʒuˈizɨʃ", "ˈʒwizɨʃ"),
+    ("atribuído", "ɐtɾibuˈidu", "ɐtɾiˈbwidu"),
+])
+def test_u_before_a_stressed_i_is_a_vowel_or_a_glide(ph, lect, word, vowel, glide):
+    assert ph.phonemize_sentence(word, lect) in {vowel, glide}
 
 
 DIPHTHONGS = [

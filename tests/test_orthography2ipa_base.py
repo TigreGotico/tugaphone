@@ -43,11 +43,14 @@ class TestStressDelegation:
         ("órgão", 0), ("manhã", 1), ("amável", 1),
         # monosyllables
         ("sol", 0), ("pé", 0),
-        # a hiatus after the stress is two syllables (gló·ri·a, his·tó·ri·a)
-        ("glória", 0), ("história", 1),
     ])
     def test_gold_positions(self, word, expected):
         assert stressed_index(word) == expected, phonemize(word, "pt-PT")
+
+    @pytest.mark.parametrize("word,onset", [("glória", "ˈɡl"), ("história", "iʃˈt")])
+    def test_final_ia_does_not_move_the_stress(self, word, onset):
+        # Cunha & Cintra p. 63: gló-ria, or gló-ri-a with a hiatus.
+        assert phonemize(word, "pt-PT") in {onset + "ɔɾjɐ", onset + "ɔɾiɐ"}
 
     @pytest.mark.parametrize("lect,vowel", [("pt-PT", "ɨ"), ("pt-BR", "e")])
     def test_pretonic_e_reduces_in_pt_pt_only(self, lect, vowel):

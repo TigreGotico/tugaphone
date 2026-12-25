@@ -27,7 +27,9 @@ from tugaphone import phonemize
 # A vowel, an optional stress mark, then [i] before [ɲ]: the [i] is a nucleus
 # of its own after another nucleus, so the two are in hiatus. The mark after
 # [i] is the later stress of a verb (embainhar ẽbɐiˈɲaɾ).
-HIATUS_BEFORE_NH = re.compile("[aɐeɛəɨioɔuʊ][\u0303]?[ˈˌ]?i[ˈˌ]?ɲ")
+# A pretonic ⟨o u⟩ can be the glide [w]: Infopédia moinho ˈmwiɲu. Mateus &
+# d'Andrade 1998, §1.3 describe it for a high vowel before a vowel.
+HIATUS_BEFORE_NH = re.compile("[aɐeɛəɨioɔuʊw][\u0303]?[ˈˌ]?i[ˈˌ]?ɲ")
 
 
 def ipa(word):
@@ -66,7 +68,6 @@ def test_controls_keep_their_syllabification(word):
 
 @pytest.mark.parametrize("word,expected", [
     ("rainha", "ʁɐ·ˈi·ɲɐ"),
-    ("moinho", "mu·ˈi·ɲu"),
     ("campainha", "kɐ̃·pɐ·ˈi·ɲɐ"),
     ("bainha", "bɐ·ˈi·ɲɐ"),
     ("ladainha", "lɐ·dɐ·ˈi·ɲɐ"),
@@ -81,5 +82,10 @@ def test_controls_keep_their_syllabification(word):
 def test_european_portuguese_ipa(word, expected):
     """The expected forms carry syllable dots; the output carries none."""
     assert ipa(word) == expected.replace("·", "")
+
+
+def test_moinho_has_a_vowel_or_a_glide():
+    # Infopédia ˈmwiɲu; the other form keeps the two vowels.
+    assert ipa("moinho") in {"muˈiɲu", "ˈmwiɲu"}
 
 
