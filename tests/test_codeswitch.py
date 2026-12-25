@@ -8,6 +8,8 @@ The tests split into three groups:
 * Markov-detector tests, skipped when ``markovonnx`` or the bundled models are
   unavailable.
 """
+import unicodedata
+
 import pytest
 
 from tugaphone import phonemize
@@ -324,6 +326,15 @@ def test_a_final_a_keeps_its_letter(lang):
     reading = transcribe_contact("pizza", "en", lang)
     assert reading in ("pitsɐ", "pizɐ")
     assert transcribe_contact("pizza.", "en", lang) == reading
+
+
+@pytest.mark.parametrize("word", ["cliché", "fiancé", "résumé"])
+def test_a_decomposed_final_accent_stays(word):
+    decomposed = unicodedata.normalize("NFD", word)
+    reading = transcribe_contact(word, "fr", "pt-PT")
+    assert reading.endswith("e")
+    assert transcribe_contact(decomposed, "fr", "pt-PT") == reading
+    assert transcribe_contact(decomposed + ".", "fr", "pt-PT") == reading
 
 
 def test_a_weak_e_before_the_stress_does_not_follow_the_letter():

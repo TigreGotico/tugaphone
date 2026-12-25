@@ -480,7 +480,8 @@ def _override_vowels(word: str, ipa: str, lect: str) -> str:
     return ipa
 
 
-_EDGE_PUNCTUATION = re.compile(r"^[\W_]+|[\W_]+$")
+#: The accent of a decomposed final letter (e + U+0301) is not punctuation.
+_EDGE_PUNCTUATION = re.compile(r"^[\W_]+|(?:(?![\u0300-\u036f])[\W_])+$")
 
 
 def transcribe_contact(word: str, contact: str, lect: str = "pt-PT") -> str:
