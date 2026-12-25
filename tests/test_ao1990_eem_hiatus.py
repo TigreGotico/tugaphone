@@ -10,14 +10,17 @@ import pytest
 
 from tugaphone import phonemize
 
-XFAIL = pytest.mark.xfail(strict=True, raises=AssertionError,
-                          reason="issue 593: unmarked -eem reads open [ɛ], circumflex reads closed [e]. "
-                          "passes from the orthography2ipa #2947 alpha")
 
+def xfail(strict):
+    return pytest.mark.xfail(strict=strict, raises=AssertionError,
+                             reason="issue 593: unmarked -eem reads open [ɛ], circumflex reads closed [e]")
+
+
+# The engine that has TigreGotico/orthography2ipa#3397 reads all but antedeem.
 PAIRS = ["deem dêem", "leem lêem", "veem vêem", "creem crêem", "antedeem antedêem"]
 
 
-@pytest.mark.parametrize("pair", [pytest.param(p, id=p.split()[0], marks=XFAIL) for p in PAIRS])
+@pytest.mark.parametrize("pair", [pytest.param(p, id=p.split()[0], marks=xfail(strict=p.startswith("ante"))) for p in PAIRS])
 def test_same_reading_with_and_without_circumflex(pair):
     bare, marked = pair.split()
     assert phonemize(bare, "pt-PT") == phonemize(marked, "pt-PT")

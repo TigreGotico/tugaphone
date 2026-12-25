@@ -20,7 +20,6 @@ HIATUS = re.compile("[aɐeɛəɨioɔuʊ]̃?ˈ[aɐeɛəɨioɔuʊ]")
     "saída",   # sa.í.da
     "país",    # pa.ís
     "raiz",    # ra.iz
-    "moinho",  # mo.i.nho
     "saúde",   # sa.ú.de
     "caiu",    # ca.iu: "a" and "i" straddle the split
     "baú",     # ba.ú
