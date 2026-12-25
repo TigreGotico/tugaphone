@@ -415,7 +415,7 @@ def _adapt_english(word: str, ipa: str, brazilian: bool) -> str:
     The slots come from the lattice of *word*. When the best lattice path
     differs from *ipa* (a lexicon entry or a rescorer chose another reading),
     there is no alignment: no ``r`` is restored and the pt-BR vowels take the
-    letter-blind reading (/ə/ → /e/). A centring diphthong (``ɛə``) loses its
+    letter-blind reading (/ə/ → /e/), except a final <a>. A centring diphthong (``ɛə``) loses its
     ``ə`` offglide, which is the non-rhotic reflex of the r.
     """
     lower = word.lower()
@@ -428,7 +428,11 @@ def _adapt_english(word: str, ipa: str, brazilian: bool) -> str:
         phones = [p if not p or i == 0 or p != phones[i - 1] else ""
                   for i, p in enumerate(phones)]
         if "".join(phones).replace("ˈ", "").replace("ˌ", "") != bare:
-            return _brazilian_vowels(ipa, "") if brazilian else ipa
+            if not brazilian:
+                return ipa
+            if lower.endswith("a") and ipa.endswith("ə"):
+                return _brazilian_vowels(ipa[:-1], "") + _brazilian_vowels("ə", "a")
+            return _brazilian_vowels(ipa, "")
     phones = _full_vowels_from_lexicon(lower, slots, phones)
     out = []
     for slot, phone in zip(slots, phones):
@@ -437,7 +441,13 @@ def _adapt_english(word: str, ipa: str, brazilian: bool) -> str:
         if ("ɹ" not in phone and phone.rstrip("ː")
                 and any(lower[i] == "r" and _is_coda_r(lower, i) for i in range(start, end))):
             phone = (phone[:-1] if len(phone) > 1 and phone.endswith("ə") else phone) + "ɹ"
-        out.append(_brazilian_vowels(phone, letters) if brazilian else phone)
+        if brazilian:
+            # After the first vowel, a weak [ɪ] spelled <e> follows the letter:
+            # Assis 2007, table p. 143, marketing /ˈmaR.ke.tɪN/. Before the
+            # stress it is [i]: §4.3.5, design.
+            weak_e = phone == "ɪ" and letters == "e" and any(map(_NUCLEUS.search, out))
+            phone = "e" if weak_e else _brazilian_vowels(phone, letters)
+        out.append(phone)
     return "".join(out)
 
 
@@ -470,9 +480,14 @@ def _override_vowels(word: str, ipa: str, lect: str) -> str:
     return ipa
 
 
+#: The accent of a decomposed final letter (e + U+0301) is not punctuation.
+_EDGE_PUNCTUATION = re.compile(r"^[\W_]+|(?:(?![\u0300-\u036f])[\W_])+$")
+
+
 def transcribe_contact(word: str, contact: str, lect: str = "pt-PT") -> str:
     """Transcribe a contact *word* and nativize it onto the Portuguese inventory
-    of *lect*."""
+    of *lect*. Punctuation at the edges of *word* has no effect."""
+    word = _EDGE_PUNCTUATION.sub("", word) or word
     ipa = _contact_engine(contact).transcribe(word)
     brazilian = lect.startswith("pt-BR")
     if contact == "en":
@@ -550,6 +565,13 @@ def _has_dictionary_reading(word: str, lect: str, lexicon: Container[str]) -> bo
 #: included): the ``e`` reads as a final [ɨ].
 _RESPELLED_FINAL_E = re.compile(r"(?:[^\W\d_aeiouáàâãéêíóôõúüy]|[qg]u)e$", re.IGNORECASE)
 _SOURCE_VOWELS = "aeiouyáàâãéêíóôõúü"
+
+
+def has_portuguese_entry(token: str, lexicon: Container[str]) -> bool:
+    """Whether the Portuguese *lexicon* gives the reading of *token*. A word of
+    :data:`loanword_vowels.json` takes the vowels that file cites instead."""
+    word = _strip(token)
+    return word in lexicon and word not in _loanword_vowels()
 
 
 def _respell(text: str, lect: str, lexicon: Container[str],

@@ -40,7 +40,7 @@ from bifonia import add_extra_diacritics
 from desacordo_ortografico import convert as convert_spelling
 from orthography2ipa import G2P, Pipeline, packaged_lexicon
 
-from tugaphone.codeswitch import (respell_phones, respell_runs, split_runs,
+from tugaphone.codeswitch import (has_portuguese_entry, respell_phones, respell_runs, split_runs,
                                   transcribe_contact)
 from tugaphone.registry import (PACKAGED_LEXICON_LECTS, default_contact,
                                 list_dialects, resolve_lect, spelling_norm)
@@ -200,6 +200,8 @@ def phonemize(text: str, lang: str = "pt-PT", contact: str = "none") -> str:
     ``"auto"`` (each contact word is classified among es/fr/en), or ``"es"``,
     ``"fr"`` or ``"en"``. Contact words go through that language's lattice and
     are nativized onto the Portuguese inventory (see :mod:`tugaphone.codeswitch`).
+    In ``"auto"`` a word that the packaged Portuguese lexicon holds keeps its
+    dictionary reading.
     Any other ``contact`` raises ``ValueError``. Returns space-separated IPA per
     word, with ``ˈ`` before each stressed syllable.
     """
@@ -210,9 +212,13 @@ def phonemize(text: str, lang: str = "pt-PT", contact: str = "none") -> str:
         return engine(lect).transcribe(
             respell_phones(text, lect, engine(lect).pipeline.lexicon))
 
+    lexicon = engine(lect).pipeline.lexicon
     runs = respell_runs(
         split_runs(text, contact, default_side=default_contact(lect), lect=lect), text, lect,
-        engine(lect).pipeline.lexicon)
+        lexicon)
+    if contact == "auto":
+        runs = [(None if has_portuguese_entry(token, lexicon) else lang, token)
+                for lang, token in runs]
     out: List[str] = []
     # Contiguous Portuguese tokens are transcribed as one phrase, so the
     # cross-word sandhi between them stays.
