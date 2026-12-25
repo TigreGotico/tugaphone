@@ -369,10 +369,7 @@ _BR_SCHWA = re.compile(r"ə(?!ʊ)")
 
 
 def _brazilian_vowels(phone: str, letters: str) -> str:
-    """Apply the pt-BR /æ/ and /ə/ adaptations to one vowel slot. A weak [ɪ]
-    spelled <e> (ticket) follows the letter as [ə] does."""
-    if letters == "e" and phone == "ɪ":
-        return "e"
+    """Apply the pt-BR /æ/ and /ə/ adaptations to one vowel slot."""
     return _BR_SCHWA.sub("ɐ" if "a" in letters else "e", phone.replace("æ", "ɛ"))
 
 
@@ -444,7 +441,13 @@ def _adapt_english(word: str, ipa: str, brazilian: bool) -> str:
         if ("ɹ" not in phone and phone.rstrip("ː")
                 and any(lower[i] == "r" and _is_coda_r(lower, i) for i in range(start, end))):
             phone = (phone[:-1] if len(phone) > 1 and phone.endswith("ə") else phone) + "ɹ"
-        out.append(_brazilian_vowels(phone, letters) if brazilian else phone)
+        if brazilian:
+            # After the first vowel, a weak [ɪ] spelled <e> follows the letter:
+            # Assis 2007, table p. 143, marketing /ˈmaR.ke.tɪN/. Before the
+            # stress it is [i]: §4.3.5, design.
+            weak_e = phone == "ɪ" and letters == "e" and any(map(_NUCLEUS.search, out))
+            phone = "e" if weak_e else _brazilian_vowels(phone, letters)
+        out.append(phone)
     return "".join(out)
 
 
@@ -477,9 +480,13 @@ def _override_vowels(word: str, ipa: str, lect: str) -> str:
     return ipa
 
 
+_EDGE_PUNCTUATION = re.compile(r"^[\W_]+|[\W_]+$")
+
+
 def transcribe_contact(word: str, contact: str, lect: str = "pt-PT") -> str:
     """Transcribe a contact *word* and nativize it onto the Portuguese inventory
-    of *lect*."""
+    of *lect*. Punctuation at the edges of *word* has no effect."""
+    word = _EDGE_PUNCTUATION.sub("", word) or word
     ipa = _contact_engine(contact).transcribe(word)
     brazilian = lect.startswith("pt-BR")
     if contact == "en":

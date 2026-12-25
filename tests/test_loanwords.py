@@ -148,3 +148,9 @@ def test_packaged_data_file_loads_with_expected_size():
 def test_priberam_loan_vowels_pt_pt(word, expected):
     from tugaphone import phonemize
     assert phonemize(word, "pt-PT", contact="en") == expected
+
+
+@pytest.mark.parametrize("token", ["password", "password.", "Password,"])
+def test_the_cited_vowels_beat_the_packaged_lexicon(token):
+    from tugaphone import phonemize
+    assert phonemize(token, "pt-PT", contact="auto") == "paswoɾd"

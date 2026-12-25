@@ -321,7 +321,15 @@ def test_european_english_vowels_unchanged(word, expected):
 # another schwa. The consonant is the [ts] or [z] of the installed English spec.
 @pytest.mark.parametrize("lang", ["pt-PT", "pt-BR"])
 def test_a_final_a_keeps_its_letter(lang):
-    assert transcribe_contact("pizza", "en", lang) in ("pitsɐ", "pizɐ")
+    reading = transcribe_contact("pizza", "en", lang)
+    assert reading in ("pitsɐ", "pizɐ")
+    assert transcribe_contact("pizza.", "en", lang) == reading
+
+
+def test_a_weak_e_before_the_stress_does_not_follow_the_letter():
+    # Assis 2007 §4.3.5 lists design among the words with /ɪ/ → /i/. An older
+    # English spec reads its first vowel as [ɛ].
+    assert transcribe_contact("design", "en", "pt-BR")[:2] in ("di", "dɛ")
 
 
 # The second part of a compound or clipping keeps its full vowel. Assis 2007
