@@ -167,10 +167,10 @@ def test_contact_none_reproduces_engine_only(ph):
 
 
 def test_br_tech_register_switches(ph):
-    # The English loans come out different under auto than under none, and the
-    # Portuguese function words (o, do) are untouched either way.
-    auto = ph.phonemize_sentence("fiz o download do app", "pt-BR", contact="auto")
-    none = ph.phonemize_sentence("fiz o download do app", "pt-BR", contact="none")
+    # A loan with no Portuguese entry comes out different under auto than under
+    # none, and the Portuguese function words (o, do) are untouched either way.
+    auto = ph.phonemize_sentence("fiz o benchmark do mainframe", "pt-BR", contact="auto")
+    none = ph.phonemize_sentence("fiz o benchmark do mainframe", "pt-BR", contact="none")
     assert auto != none
     assert "θ" not in auto and "ð" not in auto      # nothing English-only leaks
 
@@ -300,11 +300,9 @@ def test_a_double_r_before_a_vowel_is_an_onset():
 # Assis (2007), p.189 §4.3.2: /æ/ is replaced "pelo som semelhante /ɛ/" (jazz);
 # p.192 §4.3.6: /ə/ "é substituído pelo som /e/ pelos falantes de PB"
 # (thriller, laser), and read /a/ "por influência da letra <a>" (megabytes).
-# Gold pt-BR-contact-16 gives pizza ˈpitsɐ.
 @pytest.mark.parametrize("word,expected", [
     ("jazz", "dʒɛz"),
     ("freezer", "fɾizeɾ"),
-    ("pizza", "pizɐ"),
     ("phone", "fown"),
 ])
 def test_brazilian_english_vowels(word, expected):
@@ -314,10 +312,16 @@ def test_brazilian_english_vowels(word, expected):
 @pytest.mark.parametrize("word,expected", [
     ("jazz", "dʒaz"),
     ("freezer", "fɾizɐɾ"),
-    ("pizza", "pizɐ"),
 ])
 def test_european_english_vowels_unchanged(word, expected):
     assert transcribe_contact(word, "en", "pt-PT") == expected
+
+
+# Gold pt-BR-contact-16 gives pizza ˈpitsɐ: the final <a> is [ɐ], not the [e] of
+# another schwa. The consonant is the [ts] or [z] of the installed English spec.
+@pytest.mark.parametrize("lang", ["pt-PT", "pt-BR"])
+def test_a_final_a_keeps_its_letter(lang):
+    assert transcribe_contact("pizza", "en", lang) in ("pitsɐ", "pizɐ")
 
 
 # The second part of a compound or clipping keeps its full vowel. Assis 2007

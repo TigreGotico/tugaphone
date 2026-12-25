@@ -86,33 +86,18 @@ def test_portuguese_sentence_with_english_spelled_words_unchanged(ph, classifier
 # Mixed Portuguese/loanword sentences.
 # ---------------------------------------------------------------------------
 
-def test_estou_online(ph):
-    # "online" is in the pre-existing stopword list too, so this already
-    # worked before the lexicon; kept here as the baseline mixed-sentence
-    # case the others are compared against.
-    auto = ph.phonemize_sentence("Estou online.", "pt-PT", contact="auto")
-    none = ph.phonemize_sentence("Estou online.", "pt-PT", contact="none")
-    assert auto != none
-    # "estou" stays Portuguese-transcribed: it reads as it reads alone.
-    assert auto.startswith(ph.phonemize_sentence("Estou", "pt-PT", contact="none"))
-    for bad in ("ɹ", "ɒ", "ʌ", "θ", "h", "ː"):
-        assert bad not in auto
-
-
-def test_instalei_o_software_ontem(ph):
-    auto = ph.phonemize_sentence("Instalei o software ontem.", "pt-PT", contact="auto")
-    none = ph.phonemize_sentence("Instalei o software ontem.", "pt-PT", contact="none")
-    assert auto != none
-    for bad in ("ɹ", "ɒ", "ʌ", "θ", "h", "ː"):
-        assert bad not in auto
-
-
-def test_o_site_esta_em_baixo(ph):
-    auto = ph.phonemize_sentence("O site está em baixo.", "pt-PT", contact="auto")
-    none = ph.phonemize_sentence("O site está em baixo.", "pt-PT", contact="none")
-    assert auto != none
-    for bad in ("ɹ", "ɒ", "ʌ", "θ", "h", "ː"):
-        assert bad not in auto
+# The packaged lexicon gives the Portuguese reading of these loans, so auto and
+# none read them alike.
+@pytest.mark.parametrize("sentence, word, reading", [
+    ("Estou online.", "online", "ɔnˈlajn"),
+    ("Instalei o software ontem.", "software", "sɔfˈtwɛɾ"),
+    ("O site está em baixo.", "site", "ˈsajt"),
+])
+def test_a_loan_with_a_portuguese_entry_keeps_its_reading(ph, sentence, word, reading):
+    auto = ph.phonemize_sentence(sentence, "pt-PT", contact="auto")
+    assert ph.phonemize_sentence(word, "pt-PT", contact="auto") == reading
+    assert reading in auto.split()
+    assert auto == ph.phonemize_sentence(sentence, "pt-PT", contact="none")
 
 
 def test_comprei_um_mainframe_novo(ph):

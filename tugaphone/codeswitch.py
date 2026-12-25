@@ -369,7 +369,10 @@ _BR_SCHWA = re.compile(r"ə(?!ʊ)")
 
 
 def _brazilian_vowels(phone: str, letters: str) -> str:
-    """Apply the pt-BR /æ/ and /ə/ adaptations to one vowel slot."""
+    """Apply the pt-BR /æ/ and /ə/ adaptations to one vowel slot. A weak [ɪ]
+    spelled <e> (ticket) follows the letter as [ə] does."""
+    if letters == "e" and phone == "ɪ":
+        return "e"
     return _BR_SCHWA.sub("ɐ" if "a" in letters else "e", phone.replace("æ", "ɛ"))
 
 
@@ -415,7 +418,7 @@ def _adapt_english(word: str, ipa: str, brazilian: bool) -> str:
     The slots come from the lattice of *word*. When the best lattice path
     differs from *ipa* (a lexicon entry or a rescorer chose another reading),
     there is no alignment: no ``r`` is restored and the pt-BR vowels take the
-    letter-blind reading (/ə/ → /e/). A centring diphthong (``ɛə``) loses its
+    letter-blind reading (/ə/ → /e/), except a final <a>. A centring diphthong (``ɛə``) loses its
     ``ə`` offglide, which is the non-rhotic reflex of the r.
     """
     lower = word.lower()
@@ -428,7 +431,11 @@ def _adapt_english(word: str, ipa: str, brazilian: bool) -> str:
         phones = [p if not p or i == 0 or p != phones[i - 1] else ""
                   for i, p in enumerate(phones)]
         if "".join(phones).replace("ˈ", "").replace("ˌ", "") != bare:
-            return _brazilian_vowels(ipa, "") if brazilian else ipa
+            if not brazilian:
+                return ipa
+            if lower.endswith("a") and ipa.endswith("ə"):
+                return _brazilian_vowels(ipa[:-1], "") + _brazilian_vowels("ə", "a")
+            return _brazilian_vowels(ipa, "")
     phones = _full_vowels_from_lexicon(lower, slots, phones)
     out = []
     for slot, phone in zip(slots, phones):
@@ -550,6 +557,13 @@ def _has_dictionary_reading(word: str, lect: str, lexicon: Container[str]) -> bo
 #: included): the ``e`` reads as a final [ɨ].
 _RESPELLED_FINAL_E = re.compile(r"(?:[^\W\d_aeiouáàâãéêíóôõúüy]|[qg]u)e$", re.IGNORECASE)
 _SOURCE_VOWELS = "aeiouyáàâãéêíóôõúü"
+
+
+def has_portuguese_entry(token: str, lexicon: Container[str]) -> bool:
+    """Whether the Portuguese *lexicon* gives the reading of *token*. A word of
+    :data:`loanword_vowels.json` takes the vowels that file cites instead."""
+    word = _strip(token)
+    return word in lexicon and word not in _loanword_vowels()
 
 
 def _respell(text: str, lect: str, lexicon: Container[str],

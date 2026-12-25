@@ -38,9 +38,9 @@ ph = TugaPhonemizer()
 ph.phonemize_sentence("fiz o download do app", "pt-BR")
 # 'ˈfiz u dawnˈlowd͡ʒi du ˈɛpi'
 
-# English words routed to the English lattice
-ph.phonemize_sentence("fiz o download do app", "pt-BR", contact="auto")
-# 'ˈfiz u dawnlowd du ɛp'
+# English words with no Portuguese entry, routed to the English lattice
+ph.phonemize_sentence("Comprei um mainframe novo.", "pt-PT", contact="auto")
+# 'kõˈpɾej ˈũ mejnfɾejm ˈnovu'
 
 # Spanish words in pt-UY
 ph.phonemize_sentence("fui ao ayuntamiento", "pt-UY", contact="auto")
@@ -259,7 +259,9 @@ as `site`, keeps its [ɨ]. The other lects, such as `pt-AO`, keep it too.
 
 A word keeps its spelling when the packaged lexicon of the lect holds it, or
 when `tugaphone/data/loanword_vowels.json` holds dictionary vowels for it. Both
-are readings of a dictionary entry. A word that is also a native Portuguese
+are readings of a dictionary entry. With `contact="auto"`, a word of the
+packaged lexicon also takes that reading instead of an English one: `software`
+reads [sɔfˈtwɛɾ] in `pt-PT`. `contact="en"` forces the English reading. A word that is also a native Portuguese
 word, such as `mister`, is unchanged.
 
 ## The curated loanword lexicon
