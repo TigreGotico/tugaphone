@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.10a3](https://github.com/TigreGotico/tugaphone/tree/4.1.10a3) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.10a2...4.1.10a3)
+
+**Merged pull requests:**
+
+- test: accept the Portuguese vowels of the next orthography2ipa [\#689](https://github.com/TigreGotico/tugaphone/pull/689) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.1.10a2](https://github.com/TigreGotico/tugaphone/tree/4.1.10a2) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.10a1...4.1.10a2)
@@ -384,10 +392,6 @@
 ## [3.6.19a1](https://github.com/TigreGotico/tugaphone/tree/3.6.19a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.18a2...3.6.19a1)
-
-**Merged pull requests:**
-
-- fix\(benchmark\): regenerate stale results and fail CI when they drift [\#556](https://github.com/TigreGotico/tugaphone/pull/556) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.18a2](https://github.com/TigreGotico/tugaphone/tree/3.6.18a2) (2026-12-01)
 
