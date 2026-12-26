@@ -244,7 +244,7 @@ the committed file.
 import tugaphone
 
 print(len(tugaphone.inventory("pt-PT")), len(tugaphone.phones("pt-PT")), len(tugaphone.marks("pt-PT")))
-# 53 50 3
+# 54 50 4
 print(len(tugaphone.inventory("pt-BR")), len(tugaphone.phones("pt-BR")), len(tugaphone.marks("pt-BR")))
 # 54 50 4
 print(sorted(tugaphone.marks("pt-BR")))
