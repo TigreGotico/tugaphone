@@ -1,0 +1,88 @@
+{
+  "tugaphone": "4.1.7a5",
+  "versions": {
+    "tugaphone": "4.1.7a5",
+    "orthography2ipa": "9.1.14a6",
+    "tugalex": "3.10.2a3",
+    "silabificador": "3.0.0a2",
+    "bifonia": "1.2.0a3",
+    "desacordo-ortografico": "1.0.0a1"
+  },
+  "harness": "3aca7f8880383ea43db09d396645d4b80aabf94a",
+  "gold": {
+    "pt-AO": "TigreGotico/portuguese-unified-pronunciation-lexicon@23898e1437dc77e84681bb7ce5580a9b3e2d04ba#sha256=0b4d5e86a94762fc9037f6b415f9100647acd5de2fefa3b47f57086233cc2027",
+    "pt-BR": "TigreGotico/portuguese-unified-pronunciation-lexicon@23898e1437dc77e84681bb7ce5580a9b3e2d04ba#sha256=0b4d5e86a94762fc9037f6b415f9100647acd5de2fefa3b47f57086233cc2027",
+    "pt-BR-x-riodejaneiro": "TigreGotico/portuguese-unified-pronunciation-lexicon@23898e1437dc77e84681bb7ce5580a9b3e2d04ba#sha256=0b4d5e86a94762fc9037f6b415f9100647acd5de2fefa3b47f57086233cc2027",
+    "pt-BR-x-saopaulo": "TigreGotico/portuguese-unified-pronunciation-lexicon@23898e1437dc77e84681bb7ce5580a9b3e2d04ba#sha256=0b4d5e86a94762fc9037f6b415f9100647acd5de2fefa3b47f57086233cc2027",
+    "pt-MZ-x-maputo": "TigreGotico/portuguese-unified-pronunciation-lexicon@23898e1437dc77e84681bb7ce5580a9b3e2d04ba#sha256=0b4d5e86a94762fc9037f6b415f9100647acd5de2fefa3b47f57086233cc2027",
+    "pt-PT": "TigreGotico/portuguese-unified-pronunciation-lexicon@23898e1437dc77e84681bb7ce5580a9b3e2d04ba#sha256=0b4d5e86a94762fc9037f6b415f9100647acd5de2fefa3b47f57086233cc2027",
+    "pt-PT-x-lisboa": "TigreGotico/portuguese-unified-pronunciation-lexicon@23898e1437dc77e84681bb7ce5580a9b3e2d04ba#sha256=0b4d5e86a94762fc9037f6b415f9100647acd5de2fefa3b47f57086233cc2027",
+    "pt-TL-x-dili": "TigreGotico/portuguese-unified-pronunciation-lexicon@23898e1437dc77e84681bb7ce5580a9b3e2d04ba#sha256=0b4d5e86a94762fc9037f6b415f9100647acd5de2fefa3b47f57086233cc2027"
+  },
+  "rows": [
+    {
+      "lect": "pt-AO",
+      "set": "pt-AO",
+      "reference_kind": "portal_lupo",
+      "n": 1000,
+      "per_strict": 0.2369,
+      "per_accepted": null
+    },
+    {
+      "lect": "pt-BR",
+      "set": "pt-BR",
+      "reference_kind": "human",
+      "n": 993,
+      "per_strict": 0.0924,
+      "per_accepted": 0.0488
+    },
+    {
+      "lect": "pt-BR-x-rio-janeiro",
+      "set": "pt-BR-x-riodejaneiro",
+      "reference_kind": "portal_lupo",
+      "n": 1000,
+      "per_strict": 0.1704,
+      "per_accepted": 0.13
+    },
+    {
+      "lect": "pt-BR-x-sao-paulo",
+      "set": "pt-BR-x-saopaulo",
+      "reference_kind": "portal_lupo",
+      "n": 1000,
+      "per_strict": 0.1626,
+      "per_accepted": 0.1069
+    },
+    {
+      "lect": "pt-MZ",
+      "set": "pt-MZ-x-maputo",
+      "reference_kind": "portal_lupo",
+      "n": 1000,
+      "per_strict": 0.1353,
+      "per_accepted": null
+    },
+    {
+      "lect": "pt-PT",
+      "set": "pt-PT",
+      "reference_kind": "human",
+      "n": 1000,
+      "per_strict": 0.0656,
+      "per_accepted": 0.0437
+    },
+    {
+      "lect": "pt-PT-x-lisbon",
+      "set": "pt-PT-x-lisboa",
+      "reference_kind": "portal_lupo",
+      "n": 1000,
+      "per_strict": 0.0612,
+      "per_accepted": 0.0367
+    },
+    {
+      "lect": "pt-TL",
+      "set": "pt-TL-x-dili",
+      "reference_kind": "portal_lupo",
+      "n": 1000,
+      "per_strict": 0.3617,
+      "per_accepted": null
+    }
+  ]
+}

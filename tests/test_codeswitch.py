@@ -8,7 +8,11 @@ The tests split into three groups:
 * Markov-detector tests, skipped when ``markovonnx`` or the bundled models are
   unavailable.
 """
+import unicodedata
+
 import pytest
+
+from tugaphone import phonemize
 
 from tugaphone import TugaPhonemizer
 from tugaphone.codeswitch import (
@@ -63,6 +67,14 @@ def test_contact_language_classification():
 # ---------------------------------------------------------------------------
 # Nativization projection tables.
 # ---------------------------------------------------------------------------
+
+def test_portuguese_diacritic_blocks_english_side():
+    # "karaokê": the k flags it, but English spelling has no ê.
+    assert contact_language("karaokê") == "pt"
+    # A Romance contact side still keeps its accented words.
+    assert contact_language("kárate", default_side="es") == "es"
+    assert contact_language("karaoke") == "en"
+
 
 def test_english_projection_keeps_native_pt_phones():
     # /v z ʃ ʒ w j dʒ tʃ/ are Portuguese phones and must survive unremapped.
@@ -157,10 +169,10 @@ def test_contact_none_reproduces_engine_only(ph):
 
 
 def test_br_tech_register_switches(ph):
-    # The English loans come out different under auto than under none, and the
-    # Portuguese function words (o, do) are untouched either way.
-    auto = ph.phonemize_sentence("fiz o download do app", "pt-BR", contact="auto")
-    none = ph.phonemize_sentence("fiz o download do app", "pt-BR", contact="none")
+    # A loan with no Portuguese entry comes out different under auto than under
+    # none, and the Portuguese function words (o, do) are untouched either way.
+    auto = ph.phonemize_sentence("fiz o benchmark do mainframe", "pt-BR", contact="auto")
+    none = ph.phonemize_sentence("fiz o benchmark do mainframe", "pt-BR", contact="none")
     assert auto != none
     assert "θ" not in auto and "ð" not in auto      # nothing English-only leaks
 
@@ -226,3 +238,135 @@ def test_detector_threshold_monotonicity(detector):
 def test_detector_empty_token_is_portuguese(detector):
     assert detector.detect("...")[0] == "pt"
     assert detector.detect("")[0] == "pt"
+
+
+# Assis (2007), Adaptações fonológicas de estrangeirismos do inglês no PB,
+# MA dissertation, UNESP. pt-BR data only; page numbers are PDF pages.
+
+
+@pytest.mark.parametrize("word", [
+    "rock", "ranking",
+])
+def test_an_english_onset_r_takes_the_native_strong_r(word):
+    strong_r = phonemize("rato", "pt-BR").lstrip("ˈ")[0]
+    assert phonemize(word, "pt-BR", contact="en").lstrip("ˈ")[0] == strong_r
+
+
+def test_a_final_english_theta_reads_as_f():
+    assert phonemize("bluetooth", "pt-BR", contact="en").endswith(("f", "fi"))
+
+
+@pytest.mark.parametrize("lect", ["pt-BR-x-rj", "pt-BR-x-sp", "pt-BR-x-caipira"])
+def test_the_onset_r_follows_each_lect(lect):
+    strong_r = phonemize("rato", lect).lstrip("ˈ")[0]
+    assert phonemize("rock", lect, contact="en").lstrip("ˈ")[0] == strong_r
+
+
+def test_a_medial_theta_and_a_cluster_r_keep_their_mapping():
+    # Assis (2007: 79): thriller takes /t/; trekking keeps the tap in its cluster.
+    assert phonemize("thriller", "pt-BR", contact="en").lstrip("ˈ").startswith("tɾ")
+    assert "tɾ" in phonemize("trekking", "pt-BR", contact="en")
+
+
+def test_pt_pt_keeps_the_tap_and_the_stop():
+    # The source has no European data. "rock" has a respelling, so "reset" and "growth" test the English onset and final th.
+    assert phonemize("reset", "pt-PT", contact="en").lstrip("ˈ")[0] == "ɾ"
+    assert phonemize("growth", "pt-PT", contact="en").endswith("t")
+
+
+# Assis (2007: 194): "verificou-se a influência da forma ortográfica da palavra
+# original inglesa como fator direcionador da sua pronúncia no contexto de PB".
+# The forms below take the written coda r: Assis (2007: 143) marketing
+# /ˈmaR.ke.tɪN/ and internet /iN.teR.ˈne.ti/; the gold rows pt-PT-contact-03,
+# -04 and -25 give sɔˈftwɛɾ, aɾˈdwɛɾ and ˈswɛtɐɾ.
+@pytest.mark.parametrize("lect", ["pt-PT", "pt-BR"])
+@pytest.mark.parametrize("word,fragment", [
+    ("software", "sɔftwɛɾ"),
+    ("hardware", "aɾdwɛɾ"),
+    ("marketing", "maɾk"),
+    ("internet", "ɾn"),
+])
+def test_an_english_loan_keeps_its_written_coda_r(lect, word, fragment):
+    assert fragment in transcribe_contact(word, "en", lect)
+
+
+@pytest.mark.parametrize("lect,fragment", [("pt-PT", "tɐɾ"), ("pt-BR", "teɾ")])
+def test_sweater_keeps_its_coda_r(lect, fragment):
+    assert fragment in transcribe_contact("sweater", "en", lect)
+
+
+def test_a_double_r_before_a_vowel_is_an_onset():
+    assert transcribe_contact("barrel", "en", "pt-PT") == "baɾɐl"
+
+
+# Assis (2007), p.189 §4.3.2: /æ/ is replaced "pelo som semelhante /ɛ/" (jazz);
+# p.192 §4.3.6: /ə/ "é substituído pelo som /e/ pelos falantes de PB"
+# (thriller, laser), and read /a/ "por influência da letra <a>" (megabytes).
+@pytest.mark.parametrize("word,expected", [
+    ("jazz", "dʒɛz"),
+    ("freezer", "fɾizeɾ"),
+    ("phone", "fown"),
+])
+def test_brazilian_english_vowels(word, expected):
+    assert transcribe_contact(word, "en", "pt-BR") == expected
+
+
+@pytest.mark.parametrize("word,expected", [
+    ("jazz", "dʒaz"),
+    ("freezer", "fɾizɐɾ"),
+])
+def test_european_english_vowels_unchanged(word, expected):
+    assert transcribe_contact(word, "en", "pt-PT") == expected
+
+
+# Gold pt-BR-contact-16 gives pizza ˈpitsɐ: the final <a> is [ɐ], not the [e] of
+# another schwa. The consonant is the [ts] or [z] of the installed English spec.
+@pytest.mark.parametrize("lang", ["pt-PT", "pt-BR"])
+def test_a_final_a_keeps_its_letter(lang):
+    reading = transcribe_contact("pizza", "en", lang)
+    assert reading in ("pitsɐ", "pizɐ")
+    assert transcribe_contact("pizza.", "en", lang) == reading
+
+
+@pytest.mark.parametrize("word", ["cliché", "fiancé", "résumé"])
+def test_a_decomposed_final_accent_stays(word):
+    decomposed = unicodedata.normalize("NFD", word)
+    reading = transcribe_contact(word, "fr", "pt-PT")
+    assert reading.endswith("e")
+    assert transcribe_contact(decomposed, "fr", "pt-PT") == reading
+    assert transcribe_contact(decomposed + ".", "fr", "pt-PT") == reading
+
+
+def test_a_weak_e_before_the_stress_does_not_follow_the_letter():
+    # Assis 2007 §4.3.5 lists design among the words with /ɪ/ → /i/. An older
+    # English spec reads its first vowel as [ɛ].
+    assert transcribe_contact("design", "en", "pt-BR")[:2] in ("di", "dɛ")
+
+
+# The second part of a compound or clipping keeps its full vowel. Assis 2007
+# p.192 §4.3.7: /ʌ/ "costuma ser adaptado para /a/"; p.188 §4.3.1: /ɑ/,
+# "grafado por <o>, é substituído pelo som /ɔ/"; p.189 §4.3.2: /æ/ → /ɛ/ in PB.
+@pytest.mark.parametrize("word, lang, expected", [
+    ("backup", "pt-BR", "bɛkap"),
+    ("laptop", "pt-BR", "lɛptɔp"),
+    ("startup", "pt-BR", "staɾtap"),
+    ("laptop", "pt-PT", "laptɔp"),
+    # <e> keeps the spelling reading: Assis 2007 p.192 §4.3.6, /ə/ → /e/.
+    ("ticket", "pt-BR", "tiket"),
+])
+def test_compound_part_keeps_full_vowel(word, lang, expected):
+    assert phonemize(word, lang, contact="en") == expected
+
+
+# A word with a respelling leaves the contact lattice.
+@pytest.mark.parametrize("word, expected", [
+    ("desktop", "dɛskiˈtɔpi"),  # en.wiktionary, Brazil /ˌdɛs.kiˈtɔ.pi/
+    ("pickup", "piˈkapi"),      # en.wiktionary 'pick-up', Brazil /piˈka.pi/
+    ("closet", "ˈklozet͡ʃi"),   # en.wiktionary, Brazil /ˈklo.ze.t͡ʃi/
+])
+def test_a_respelled_word_reads_the_same_with_and_without_contact(word, expected):
+    assert phonemize(word, "pt-BR", contact="en") == phonemize(word, "pt-BR") == expected
+
+
+def test_smartphone_second_part_not_reduced():
+    assert phonemize("smartphone", "pt-BR", contact="en") == "smaɾtfown"
