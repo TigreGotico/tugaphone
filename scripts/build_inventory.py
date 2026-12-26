@@ -5,7 +5,9 @@ For each lect of ``tugaphone.list_dialects()``, the set is the code points of
 ``tugaphone.pipeline(lect)``, plus the stress marks and the word space that
 the engine writes. The engine output is NFC, so the set also holds the one
 code point that NFC makes of a base and a combining mark of the set (y and the
-tilde give U+1EF9). ``--check`` compares the result with the committed file.
+tilde give U+1EF9). ``--check`` fails when a lect emits a code point that the
+committed file does not list. A listed code point that the installed
+orthography2ipa does not emit is no failure: the file also covers its next version.
 """
 import argparse
 import json
@@ -43,16 +45,20 @@ def build() -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true",
-                        help="exit 1 if the committed file differs from the build")
+                        help="exit 1 if a lect emits a code point that the committed file lacks")
     args = parser.parse_args()
     warnings.simplefilter("ignore")
-    text = json.dumps(build(), ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+    data = build()
     if args.check:
-        if OUT.read_text(encoding="utf-8") != text:
-            print(f"{OUT} is stale: run scripts/build_inventory.py", file=sys.stderr)
+        committed = json.loads(OUT.read_text(encoding="utf-8"))
+        missing = {f"{lect} {kind}": sorted(set(points) - set(committed.get(lect, {}).get(kind, ())))
+                   for lect, kinds in data.items() for kind, points in kinds.items()}
+        missing = {where: points for where, points in missing.items() if points}
+        if missing:
+            print(f"{OUT} lacks {missing}: run scripts/build_inventory.py", file=sys.stderr)
             return 1
         return 0
-    OUT.write_text(text, encoding="utf-8")
+    OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     return 0
 
 

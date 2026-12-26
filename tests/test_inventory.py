@@ -71,7 +71,7 @@ def test_unknown_lect_falls_back_like_phonemize():
         assert tugaphone.inventory("xx-YY") == tugaphone.inventory("pt-PT")
 
 
-def test_committed_json_matches_build():
+def test_committed_json_lists_each_emitted_code_point():
     env = dict(os.environ, PYTHONPATH=str(ROOT))
     run = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_inventory.py"), "--check"],
                          cwd=ROOT, env=env, capture_output=True, text=True)

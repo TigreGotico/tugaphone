@@ -74,7 +74,6 @@ def test_controls_keep_their_syllabification(word):
     ("tainha", "tɐ·ˈi·ɲɐ"),
     ("cozinha", "ku·ˈzi·ɲɐ"),
     ("vizinha", "vi·ˈzi·ɲɐ"),
-    ("sozinho", "su·ˈzi·ɲu"),
     ("farinha", "fɐ·ˈɾi·ɲɐ"),
     ("raia", "ˈʁaj·ɐ"),  # Infopédia ˈʀajɐ, with [a] (praia ˈprajɐ)
     ("moita", "ˈmoj·tɐ"),
@@ -82,6 +81,11 @@ def test_controls_keep_their_syllabification(word):
 def test_european_portuguese_ipa(word, expected):
     """The expected forms carry syllable dots; the output carries none."""
     assert ipa(word) == expected.replace("·", "")
+
+
+def test_sozinho_keeps_or_reduces_the_vowel_of_so():
+    # Infopédia sɔˈziɲu; the other form reduces the vowel of só.
+    assert ipa("sozinho") in {"suˈziɲu", "sɔˈziɲu"}
 
 
 def test_moinho_has_a_vowel_or_a_glide():
