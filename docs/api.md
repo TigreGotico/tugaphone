@@ -237,14 +237,15 @@ For each lect, it reads the code points of
 and adds the stress marks and the word space. The output is NFC, so the set also
 holds the one code point that NFC makes of a base and a combining mark of the
 set: a nasal vowel is `õ` where Unicode has one code point, else a base and
-U+0303 (`ɐ̃`). `--check` compares the build with
-the committed file.
+U+0303 (`ɐ̃`). `--check` fails when a lect emits a
+code point that the committed file lacks. Build the file with the newest
+orthography2ipa that the suite supports.
 
 ```python
 import tugaphone
 
 print(len(tugaphone.inventory("pt-PT")), len(tugaphone.phones("pt-PT")), len(tugaphone.marks("pt-PT")))
-# 53 50 3
+# 54 50 4
 print(len(tugaphone.inventory("pt-BR")), len(tugaphone.phones("pt-BR")), len(tugaphone.marks("pt-BR")))
 # 54 50 4
 print(sorted(tugaphone.marks("pt-BR")))
