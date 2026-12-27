@@ -10,10 +10,10 @@ from tugaphone import phonemize
 
 # Infopédia: "para" the verb is [ˈpaɾɐ], the preposition [ˈpɐɾɐ] (bifonia's
 # sense table); "três" is [ˈtɾeʃ], which tugaphone keeps at the end of a sentence;
-# "basebol" is [bejzɨˈbɔɫ], a loan that no spelling rule reads.
+# "alvíxaras" is [aɫˈvisɐɾɐʃ]: the spelling cannot show that this ⟨x⟩ is [s].
 STOPS = "O carro para aqui."
 DIGIT = "Aqui é a porta 3."
-LEXICAL = "O basebol é rápido."
+LEXICAL = "As alvíxaras são rápidas."
 
 
 def ipa(backend, text, lang="pt-PT"):
@@ -42,8 +42,8 @@ def test_expand_off_drops_the_digit():
 
 def test_lexicon_off_loses_the_lexicon_reading():
     full = TugaphoneBackend()
-    assert "bejzɨˈbɔɫ" in ipa(full, LEXICAL)
-    assert "bejzɨˈbɔɫ" not in ipa(full.without("lexicon"), LEXICAL)
+    assert "aɫˈvisɐɾɐʃ" in ipa(full, LEXICAL)
+    assert "aɫˈvisɐɾɐʃ" not in ipa(full.without("lexicon"), LEXICAL)
 
 
 @pytest.mark.parametrize("stage,text", [("mark", DIGIT), ("mark", LEXICAL),

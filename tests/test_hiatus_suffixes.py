@@ -84,8 +84,9 @@ def test_european_portuguese_ipa(word, expected):
 
 
 def test_sozinho_keeps_or_reduces_the_vowel_of_so():
-    # Infopédia sɔˈziɲu; the other form reduces the vowel of só.
-    assert ipa("sozinho") in {"suˈziɲu", "sɔˈziɲu"}
+    # Infopédia sɔˈziɲu, which prints no secondary stress; the other form
+    # reduces the vowel of só.
+    assert ipa("sozinho").replace("ˌ", "") in {"suˈziɲu", "sɔˈziɲu"}
 
 
 def test_moinho_has_a_vowel_or_a_glide():
