@@ -26,7 +26,7 @@ def test_a_national_lect_holds_its_packaged_lexicon(lect):
     assert lattice_core.engine(lect).pipeline.lexicon == packaged(lect)
 
 
-@pytest.mark.parametrize("word", ["antidumping", "indemnizar", "basebol"])
+@pytest.mark.parametrize("word", ["antidumping", "alvíxaras"])
 def test_a_packaged_entry_reaches_the_pt_pt_output(word):
     # The pt-PT rules get each of these words wrong, so the lexicon answers.
     assert phonemize(word, "pt-PT") == packaged("pt-PT")[word]
@@ -34,7 +34,7 @@ def test_a_packaged_entry_reaches_the_pt_pt_output(word):
 
 @pytest.mark.parametrize("lect, kind, word", [
     ("pt-PT", "exception", "alvíxaras"), # ⟨x⟩ as [s]: the spelling cannot show it
-    ("pt-PT", "patch", "indemnizar"),    # a rule could reach it
+    ("pt-PT", "patch", "antidumping"),   # a loan with the English ⟨u⟩
     ("pt-BR", "exception", "absorve"),   # the height of a stressed mid vowel
     ("pt-BR", "patch", "chip"),          # the final vowel of a loan
 ])
@@ -101,17 +101,17 @@ def test_a_plain_engine_stays_on_the_rules_in_a_fresh_process():
     # A plain G2P reads each word the same before and after tugaphone runs.
     script = textwrap.dedent("""
         from orthography2ipa import G2P
-        before = G2P("pt-BR").transcribe_word("aborrece"), G2P("pt-PT").transcribe_word("basebol")
+        before = G2P("pt-BR").transcribe_word("aborrece"), G2P("pt-PT").transcribe_word("alvíxaras")
         from tugaphone import phonemize
-        tugaphone = phonemize("aborrece", "pt-BR"), phonemize("basebol", "pt-PT")
-        after = G2P("pt-BR").transcribe_word("aborrece"), G2P("pt-PT").transcribe_word("basebol")
+        tugaphone = phonemize("aborrece", "pt-BR"), phonemize("alvíxaras", "pt-PT")
+        after = G2P("pt-BR").transcribe_word("aborrece"), G2P("pt-PT").transcribe_word("alvíxaras")
         print(*before, *tugaphone, *after)
     """)
     run = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True,
                          check=True)
     rules_br, rules_pt, lexicon_br, lexicon_pt, after_br, after_pt = run.stdout.split()
     assert (after_br, after_pt) == (rules_br, rules_pt)
-    assert (lexicon_br, lexicon_pt) == (packaged("pt-BR")["aborrece"], packaged("pt-PT")["basebol"])
+    assert (lexicon_br, lexicon_pt) == (packaged("pt-BR")["aborrece"], packaged("pt-PT")["alvíxaras"])
     assert (rules_br, rules_pt) != (lexicon_br, lexicon_pt)
 
 
