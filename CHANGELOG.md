@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.10a4](https://github.com/TigreGotico/tugaphone/tree/4.1.10a4) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.10a3...4.1.10a4)
+
+**Merged pull requests:**
+
+- test: the packaged lexicon has no key in the pre-AO1990 spelling [\#691](https://github.com/TigreGotico/tugaphone/pull/691) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.1.10a3](https://github.com/TigreGotico/tugaphone/tree/4.1.10a3) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.10a2...4.1.10a3)
@@ -396,10 +404,6 @@
 ## [3.6.18a2](https://github.com/TigreGotico/tugaphone/tree/3.6.18a2) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.18a1...3.6.18a2)
-
-**Merged pull requests:**
-
-- test: Ganhou 2 outra vez reads dois with text2spoken 0.0.2a216 [\#558](https://github.com/TigreGotico/tugaphone/pull/558) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.18a1](https://github.com/TigreGotico/tugaphone/tree/3.6.18a1) (2026-12-01)
 
