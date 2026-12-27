@@ -52,17 +52,9 @@ def test_a_packaged_entry_reaches_the_pt_br_output():
     assert G2P("pt-BR", pipeline=Pipeline(lexicon={})).transcribe_word("aborrece") == "aboˈʁesi"
 
 
-# VOP lemma 56027: "fractura - nome feminino ... Brasil ... variante AO de : fratura". The
-# pt-PT lexicon keys fractura, fracturamento and fracturar are pre-AO1990 spellings, so the
-# spelling step reads them as fratura, fraturamento and fraturar before the lexicon.
-PRE_AO1990_KEYS = {"pt-PT": {"fractura": "fratura", "fracturamento": "fraturamento",
-                             "fracturar": "fraturar"}, "pt-BR": {}}
-
-
 @pytest.mark.parametrize("lect", ["pt-PT", "pt-BR"])
 def test_every_entry_reaches_the_output(lect):
-    entries = {word: ipa for word, ipa in packaged(lect).items()
-               if word not in PRE_AO1990_KEYS[lect]}
+    entries = packaged(lect)
     assert {word: phonemize(word, lect) for word in entries} == entries
 
 
@@ -72,11 +64,18 @@ def test_a_word_bifonia_marks_reaches_its_lexicon_entry():
 
 
 @pytest.mark.parametrize("lect", ["pt-PT", "pt-BR"])
-def test_a_pre_ao1990_key_reads_as_its_ao1990_form(lect):
-    rewritten = {word: lattice_core.normalize_spelling(word, lect) for word in packaged(lect)}
-    assert {word: new for word, new in rewritten.items() if new != word} == PRE_AO1990_KEYS[lect]
-    for old, new in PRE_AO1990_KEYS[lect].items():
-        assert phonemize(old, lect) == phonemize(new, lect)
+def test_no_key_is_a_pre_ao1990_spelling(lect):
+    # The spelling step rewrites such a key before the lexicon, so its row would have no effect.
+    keys = packaged(lect)
+    assert [word for word in keys if lattice_core.normalize_spelling(word, lect) != word] == []
+
+
+# VOP lemma 56027: "fractura - nome feminino ... Brasil ... variante AO de : fratura".
+@pytest.mark.parametrize("old, new", [
+    ("fractura", "fratura"), ("fracturamento", "fraturamento"), ("fracturar", "fraturar"),
+])
+def test_a_pre_ao1990_spelling_reads_as_its_ao1990_form(old, new):
+    assert phonemize(old, "pt-PT") == phonemize(new, "pt-PT")
 
 
 @pytest.mark.parametrize(
