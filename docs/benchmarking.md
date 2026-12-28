@@ -45,10 +45,8 @@ fallback.
 The script prints one PER per lect and the mean. The scores split by path:
 
 - The European, African and Asian lects match the gold almost exactly,
-  because the lect spec and the gold share one convention. `pt-PT` takes its
-  `o2i-lexicons` residual lexicon.
-- `pt-BR` takes its `o2i-lexicons` residual lexicon, and every other lect runs
-  on the rules alone.
+  because the lect spec and the gold share one convention.
+- Every lect takes its `o2i-lexicons` lexicon.
 - The Brazilian sub-regional lects carry a residual.
 
 Read the number as agreement with the spec tradition, not as absolute

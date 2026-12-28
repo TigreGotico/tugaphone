@@ -147,8 +147,7 @@ pipeline(lect: str) -> orthography2ipa.Pipeline
 ```
 
 Returns the orthography2ipa `Pipeline` that tugaphone runs for `lect`: the
-lect's packaged lexicon (`pt-PT` and `pt-BR`, an empty dict for every other
-lect), the text and number expansion as `expand`, and bifonia's homograph marks
+lect's packaged lexicon and fragments, the text and number expansion as `expand`, and bifonia's homograph marks
 as `mark`. `G2P(lect, pipeline=pipeline(lect)).transcribe(text)` gives the same
 output as `phonemize(text, lect)`, and `phonemize` builds its engine from this
 function.
@@ -263,7 +262,6 @@ are re-exported from the package root.
 | `list_dialects()` | Sorted list of every reachable lect code (the Portuguese-family orthography2ipa specs). |
 | `is_supported(lang)` | Whether `lang` names a lect, itself or through an alias. See [`is_supported`](#is_supported-staticmethod). |
 | `default_contact(lect)` | The contact language that `contact="auto"` gives an unclassified word: `"es"` for `pt-UY`, `"en"` for every other lect. |
-| `PACKAGED_LEXICON_LECTS` | The lects that take a packaged orthography2ipa lexicon: `pt-PT` and `pt-BR`. |
 
 ```python
 from tugaphone import resolve_lect, list_dialects

@@ -10,7 +10,7 @@ The documentation starts at [docs/index.md](docs/index.md).
 |---|---|
 | `tugaphone/__init__.py` | `TugaPhonemizer` and the public names |
 | `tugaphone/lattice_core.py` | The orthography2ipa `Pipeline`: spelling step, `expand`, `mark`, lexicon |
-| `tugaphone/registry.py` | Lect codes, legacy aliases, `PACKAGED_LEXICON_LECTS` |
+| `tugaphone/registry.py` | Lect codes, legacy aliases |
 | `tugaphone/content_revision.py` | `revision`, `tugaphone==<version>` and the sorted dependency pins |
 | `tugaphone/number_utils.py`, `tugaphone/text_normalization.py` | The text2spoken step and the orthographic rewrites |
 | `tugaphone/codeswitch.py`, `tugaphone/langdetect.py`, `tugaphone/data/` | Contact-language routing, detector models and the loanword list |
@@ -32,7 +32,7 @@ Use uv, never pip. The `test` extra installs `markovonnx`, and the `langdetect` 
 ## Hard rules
 
 1. A dialect is an orthography2ipa lect spec. Dialect phonology comes from the spec, and no string-edit pass runs after transcription ([architecture.md](docs/architecture.md#the-lattice-core)).
-2. Only `pt-PT` and `pt-BR` take a packaged lexicon. A sub-regional lect never takes one ([architecture.md](docs/architecture.md#2-lexicon)).
+2. Every lect takes the packaged lexicon and fragments that orthography2ipa gives for its code. The spec key `lexicon_base` decides what a regional lect inherits, never tugaphone ([architecture.md](docs/architecture.md#2-lexicon)).
 3. Never edit `docs/scoreboard.md` or `benchmarks/results.json` by hand. Run `scripts/benchmark.py`, and commit the regenerated files with a change that improves the score ([benchmarking.md](docs/benchmarking.md#regression-gate)).
 4. CI never uses the network. Only a maintainer refreshes the gold fixtures with `scripts/benchmark.py --refresh-fixtures` ([benchmarking.md](docs/benchmarking.md#regression-gate)).
 5. The wheel carries no sentence sets and no tests. `.github/workflows/sentence_gate.yml` checks it.

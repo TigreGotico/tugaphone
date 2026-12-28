@@ -100,18 +100,15 @@ def test_a_loan_with_a_portuguese_entry_keeps_its_reading(ph, sentence, word, re
     assert auto == ph.phonemize_sentence(sentence, "pt-PT", contact="none")
 
 
-def test_comprei_um_mainframe_novo(ph):
-    # The load-bearing case: "mainframe" carries no non-Portuguese letter, no
-    # English digraph and is not in the hand-picked stopword list, so the
-    # orthographic heuristic on its own never flags it — only the lexicon
-    # (or the detector's statistical fit, when available) does.
-    assert is_known_loanword("mainframe")
-    auto = ph.phonemize_sentence("Comprei um mainframe novo.", "pt-PT", contact="auto")
-    none = ph.phonemize_sentence("Comprei um mainframe novo.", "pt-PT", contact="none")
+def test_comprei_um_deadline_novo(ph):
+    # "deadline" has no non-Portuguese letter, so only the loanword list flags it.
+    assert is_known_loanword("deadline")
+    auto = ph.phonemize_sentence("Comprei um deadline novo.", "pt-PT", contact="auto")
+    none = ph.phonemize_sentence("Comprei um deadline novo.", "pt-PT", contact="none")
     assert auto != none
     for bad in ("ɹ", "ɒ", "ʌ", "θ", "h", "ː"):
         assert bad not in auto
-    # "novo" (Portuguese) stays the same on both sides of "mainframe".
+    # "novo" (Portuguese) stays the same on both sides of "deadline".
     assert auto.split()[0] == none.split()[0]        # "comprei"
     assert auto.split()[-1] == none.split()[-1]       # "novo."
 

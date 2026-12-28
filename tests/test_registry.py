@@ -9,7 +9,6 @@ from linguatag import lang_matches
 from orthography2ipa import available_codes, resolve
 
 from tugaphone.registry import (_OWN_ORTHOGRAPHY, resolve_lect,
-                                PACKAGED_LEXICON_LECTS,
                                 list_dialects)
 
 
@@ -78,13 +77,6 @@ class TestResolution:
     def test_unknown_language_falls_back_to_default(self):
         assert resolve_lect("fr") == "pt-PT"
         assert resolve_lect("") == "pt-PT"
-
-
-class TestPackagedLexiconLects:
-    def test_only_the_national_lects_take_a_packaged_lexicon(self):
-        # A sub-lect would take its parent's forms over its own spec's phonology.
-        assert PACKAGED_LEXICON_LECTS == {"pt-PT", "pt-BR"}
-
 
 
 class TestListDialects:

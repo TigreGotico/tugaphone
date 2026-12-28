@@ -25,7 +25,7 @@ from tugaphone.registry import foreign_respell_lang
 #: consonant plus "e" without the final [ɨ] (Infopédia gives no final vowel).
 PT_PT_WORDS = [
     ("download", "daunelôude", "dawnɨˈloud"),
-    ("scanner", "scânèr", "ˈskɐnɛɾ"),
+    ("freezer", "frízèr", "ˈfɾizɛɾ"),
     ("tweet", "tuíte", {"tuˈit", "ˈtwit"}),  # ⟨u⟩ before ⟨í⟩: a vowel or a glide
     ("skate", "squeite", "ˈskejtɨ"),
     ("mouse", "máuze", "ˈmawzɨ"),
@@ -60,16 +60,16 @@ def test_word_with_no_entry_keeps_its_ipa():
 
 
 def test_case_insensitive_and_punctuation_kept():
-    expected = phonemize("scânèr", "pt-PT")
-    assert phonemize("Scanner", "pt-PT") == expected
-    assert phonemize("SCANNER", "pt-PT") == expected
-    assert respell_foreign("O Scanner, novo!", "pt-PT") == "O Scânèr, novo!"
+    expected = phonemize("frízèr", "pt-PT")
+    assert phonemize("Freezer", "pt-PT") == expected
+    assert phonemize("FREEZER", "pt-PT") == expected
+    assert respell_foreign("O Freezer, novo!", "pt-PT") == "O Frízèr, novo!"
     assert respell_foreign("(tweet).", "pt-PT") == "(tuíte)."
 
 
 def test_sentence_sandhi_with_portuguese_neighbours():
-    got = phonemize("o meu scanner novo", "pt-PT", "auto")
-    assert got == phonemize("o meu scânèr novo", "pt-PT")
+    got = phonemize("o meu freezer novo", "pt-PT", "auto")
+    assert got == phonemize("o meu frízèr novo", "pt-PT")
 
 
 @pytest.mark.parametrize("word", ["hardware", "password", "feedback"])
