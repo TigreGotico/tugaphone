@@ -34,8 +34,8 @@ orthography2ipa:
 2. **Lexicon**: the engine takes the lexicon of the lect from `o2i-lexicons`,
    its exceptions and its patches, through its `orthography2ipa.Pipeline`. A
    covered word folds into the same override path as a spec `word_exceptions`
-   entry. The pipeline also takes the fragments of the lect, which hold the
-   stress of stems that the spelling does not show.
+   entry. The pipeline also takes the fragments of the lect, which hold
+   word data for the rules (see [The lexicon boundary](#the-lexicon-boundary)).
 3. **Syllabification**, supplied by the bundled splitter of orthography2ipa,
    which reads the diphthongs and hiatus of the lect spec.
 
@@ -50,7 +50,9 @@ engine as `Pipeline(lexicon=packaged_lexicon(lect, patches=True), fragments=pack
 The exceptions are the words whose reading the spelling cannot give, and the
 patches are the words that a rule could reach and does not reach. A covered word
 folds into the same override path as a spec `word_exceptions` entry. The
-fragments hold the stress of stems that the spelling does not show. The `pt-PT`
+fragments hold the stress of stems. Outside Brazil and Uruguay they also hold
+the sounds of stems and the first parts of compounds (*tele-* in
+*teletrabalho*). The `pt-PT`
 entries come from the Infopédia readings of the
 [portuguese-unified pronunciation lexicon](https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon),
 and the `pt-BR` entries from the NILC Aeiouadô training file, Michaelis and
