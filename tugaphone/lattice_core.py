@@ -162,7 +162,8 @@ def pipeline(lect: str) -> Pipeline:
     packaged lexicon holds the exceptions and the patches of the lect: the
     patches cover the words that a rule could reach and does not reach yet. A
     regional lect inherits the lexicon of its national lect when its spec does. The
-    packaged fragments hold the stress of the stems that the rules cannot read.
+    packaged fragments hold the stress of stems and, outside Brazil and Uruguay,
+    their sounds and the first parts of compounds.
     Each call returns a new ``Pipeline``, because the lexicon is a mutable dict.
 
     ``lect`` must be a code of :func:`tugaphone.list_dialects`. Any other code
