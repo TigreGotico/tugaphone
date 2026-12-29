@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.0.1a1](https://github.com/TigreGotico/tugaphone/tree/5.0.1a1) (2026-12-29)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/5.0.0a1...5.0.1a1)
+
+**Merged pull requests:**
+
+- fix: need the o2i packages that read unlisted compounds [\#697](https://github.com/TigreGotico/tugaphone/pull/697) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.0.0a1](https://github.com/TigreGotico/tugaphone/tree/5.0.0a1) (2026-12-29)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.10a5...5.0.0a1)
@@ -392,10 +400,6 @@
 ## [3.6.21a1](https://github.com/TigreGotico/tugaphone/tree/3.6.21a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.20a2...3.6.21a1)
-
-**Merged pull requests:**
-
-- fix: adapt English æ and ə for pt-BR contact words [\#564](https://github.com/TigreGotico/tugaphone/pull/564) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.20a2](https://github.com/TigreGotico/tugaphone/tree/3.6.20a2) (2026-12-01)
 
