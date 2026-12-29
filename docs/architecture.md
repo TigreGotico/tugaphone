@@ -80,8 +80,7 @@ The engine reads a word in this order:
 
 1. A lexicon entry for the word gives the finished reading.
 2. For any other word, the rules of the lect give the sounds. The fragments give
-   those rules the stress of stems, the parts of compounds and the sounds of
-   listed stems, so *teletrabalho* has the open vowels of *tele-*.
+   those rules the stress of stems.
 
 The lexicon belongs to the engine, so a plain `G2P` in the same process stays on
 the rules.

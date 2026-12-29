@@ -152,8 +152,8 @@ about the grapheme rules that handle every out-of-vocabulary word.
 The harness empties the lexicon of a copy of the lect's
 `tugaphone.lattice_core.pipeline`, so **every** reference word takes the
 orthography2ipa rule path. The shipped pipeline keeps its lexicon. The copy keeps
-the fragments of the lect, because the rules read them: they hold the stress and
-the sounds of stems, not the reading of a word. Some of those stems come from
+the fragments of the lect, because the rules read them: they hold the stress of
+stems, not the reading of a word. Some of those stems come from
 words of the reference, so the score covers the rules together with the
 fragments.
 
