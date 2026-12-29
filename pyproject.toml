@@ -28,8 +28,8 @@ dependencies = [
     "linguatag>=6.0.0a1",
     "tugalex>=3.12.0a1",
     "bifonia>=1.4.2a1",
-    "orthography2ipa>=12.0.0a2",
-    "o2i-lexicons>=0.15.0a1",
+    "orthography2ipa>=12.1.0a2",
+    "o2i-lexicons>=0.15.1a1",
     "desacordo_ortografico>=1.4.1a1",
     "text2spoken[pt]>=0.0.2a329",
     "aportuguesador>=0.4.0a1",
@@ -44,11 +44,11 @@ langdetect = [
 ]
 # The loom fragment build and export (scripts/build_loom_fragments.py).
 loom = [
-    "orthography2ipa>=12.0.0a2",
+    "orthography2ipa>=12.1.0a2",
 ]
 test = [
     "pytest",
-    "orthography2ipa>=12.0.0a2",
+    "orthography2ipa>=12.1.0a2",
     "pytest-cov",
     "markovonnx>=1.0.1",
     "silabificador>=2.1.0a1",

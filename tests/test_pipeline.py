@@ -69,3 +69,10 @@ def test_each_call_returns_a_new_lexicon():
     first, second = tugaphone.pipeline("pt-PT"), tugaphone.pipeline("pt-PT")
     assert first.lexicon == second.lexicon
     assert first.lexicon is not second.lexicon
+
+
+# Infopédia: tele- [tɛlɛ], micro- [mikɾɔ].
+@pytest.mark.parametrize("word, start", [("teletrabalho", "tɛlɛ"), ("microempresa", "mikɾɔ")])
+def test_a_compound_that_the_lexicon_lacks_keeps_the_vowels_of_its_first_part(word, start):
+    assert word not in packaged_lexicon("pt-PT", patches=True)
+    assert tugaphone.TugaPhonemizer().phonemize_sentence(word, "pt-PT").startswith(start)
