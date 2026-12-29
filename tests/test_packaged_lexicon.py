@@ -86,8 +86,9 @@ def test_a_pre_ao1990_spelling_reads_as_its_ao1990_form(old, new):
 def test_a_regional_lect_inherits_the_lexicon_of_its_national_lect():
     # orthography2ipa: pt-PT-x-coimbra has the lexicon_base pt-PT, and pt-PT-x-porto has none.
     assert lattice_core.engine("pt-PT-x-coimbra").pipeline.lexicon["croissant"] == packaged("pt-PT")["croissant"]
-    assert packaged("pt-PT").keys() > lattice_core.engine("pt-PT-x-porto").pipeline.lexicon.keys() - packaged(
-        "pt-PT-x-porto").keys()
+    porto = lattice_core.engine("pt-PT-x-porto").pipeline.lexicon
+    assert "aleta" in packaged("pt-PT")
+    assert "aleta" not in porto
 
 
 def test_a_lexicon_of_another_engine_does_not_reach_a_lect_without_one(tmp_path):

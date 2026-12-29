@@ -42,7 +42,7 @@ The pages follow the reading order, from the first call to the internals and the
 | [Quickstart](quickstart.md) | Install the package and phonemize a first sentence in each dialect |
 | [Comparison](comparison.md) | How tugaphone compares with espeak-ng and other Portuguese G2P tools |
 | [Architecture](architecture.md) | The stages that tugaphone and orthography2ipa each own |
-| [Dialects](dialects.md) | The lect codes, the legacy aliases and the lects that take a lexicon |
+| [Dialects](dialects.md) | The lect codes, the legacy aliases and the lexicon of each lect |
 | [Accent forcing](accent_forcing.md) | Force an accent into a TTS voice as IPA, respelled text or an overlay |
 | [Homographs](homographs.md) | How bifonia picks the vowel quality of a heterophonic homograph |
 | [Code-switch](codeswitch.md) | Detect and nativize English, Spanish and French words inside Portuguese text |
