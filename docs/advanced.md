@@ -57,8 +57,8 @@ and the `pt-BR` entries from the NILC Aeiouadô training file, Michaelis and
 pt.wiktionary.
 
 A regional lect inherits the lexicon of its national lect when its spec names one
-as `lexicon_base`. Its own entries win, and they hold each word that the lect
-reads with other sounds. A lect whose sounds differ from the national norm in
+as `lexicon_base`. Its own entries win. They hold the words that are
+known to have other sounds in the lect. A lect whose sounds differ from the national norm in
 many words, such as `pt-PT-x-porto` or `pt-BR-x-rj`, inherits nothing and has
 only its own entries.
 The entries are in the notation of the spec, with the stress mark before the

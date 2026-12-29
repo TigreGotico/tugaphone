@@ -71,10 +71,17 @@ and the `pt-BR` entries from the NILC Aeiouadô training file, Michaelis and
 pt.wiktionary.
 
 A regional lect inherits the lexicon of its national lect when its spec names one
-as `lexicon_base`. Its own entries win, and they hold each word that the lect
-reads with other sounds. A lect whose sounds differ from the national norm in
+as `lexicon_base`. Its own entries win. They hold the words that are
+known to have other sounds in the lect. A lect whose sounds differ from the national norm in
 many words, such as `pt-PT-x-porto` or `pt-BR-x-rj`, inherits nothing and has
 only its own entries.
+
+The engine reads a word in this order:
+
+1. A lexicon entry for the word gives the finished reading.
+2. For any other word, the rules of the lect give the sounds. The fragments give
+   those rules the stress of stems, the parts of compounds and the sounds of
+   listed stems, so *teletrabalho* has the open vowels of *tele-*.
 
 The lexicon belongs to the engine, so a plain `G2P` in the same process stays on
 the rules.

@@ -169,8 +169,8 @@ patches. For a covered word the lexicon gives the pronunciation, and the lattice
 reads every other word.
 
 A regional lect inherits the lexicon of its national lect when its spec names one
-as `lexicon_base`. Its own entries win, and they hold each word that the lect
-reads with other sounds. A lect whose sounds differ from the national norm in
+as `lexicon_base`. Its own entries win. They hold the words that are
+known to have other sounds in the lect. A lect whose sounds differ from the national norm in
 many words, such as `pt-PT-x-porto` or `pt-BR-x-rj`, inherits nothing and has
 only its own entries.
 See [architecture.md](architecture.md#2-lexicon) for the layer boundary.
