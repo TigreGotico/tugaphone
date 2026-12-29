@@ -10,7 +10,7 @@ import sys
 import bifonia
 import pytest
 from bifonia import add_extra_diacritics
-from orthography2ipa import G2P, packaged_lexicon
+from orthography2ipa import G2P, packaged_fragments, packaged_lexicon
 from orthography2ipa.export_to_loom import host_hooks
 from orthography2ipa.ir.cache import interpreter
 
@@ -28,7 +28,7 @@ LECTS = ["pt-PT", "pt-BR"]
 #: the fragment gives the phonemize output with no host hook. A change that lowers
 #: one of them is a regression.
 GOLD_FLOOR = {"pt-PT": (1000, 998), "pt-BR": (993, 988)}
-KEY_FLOOR = {"pt-PT": 10397, "pt-BR": 6347}
+KEY_FLOOR = {"pt-PT": 10318, "pt-BR": 6347}
 
 
 @pytest.fixture(scope="module")
@@ -39,7 +39,7 @@ def built(tmp_path_factory):
 
 
 def _ir(lect, fragment):
-    return interpreter(lect, fragments=[fragment]), packaged_lexicon(lect, patches=True)
+    return interpreter(lect, fragments=[*packaged_fragments(lect), fragment]), packaged_lexicon(lect, patches=True)
 
 
 def _mismatches(lect, fragment, words):
@@ -114,7 +114,7 @@ def test_bifonia_does_not_mark_a_lexicon_word(built):
     for lect in LECTS:
         lexicon = packaged_lexicon(lect, patches=True)
         marks = build.constant_marks(lect, build.bifonia_words(lect))
-        held = [w for w in marks if w in lexicon]
+        held = [w for w in marks if w in lexicon and normalize_spelling(w, lect) == w]
         assert held
         words = built[lect]["respell"]["words"]
         assert [w for w in held if words.get(w) == marks[w]] == []

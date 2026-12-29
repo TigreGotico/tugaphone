@@ -39,8 +39,8 @@ ph.phonemize_sentence("fiz o download do app", "pt-BR")
 # 'ˈfiz u dawnˈlowd͡ʒi du ˈɛpi'
 
 # English words with no Portuguese entry, routed to the English lattice
-ph.phonemize_sentence("Comprei um mainframe novo.", "pt-PT", contact="auto")
-# 'kõˈpɾej ˈũ mejnfɾejm ˈnovu'
+ph.phonemize_sentence("Comprei um camper novo.", "pt-PT", contact="auto")
+# 'kõˈpɾej ˈũ kampɐɾ ˈnovu'
 
 # Spanish words in pt-UY
 ph.phonemize_sentence("fui ao ayuntamiento", "pt-UY", contact="auto")
@@ -231,10 +231,10 @@ spelling, through the Portuguese lattice of the current lect. The lookup runs
 under every `contact` value, because a respelling is a Portuguese pronunciation.
 
 ```python
-ph.phonemize_sentence("o scanner novo", "pt-PT")
-# 'u ˈskɐnɛɾ ˈnovu'
-ph.phonemize_sentence("o scânèr novo", "pt-PT")
-# 'u ˈskɐnɛɾ ˈnovu'
+ph.phonemize_sentence("o freezer novo", "pt-PT")
+# 'u ˈfɾizɛɾ ˈnovu'
+ph.phonemize_sentence("o frízèr novo", "pt-PT")
+# 'u ˈfɾizɛɾ ˈnovu'
 ```
 
 The lookup ignores case and keeps the punctuation of the sentence. A word with
@@ -269,7 +269,7 @@ word, such as `mister`, is unchanged.
 Both the heuristic and the detector are deliberately conservative, so a common
 tech/consumer loan with no non-native letter, no English digraph and an
 only-marginally-English statistical fit stays Portuguese by design — the "null
-beats wrong" policy above. `mainframe` is the clean example: no `k w y` letter, no
+beats wrong" policy above. `camper` is the clean example: no `k w y` letter, no
 `th sh wh ck gh ph` digraph, not in the hand-picked stopword list, so on its
 own the heuristic never flags it.
 
@@ -281,13 +281,13 @@ word is still transcribed through the ordinary `en-GB` lattice and nativized by
 the English projection table above, not by a stored pronunciation.
 
 ```python
-ph.phonemize_sentence("Comprei um mainframe novo.", "pt-PT", contact="auto")
-# 'kõˈpɾej ˈũ mejnfɾejm ˈnovu'
-ph.phonemize_sentence("Comprei um mainframe novo.", "pt-PT", contact="none")
-# 'kõˈpɾej ˈũ maj̃ˈfɾɐmɨ ˈnovu'
+ph.phonemize_sentence("Comprei um camper novo.", "pt-PT", contact="auto")
+# 'kõˈpɾej ˈũ kampɐɾ ˈnovu'
+ph.phonemize_sentence("Comprei um camper novo.", "pt-PT", contact="none")
+# 'kõˈpɾej ˈũ kɐ̃ˈpeɾ ˈnovu'
 ```
 
-With `contact="auto"`, "mainframe" is nativized and "comprei" and "novo" are untouched. With `contact="none"`, "mainframe" reads as Portuguese spelling.
+With `contact="auto"`, "camper" is nativized and "comprei" and "novo" are untouched. With `contact="none"`, "camper" reads as Portuguese spelling.
 
 The list is ported from [logus2k/tts_eu_pt](https://github.com/logus2k/tts_eu_pt)
 (Antonio Cruz, Apache-2.0), which curated it to common nouns only — proper

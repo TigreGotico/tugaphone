@@ -91,13 +91,6 @@ _ALIASES: Dict[str, str] = {
 _WHOLE_TAG_ALIASES = frozenset({"pt-BR-x-rio"})
 
 
-#: Lects that take a packaged orthography2ipa lexicon. ``o2i-lexicons`` ships a
-#: residual lexicon for ``pt-PT`` and for ``pt-BR``: the words the lect's rules
-#: get wrong, as exceptions and patches, and tugaphone takes both. A sub-lect
-#: does not take it, because it would overwrite that spec's phonology with the
-#: parent's forms. Every other lect runs on the rules alone.
-PACKAGED_LEXICON_LECTS = frozenset({"pt-PT", "pt-BR"})
-
 
 
 def resolve_lect(lang: str = "pt-PT") -> str:

@@ -1,6 +1,5 @@
-"""The lexicon each engine holds: its o2i-lexicons exceptions and patches for
-pt-PT and pt-BR, an empty one for any other lect, and nothing outside
-tugaphone's engines."""
+"""The lexicon each engine holds: the o2i-lexicons exceptions and patches of its
+lect, with those that its spec inherits, and nothing outside tugaphone's engines."""
 import subprocess
 import sys
 import textwrap
@@ -54,7 +53,11 @@ def test_a_packaged_entry_reaches_the_pt_br_output():
 
 @pytest.mark.parametrize("lect", ["pt-PT", "pt-BR"])
 def test_every_entry_reaches_the_output(lect):
-    entries = packaged(lect)
+    # A sentence reads a hyphened compound part by part, and the spelling step
+    # rewrites some keys before the lexicon, so neither reaches its own entry.
+    entries = {word: ipa for word, ipa in packaged(lect).items()
+               if "-" not in word and lattice_core.normalize_spelling(word, lect) == word}
+    assert len(entries) > 6000
     assert {word: phonemize(word, lect) for word in entries} == entries
 
 
@@ -64,10 +67,12 @@ def test_a_word_bifonia_marks_reaches_its_lexicon_entry():
 
 
 @pytest.mark.parametrize("lect", ["pt-PT", "pt-BR"])
-def test_no_key_is_a_pre_ao1990_spelling(lect):
-    # The spelling step rewrites such a key before the lexicon, so its row would have no effect.
-    keys = packaged(lect)
-    assert [word for word in keys if lattice_core.normalize_spelling(word, lect) != word] == []
+def test_a_key_that_the_spelling_step_rewrites_reads_as_the_new_spelling(lect):
+    rewritten = {word: lattice_core.normalize_spelling(word, lect) for word in packaged(lect)}
+    rewritten = {old: new for old, new in rewritten.items() if old != new}
+    assert rewritten
+    assert {old: phonemize(old, lect) for old in rewritten} == {
+        old: phonemize(new, lect) for old, new in rewritten.items()}
 
 
 # VOP lemma 56027: "fractura - nome feminino ... Brasil ... variante AO de : fratura".
@@ -78,10 +83,12 @@ def test_a_pre_ao1990_spelling_reads_as_its_ao1990_form(old, new):
     assert phonemize(old, "pt-PT") == phonemize(new, "pt-PT")
 
 
-@pytest.mark.parametrize(
-    "lect", [lect for lect in list_dialects() if lect not in {"pt-PT", "pt-BR"}])
-def test_every_other_lect_holds_an_empty_lexicon(lect):
-    assert lattice_core.engine(lect).pipeline.lexicon == {}
+def test_a_regional_lect_inherits_the_lexicon_of_its_national_lect():
+    # orthography2ipa: pt-PT-x-coimbra has the lexicon_base pt-PT, and pt-PT-x-porto has none.
+    assert lattice_core.engine("pt-PT-x-coimbra").pipeline.lexicon["croissant"] == packaged("pt-PT")["croissant"]
+    porto = lattice_core.engine("pt-PT-x-porto").pipeline.lexicon
+    assert "aleta" in packaged("pt-PT")
+    assert "aleta" not in porto
 
 
 def test_a_lexicon_of_another_engine_does_not_reach_a_lect_without_one(tmp_path):

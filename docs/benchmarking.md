@@ -45,10 +45,8 @@ fallback.
 The script prints one PER per lect and the mean. The scores split by path:
 
 - The European, African and Asian lects match the gold almost exactly,
-  because the lect spec and the gold share one convention. `pt-PT` takes its
-  `o2i-lexicons` residual lexicon.
-- `pt-BR` takes its `o2i-lexicons` residual lexicon, and every other lect runs
-  on the rules alone.
+  because the lect spec and the gold share one convention.
+- Every lect takes its `o2i-lexicons` lexicon.
 - The Brazilian sub-regional lects carry a residual.
 
 Read the number as agreement with the spec tradition, not as absolute
@@ -153,8 +151,11 @@ about the grapheme rules that handle every out-of-vocabulary word.
 
 The harness empties the lexicon of a copy of the lect's
 `tugaphone.lattice_core.pipeline`, so **every** reference word takes the
-orthography2ipa rule path. The shipped pipeline keeps its lexicon. The number is then a per-word honest
-measurement: the rules never saw the answer.
+orthography2ipa rule path. The shipped pipeline keeps its lexicon. The copy keeps
+the fragments of the lect, because the rules read them: they hold the stress of
+stems, not the reading of a word. Some of those stems come from
+words of the reference, so the score covers the rules together with the
+fragments.
 
 ## Offline fixtures
 

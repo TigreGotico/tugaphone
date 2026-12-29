@@ -24,7 +24,7 @@ the orthographic fallback. `tests/test_examples.py` runs every script in
 | Path | Content |
 |------|---------|
 | `tugaphone/lattice_core.py` | The phonemization pipeline on the orthography2ipa lattice |
-| `tugaphone/registry.py` | Lect codes, legacy aliases, the lects that take a packaged lexicon |
+| `tugaphone/registry.py` | Lect codes, legacy aliases |
 | `tugaphone/text_normalization.py`, `tugaphone/number_utils.py` | The `expand` step of the engine's `Pipeline` |
 | `tugaphone/codeswitch.py`, `tugaphone/langdetect.py` | Contact-language detection and nativization |
 | `tugaphone/accent.py`, `tugaphone/__main__.py` | Accent forcing and the command line |

@@ -1,7 +1,7 @@
 # Architecture
 <!-- agent-hint
 covers: how tugaphone drives the orthography2ipa lattice and which stage each library owns
-source: tugaphone/lattice_core.py, tugaphone/registry.py:PACKAGED_LEXICON_LECTS
+source: tugaphone/lattice_core.py
 generated: no
 verify: .venv/bin/python scripts/check_docs_examples.py docs/architecture.md
 see: dialects.md, api.md, advanced.md
@@ -17,7 +17,7 @@ selecting a lect.
 
 `TugaPhonemizer().phonemize_sentence(text, lang)` resolves `lang` to an
 orthography2ipa lect code and drives
-`orthography2ipa.G2P(lect, pipeline=Pipeline(lexicon=..., expand=..., mark=...)).transcribe(text)`.
+`orthography2ipa.G2P(lect, pipeline=Pipeline(lexicon=..., fragments=..., expand=..., mark=...)).transcribe(text)`.
 The pipeline holds the lexicon of that lect. Every Portuguese-family lect ships
 an engine spec whose grapheme table, `allophone_rules` and cross-word
 `sandhi_rules` encode that variety's phonology. The dialect phenomena are
@@ -58,22 +58,32 @@ transformations.
 
 ### 2. Lexicon
 
-The `pt-PT` and `pt-BR` lects each take a residual lexicon of
+Every lect takes its lexicon from
 [`o2i-lexicons`](https://github.com/TigreGotico/o2i-lexicons), passed to the
-engine through `orthography2ipa.Pipeline`. tugaphone takes the exceptions and
-the patches (`packaged_lexicon(lect, patches=True)`). The lexicon belongs to that engine,
-so a plain `G2P` in the same process stays on the rules. A covered word folds
-into the same override path as a spec `word_exceptions` entry. Each lexicon holds only the
-words that the lect's rules get wrong. The `pt-PT` entries come from the
-Infopédia readings of the
-[portuguese-unified pronunciation lexicon](https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon).
-The `pt-BR` entries come from the NILC Aeiouadô training file and from
+engine as `Pipeline(lexicon=packaged_lexicon(lect, patches=True), fragments=packaged_fragments(lect))`.
+The exceptions are the words whose reading the spelling cannot give, and the
+patches are the words that a rule could reach and does not reach. A covered word
+folds into the same override path as a spec `word_exceptions` entry. The
+fragments hold the stress of stems that the spelling does not show. The `pt-PT`
+entries come from the Infopédia readings of the
+[portuguese-unified pronunciation lexicon](https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon),
+and the `pt-BR` entries from the NILC Aeiouadô training file, Michaelis and
 pt.wiktionary.
-Every other lect runs on the orthography2ipa rules alone.
-`tugaphone.registry.PACKAGED_LEXICON_LECTS` names the lects that take a
-lexicon. Enabling a parent lexicon for a sub-lect such as `pt-PT-x-porto` or
-`pt-BR-x-sp` would overwrite that spec's phonology with the parent's forms, so
-no sub-lect takes one.
+
+A regional lect inherits the lexicon of its national lect when its spec names one
+as `lexicon_base`. Its own entries win. They hold the words that are
+known to have other sounds in the lect. A lect whose sounds differ from the national norm in
+many words, such as `pt-PT-x-porto` or `pt-BR-x-rj`, inherits nothing and has
+only its own entries.
+
+The engine reads a word in this order:
+
+1. A lexicon entry for the word gives the finished reading.
+2. For any other word, the rules of the lect give the sounds. The fragments give
+   those rules the stress of stems.
+
+The lexicon belongs to the engine, so a plain `G2P` in the same process stays on
+the rules.
 
 ### 3. Syllabification
 
@@ -90,7 +100,7 @@ orthography2ipa, which reads the diphthongs and hiatus of the lect spec.
 | Stress placement | orthography2ipa lect spec (stress rules) |
 | Number, date and time reading | text2spoken, called by tugaphone (`number_utils`, via `Pipeline.expand`) |
 | Sense-based homograph marking | tugaphone (`bifonia`, via `Pipeline.mark`) |
-| `pt-PT` and `pt-BR` residual lexicons | `o2i-lexicons`, passed by tugaphone through `Pipeline` |
+| The lexicon and the fragments of each lect | `o2i-lexicons`, passed by tugaphone through `Pipeline` |
 | Syllabification | orthography2ipa (the bundled splitter) |
 
 ## Selecting a dialect

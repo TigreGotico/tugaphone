@@ -1,6 +1,6 @@
 # Dialects
 <!-- agent-hint
-covers: which lect codes exist, how aliases resolve and which lects take a lexicon
+covers: which lect codes exist, how aliases resolve and which lexicon each lect takes
 source: tugaphone/registry.py, orthography2ipa.available_codes
 generated: no
 verify: .venv/bin/python scripts/check_docs_examples.py docs/dialects.md
@@ -164,16 +164,16 @@ is_supported("ext-PT-x-barranco")   # False
 
 ## Lexicon vs pure lattice
 
-Only `pt-PT` and `pt-BR` take a lexicon: the `o2i-lexicons` residual lexicon of
-the lect, which holds the words that the lect's rules get wrong. tugaphone takes
-its exceptions and its patches. For a covered
-word the lexicon supplies the pronunciation, and the lattice reads every other
-word.
+Every lect takes a lexicon from `o2i-lexicons`, with its exceptions and its
+patches. For a covered word the lexicon gives the pronunciation, and the lattice
+reads every other word.
 
-Every other lect is **pure lattice**, its phonology comes entirely from the
-orthography2ipa spec. A sub-lect does not take its parent's lexicon, because it
-would overwrite the sub-lect spec's phonology with the parent's forms. See
-[architecture.md](architecture.md) for the layer boundary.
+A regional lect inherits the lexicon of its national lect when its spec names one
+as `lexicon_base`. Its own entries win. They hold the words that are
+known to have other sounds in the lect. A lect whose sounds differ from the national norm in
+many words, such as `pt-PT-x-porto` or `pt-BR-x-rj`, inherits nothing and has
+only its own entries.
+See [architecture.md](architecture.md#2-lexicon) for the layer boundary.
 
 ## Where next
 

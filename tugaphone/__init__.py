@@ -5,7 +5,7 @@ an orthography2ipa lect spec, and the lattice — the spec's grapheme table,
 ``allophone_rules`` and cross-word ``sandhi_rules`` — produces the dialect's
 phonology directly. tugaphone contributes the stages orthography2ipa leaves to
 the caller (number/ordinal verbalization, sense-based homograph marking, the
-``pt-PT`` residual lexicon, syllabification), wired through orthography2ipa's
+packaged lexicon and fragments of the lect, syllabification), wired through orthography2ipa's
 own extension points. See :mod:`tugaphone.lattice_core`.
 """
 from typing import Optional

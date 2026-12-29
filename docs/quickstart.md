@@ -25,8 +25,8 @@ uv pip install --prerelease=allow -e .           # from a source checkout
 ```
 
 Runtime dependencies (`text2spoken`, `tugalex`,
-`bifonia`, `orthography2ipa`, `o2i-lexicons`, `desacordo_ortografico`) install automatically. The `pt-PT`
-and `pt-BR` lexicons ship inside [`o2i-lexicons`](https://github.com/TigreGotico/o2i-lexicons),
+`bifonia`, `orthography2ipa`, `o2i-lexicons`, `desacordo_ortografico`) install automatically. The
+lexicon and the fragments of each lect ship inside [`o2i-lexicons`](https://github.com/TigreGotico/o2i-lexicons),
 so a phonemization call needs no network. See
 [advanced.md](advanced.md#the-lexicon-boundary).
 

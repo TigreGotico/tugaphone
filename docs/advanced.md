@@ -16,7 +16,7 @@ tugaphone phonemizes by driving the shared
 [orthography2ipa](https://github.com/TigreGotico/orthography2ipa) candidate
 lattice. A dialect *is* an orthography2ipa lect spec:
 `phonemize_sentence(text, lang)` resolves `lang` to a lect code and runs
-`orthography2ipa.G2P(lect, pipeline=Pipeline(lexicon=..., expand=..., mark=...)).transcribe(text)`. The spec's grapheme table,
+`orthography2ipa.G2P(lect, pipeline=Pipeline(lexicon=..., fragments=..., expand=..., mark=...)).transcribe(text)`. The spec's grapheme table,
 `allophone_rules` and cross-word `sandhi_rules` produce the dialect's phonology, betacism, rising diphthongs, palatalization, `/u/` fronting, coda-sibilant
 voicing sandhi and the rest, with no string-transform pass after transcription.
 
@@ -31,11 +31,11 @@ orthography2ipa:
    homograph marking (`bifonia.add_extra_diacritics`) run before the lattice
    sees the text. The rewrites and the numbers are the pipeline's `expand`, and
    the homograph marks are its `mark`.
-2. **Lexicon**, for `pt-PT` and `pt-BR` only, the engine takes the residual
-   lexicon of `o2i-lexicons`, its exceptions and its patches, through its
-   `orthography2ipa.Pipeline`, so a covered
-   word folds into the same override path as a spec `word_exceptions` entry.
-   Every other lect runs on the rules alone.
+2. **Lexicon**: the engine takes the lexicon of the lect from `o2i-lexicons`,
+   its exceptions and its patches, through its `orthography2ipa.Pipeline`. A
+   covered word folds into the same override path as a spec `word_exceptions`
+   entry. The pipeline also takes the fragments of the lect, which hold the
+   stress of stems that the spelling does not show.
 3. **Syllabification**, supplied by the bundled splitter of orthography2ipa,
    which reads the diphthongs and hiatus of the lect spec.
 
@@ -44,23 +44,25 @@ For the full breakdown of what comes from where, see
 
 ## The lexicon boundary
 
-The `pt-PT` and `pt-BR` lects each take the residual lexicon of
+Every lect takes its lexicon from
 [`o2i-lexicons`](https://github.com/TigreGotico/o2i-lexicons), passed to the
-engine as `Pipeline(lexicon=packaged_lexicon(lect, patches=True))`. The
-exceptions are the words whose reading the spelling cannot give, and the patches
-are the words that a rule could reach and does not reach yet. A covered word folds
-into the same override path as a spec `word_exceptions` entry. Each lexicon holds
-only the words that the lect's rules get wrong. The `pt-PT` entries come from the
-Infopédia readings of the
+engine as `Pipeline(lexicon=packaged_lexicon(lect, patches=True), fragments=packaged_fragments(lect))`.
+The exceptions are the words whose reading the spelling cannot give, and the
+patches are the words that a rule could reach and does not reach. A covered word
+folds into the same override path as a spec `word_exceptions` entry. The
+fragments hold the stress of stems that the spelling does not show. The `pt-PT`
+entries come from the Infopédia readings of the
 [portuguese-unified pronunciation lexicon](https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon),
-and the `pt-BR` entries from the NILC Aeiouadô training file and pt.wiktionary.
-Every other lect runs on the orthography2ipa rules alone.
+and the `pt-BR` entries from the NILC Aeiouadô training file, Michaelis and
+pt.wiktionary.
 
-The boundary is deliberate. Each lexicon is in the norm of its lect, so enabling
-it for a sub-lect such as `pt-PT-x-porto` or `pt-BR-x-sp` would overwrite that
-spec's phonology with the parent's forms. The entries are in the spec's
-notation, with the stress mark before the stressed syllable, so a lexicon hit
-and a rules reading share one notation.
+A regional lect inherits the lexicon of its national lect when its spec names one
+as `lexicon_base`. Its own entries win. They hold the words that are
+known to have other sounds in the lect. A lect whose sounds differ from the national norm in
+many words, such as `pt-PT-x-porto` or `pt-BR-x-rj`, inherits nothing and has
+only its own entries.
+The entries are in the notation of the spec, with the stress mark before the
+stressed syllable, so a lexicon hit and a rules reading share one notation.
 
 ## Number normalization
 
@@ -93,8 +95,8 @@ usable on its own:
 
 - [`orthography2ipa`](https://github.com/TigreGotico/orthography2ipa), the
   candidate lattice and the lect specs that are tugaphone's core.
-- [`o2i-lexicons`](https://github.com/TigreGotico/o2i-lexicons), the `pt-PT` and
-  `pt-BR` residual lexicons.
+- [`o2i-lexicons`](https://github.com/TigreGotico/o2i-lexicons), the lexicons and
+  the fragments of each lect.
 - [`text2spoken`](https://github.com/TigreGotico/text2spoken), numbers, dates,
   times, money and abbreviations for `normalize_numbers`.
 - [`desacordo_ortografico`](https://github.com/TigreGotico/desacordo_ortografico),

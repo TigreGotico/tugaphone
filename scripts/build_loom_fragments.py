@@ -28,7 +28,7 @@ from orthography2ipa import packaged_lexicon
 
 from tugaphone.codeswitch import final_vowel_dropped, respell_foreign
 from tugaphone.lattice_core import normalize_spelling
-from tugaphone.registry import PACKAGED_LEXICON_LECTS, list_dialects
+from tugaphone.registry import list_dialects
 
 DEFAULT_LECTS = ("pt-PT", "pt-BR")
 
@@ -155,7 +155,7 @@ def _is_token(word: str) -> bool:
 def build_respell(lect: str) -> Tuple[Dict[str, str], Dict[str, str], dict]:
     """The ``respell.words`` map of ``lect``, the ``words`` map of phones for the
     loanwords that lose their final [ɨ], and the counts of the build."""
-    lexicon = packaged_lexicon(lect, patches=True) if lect in PACKAGED_LEXICON_LECTS else {}
+    lexicon = packaged_lexicon(lect, patches=True)
     foreign = foreign_words()
     spelling = desacordo_words()
     bifonia_set = bifonia_words(lect)

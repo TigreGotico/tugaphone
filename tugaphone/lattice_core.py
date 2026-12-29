@@ -20,11 +20,9 @@ wired through orthography2ipa's own extension points:
 * **marks** — sense-based heterophone marking (:mod:`bifonia`) runs as the
   pipeline's ``mark``, on the whole sentence after ``expand``. It adds marks
   and keeps every letter, and the engine checks that;
-* **lexicon** — for ``pt-PT`` and ``pt-BR``, the engine takes the residual
-  lexicon of ``o2i-lexicons`` through its :class:`orthography2ipa.Pipeline`, so
-  a covered word folds into the *same* override path as a spec
-  ``word_exceptions`` entry. It holds only the words the lect's rules get
-  wrong. Every other lect runs on the rules alone. The lexicon belongs to the
+* **lexicon** — the engine takes the ``o2i-lexicons`` lexicon and fragments of the
+  lect through its :class:`orthography2ipa.Pipeline`, so a covered word folds
+  into the *same* override path as a spec ``word_exceptions`` entry. The lexicon belongs to the
   engine, so a plain :class:`orthography2ipa.G2P` in the same process stays on
   the rules;
 * **syllabification** — orthography2ipa's bundled splitter, which reads the
@@ -38,11 +36,11 @@ from typing import List
 
 from bifonia import add_extra_diacritics
 from desacordo_ortografico import convert as convert_spelling
-from orthography2ipa import G2P, Pipeline, packaged_lexicon
+from orthography2ipa import G2P, Pipeline, packaged_fragments, packaged_lexicon
 
 from tugaphone.codeswitch import (has_portuguese_entry, respell_phones, respell_runs, split_runs,
                                   transcribe_contact)
-from tugaphone.registry import (PACKAGED_LEXICON_LECTS, default_contact,
+from tugaphone.registry import (default_contact,
                                 list_dialects, resolve_lect, spelling_norm)
 from tugaphone.text_normalization import normalize_text
 
@@ -163,7 +161,8 @@ def pipeline(lect: str) -> Pipeline:
     homograph marks, with ``lect`` selecting bifonia's per-lect marks. The
     packaged lexicon holds the exceptions and the patches of the lect: the
     patches cover the words that a rule could reach and does not reach yet. A
-    lect with no packaged lexicon gets an empty one, so only the rules answer it.
+    regional lect inherits the lexicon of its national lect when its spec does. The
+    packaged fragments hold the stress of the stems that the rules cannot read.
     Each call returns a new ``Pipeline``, because the lexicon is a mutable dict.
 
     ``lect`` must be a code of :func:`tugaphone.list_dialects`. Any other code
@@ -176,9 +175,9 @@ def pipeline(lect: str) -> Pipeline:
         raise ValueError(
             f"{lect!r} is not a tugaphone lect; pass a code of list_dialects(), "
             "for example the result of resolve_lect()")
-    lexicon = packaged_lexicon(lect, patches=True) if lect in PACKAGED_LEXICON_LECTS else {}
     return Pipeline(
-        lexicon=lexicon,
+        lexicon=packaged_lexicon(lect, patches=True),
+        fragments=packaged_fragments(lect),
         expand=_expander(lect),
         mark=functools.partial(add_extra_diacritics, lang=lect))
 
