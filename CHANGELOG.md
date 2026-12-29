@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.0.0a1](https://github.com/TigreGotico/tugaphone/tree/5.0.0a1) (2026-12-29)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.10a5...5.0.0a1)
+
+**Breaking changes:**
+
+- feat!: every lect takes its packaged lexicon and fragments [\#695](https://github.com/TigreGotico/tugaphone/pull/695) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.1.10a5](https://github.com/TigreGotico/tugaphone/tree/4.1.10a5) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/4.1.10a4...4.1.10a5)
@@ -392,10 +400,6 @@
 ## [3.6.20a2](https://github.com/TigreGotico/tugaphone/tree/3.6.20a2) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.20a1...3.6.20a2)
-
-**Merged pull requests:**
-
-- docs: cite sources for English loanword mappings in codeswitch [\#563](https://github.com/TigreGotico/tugaphone/pull/563) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.20a1](https://github.com/TigreGotico/tugaphone/tree/3.6.20a1) (2026-12-01)
 
