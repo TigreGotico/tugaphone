@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.0.1a2](https://github.com/TigreGotico/tugaphone/tree/5.0.1a2) (2026-12-30)
+
+[Full Changelog](https://github.com/TigreGotico/tugaphone/compare/5.0.1a1...5.0.1a2)
+
+**Merged pull requests:**
+
+- test: a compound with a lexicon row can have no space between its elements [\#699](https://github.com/TigreGotico/tugaphone/pull/699) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.0.1a1](https://github.com/TigreGotico/tugaphone/tree/5.0.1a1) (2026-12-29)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/5.0.0a1...5.0.1a1)
@@ -392,10 +400,6 @@
 ## [3.6.22a1](https://github.com/TigreGotico/tugaphone/tree/3.6.22a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/tugaphone/compare/3.6.21a1...3.6.22a1)
-
-**Merged pull requests:**
-
-- fix: keep Portuguese-diacritic words off the English contact path [\#569](https://github.com/TigreGotico/tugaphone/pull/569) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.6.21a1](https://github.com/TigreGotico/tugaphone/tree/3.6.21a1) (2026-12-01)
 
