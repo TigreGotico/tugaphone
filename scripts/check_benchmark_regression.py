@@ -12,6 +12,11 @@ stress-eligible words vanished. Improvements are reported and never
 fail; commit the regenerated baseline alongside the improving change so
 the new level becomes the floor.
 
+A GitHub Actions warning names the committed results.json and
+docs/scoreboard.md when they differ from the files a fresh run writes.
+The warning does not fail the job: orthography2ipa alphas move the
+scores, and its downstream smoke job runs this check.
+
 Usage::
 
     python scripts/check_benchmark_regression.py
@@ -26,8 +31,11 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 
+from importlib.metadata import version  # noqa: E402
+
 from benchmark import (  # noqa: E402
-    DIALECT_TO_REGION, HARNESS_VERSION, RESULTS_JSON, score_dialect,
+    DIALECT_TO_REGION, HARNESS_VERSION, REPO_ROOT, RESULTS_JSON, SCOREBOARD_MD,
+    render_scoreboard, results_text, score_dialect,
 )
 
 DEFAULT_EPSILON = 0.005
@@ -68,6 +76,25 @@ def main() -> None:
             print(f"  {dialect} {metric}: {_fmt(old)} -> {_fmt(new)}")
         sys.exit(1)
     print("\nno regressions detected")
+
+    stale = stale_reports(rows)
+    if stale:
+        print(f"::warning::{', '.join(stale)} differ from a fresh run with "
+              f"orthography2ipa {version('orthography2ipa')}: run "
+              f"scripts/benchmark.py and commit the result.")
+    else:
+        print("committed reports match a fresh run")
+
+
+def stale_reports(rows) -> list:
+    """The committed report files whose text differs from the one *rows* give."""
+    stale = []
+    for path, text in ((RESULTS_JSON, results_text(rows)),
+                       (SCOREBOARD_MD, render_scoreboard(rows))):
+        with open(path, encoding="utf-8") as fh:
+            if fh.read() != text:
+                stale.append(os.path.relpath(path, REPO_ROOT))
+    return stale
 
 
 def regression(old, new, worse: int, epsilon: float) -> bool:

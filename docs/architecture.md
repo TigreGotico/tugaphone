@@ -1,4 +1,11 @@
 # Architecture
+<!-- agent-hint
+covers: how tugaphone drives the orthography2ipa lattice and which stage each library owns
+source: tugaphone/lattice_core.py
+generated: no
+verify: .venv/bin/python scripts/check_docs_examples.py docs/architecture.md
+see: dialects.md, api.md, advanced.md
+-->
 
 tugaphone phonemizes Portuguese by driving the shared
 [orthography2ipa](https://github.com/TigreGotico/orthography2ipa) candidate
@@ -10,7 +17,7 @@ selecting a lect.
 
 `TugaPhonemizer().phonemize_sentence(text, lang)` resolves `lang` to an
 orthography2ipa lect code and drives
-`orthography2ipa.G2P(lect, pipeline=Pipeline(lexicon=..., expand=..., mark=...)).transcribe(text)`.
+`orthography2ipa.G2P(lect, pipeline=Pipeline(lexicon=..., fragments=..., expand=..., mark=...)).transcribe(text)`.
 The pipeline holds the lexicon of that lect. Every Portuguese-family lect ships
 an engine spec whose grapheme table, `allophone_rules` and cross-word
 `sandhi_rules` encode that variety's phonology. The dialect phenomena are
@@ -36,41 +43,55 @@ from orthography2ipa itself:
 
 ### 1. Normalization / verbalization
 
-Orthographic rewrites (`tugaphone.text_normalization.normalize_orthography`:
-ranges, clock times, separators, abbreviations, Roman numerals, acronyms),
-gender-aware number and ordinal expansion
-(`tugaphone.number_utils.normalize_numbers`) and sense-based
+The spelling step (`tugaphone.lattice_core.normalize_spelling`) rewrites old
+spellings in the AO1990 spelling of the lect (*pharmacia* → *farmácia*). Then
+orthographic rewrites (`tugaphone.text_normalization.normalize_text`:
+abbreviations, acronyms, letter-digit codes, the multiplication sign), the
+reading of numbers, dates, clock times, money, measures and Roman numerals by
+text2spoken (`tugaphone.number_utils.normalize_numbers`) and sense-based
 heterophonic-homograph marking (`bifonia.add_extra_diacritics`, e.g. *sede*
 thirst `/ˈsedɨ/` vs seat `/ˈsɛdɨ/`) run in that order before the lattice sees the
-text. The rewrites and the numbers are the `expand` field of the orthography2ipa
+text. The spelling step, the rewrites and the numbers are the `expand` field of the orthography2ipa
 `Pipeline`, and the homograph marks are its `mark` field. Numbers are verbalized before homograph marking, so their spelled-out
 words are available to it. All three are orthographic, pre-lattice
 transformations.
 
 ### 2. Lexicon
 
-The `pt-PT` and `pt-BR` lects each take a residual lexicon of
+Every lect takes its lexicon from
 [`o2i-lexicons`](https://github.com/TigreGotico/o2i-lexicons), passed to the
-engine through `orthography2ipa.Pipeline`. tugaphone takes the exceptions and
-the patches (`packaged_lexicon(lect, patches=True)`). The lexicon belongs to that engine,
-so a plain `G2P` in the same process stays on the rules. A covered word folds
-into the same override path as a spec `word_exceptions` entry. Each lexicon holds only the
-words that the lect's rules get wrong. The `pt-PT` entries come from the
-Infopédia readings of the
-[portuguese-unified pronunciation lexicon](https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon).
-The `pt-BR` entries come from the NILC Aeiouadô training file and from
+engine as `Pipeline(lexicon=packaged_lexicon(lect, patches=True), fragments=packaged_fragments(lect))`.
+The exceptions are the words whose reading the spelling cannot give, and the
+patches are the words that a rule could reach and does not reach. A covered word
+folds into the same override path as a spec `word_exceptions` entry. The
+fragments hold the stress of stems. Outside Brazil and Uruguay they also hold
+the sounds of stems and the first parts of compounds (*tele-* in
+*teletrabalho*). The `pt-PT`
+entries come from the Infopédia readings of the
+[portuguese-unified pronunciation lexicon](https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon),
+and the `pt-BR` entries from the NILC Aeiouadô training file, Michaelis and
 pt.wiktionary.
-Every other lect runs on the orthography2ipa rules alone.
-`tugaphone.registry.PACKAGED_LEXICON_LECTS` names the lects that take a
-lexicon. Enabling a parent lexicon for a sub-lect such as `pt-PT-x-porto` or
-`pt-BR-x-sp` would overwrite that spec's phonology with the parent's forms, so
-no sub-lect takes one.
+
+A regional lect inherits the lexicon of its national lect when its spec names one
+as `lexicon_base`. Its own entries win. They hold the words that are
+known to have other sounds in the lect. A lect whose sounds differ from the national norm in
+many words, such as `pt-PT-x-porto` or `pt-BR-x-rj`, inherits nothing and has
+only its own entries.
+
+The engine reads a word in this order:
+
+1. A lexicon entry for the word gives the finished reading.
+2. For any other word, the rules of the lect give the sounds. The fragments give
+   those rules the stress of stems, and outside Brazil and Uruguay also their
+   sounds and the first parts of compounds.
+
+The lexicon belongs to the engine, so a plain `G2P` in the same process stays on
+the rules.
 
 ### 3. Syllabification
 
 tugaphone does not own this stage. The engine uses the bundled splitter of
-orthography2ipa, which reads the diphthongs and hiatus of the lect spec. The
-`tugaphone.tokenizer` token tree syllabifies with `silabificador`.
+orthography2ipa, which reads the diphthongs and hiatus of the lect spec.
 
 ## What comes from where
 
@@ -80,9 +101,9 @@ orthography2ipa, which reads the diphthongs and hiatus of the lect spec. The
 | Dialect phenomena (betacism, rising diphthongs, palatalization, `/u/` fronting, …) | orthography2ipa lect spec (`allophone_rules`) |
 | Cross-word sandhi (coda-sibilant voicing, …) | orthography2ipa lect spec (`sandhi_rules`) |
 | Stress placement | orthography2ipa lect spec (stress rules) |
-| Number / ordinal verbalization | tugaphone (`number_utils`, via `Pipeline.expand`) |
+| Number, date and time reading | text2spoken, called by tugaphone (`number_utils`, via `Pipeline.expand`) |
 | Sense-based homograph marking | tugaphone (`bifonia`, via `Pipeline.mark`) |
-| `pt-PT` and `pt-BR` residual lexicons | `o2i-lexicons`, passed by tugaphone through `Pipeline` |
+| The lexicon and the fragments of each lect | `o2i-lexicons`, passed by tugaphone through `Pipeline` |
 | Syllabification | orthography2ipa (the bundled splitter) |
 
 ## Selecting a dialect
@@ -96,21 +117,15 @@ ph = TugaPhonemizer()
 for code in ["pt-PT", "pt-BR", "pt-AO", "pt-MZ", "pt-TL"]:
     print(code, "→", ph.phonemize_sentence("O gato dorme.", code))
 # pt-PT → u ˈɡatu ˈdɔɾmɨ
-# pt-BR → u ˈɡatu ˈdoɾmi
+# pt-BR → u ˈɡatu ˈdɔɾmi
 # pt-AO → ʊ ˈɡatʊ ˈdɔʁmɨ
 # pt-MZ → u ˈɡatu ˈdɔrme
 # pt-TL → o ˈɡato ˈdɔrme
 ```
 
-## The token-feature API
-
-`tugaphone.tokenizer` and `tugaphone.dialects` are a token-tree linguistic
-**feature** API (manner, place, voicing, vowel height, syllable roles, CV
-skeletons) and the rules-only benchmark baseline. They are **not** the
-phonemization path, `phonemize_sentence` never routes through them. Both
-modules and `tugaphone.registry.get_dialect_inventory` are deprecated: they emit
-a `DeprecationWarning` and go in tugaphone 2.0.0. See
-[tokenizer.md](tokenizer.md) for the feature model.
+Every IPA sample in these docs is the output of the orthography2ipa lect specs
+that tugaphone resolves at run time, so a spec change in orthography2ipa can
+change a sample.
 
 ## Where next
 
@@ -118,6 +133,5 @@ a `DeprecationWarning` and go in tugaphone 2.0.0. See
 - [api.md](api.md), the public surface
 - [benchmarking.md](benchmarking.md), how accuracy is measured
 
-
 ---
-[← Quickstart](quickstart.md) · [Home](../README.md) · [Dialects →](dialects.md)
+[← Comparison](comparison.md) · [Home](index.md) · [Dialects →](dialects.md)

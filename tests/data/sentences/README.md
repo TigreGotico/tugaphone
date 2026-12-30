@@ -118,3 +118,6 @@ scores gold and silver apart, and only gold sets the verdict.
 **The lexicon stage.** The pt-PT packaged lexicon of o2i-lexicons holds
 Infopédia rows of the same dataset. The gain of the `lexicon` stage on pt-PT
 `plain` rows therefore measures, in part, agreement of Infopédia with itself.
+A `plain` set needs words that the rules misread and the packaged lexicon reads
+right, such as pt-PT *honesto* and pt-BR *transação*. Without such words the
+stage has no gain to measure, and the gate fails.

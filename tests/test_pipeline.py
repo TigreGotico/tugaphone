@@ -4,7 +4,7 @@ Expected values come from the packaged lexicon, a plain G2P on hand-marked or
 hand-spelled text, and tugaphone.phonemize, never from pipeline() itself.
 """
 import pytest
-from orthography2ipa import G2P, packaged_lexicon
+from orthography2ipa import G2P, packaged_fragments, packaged_lexicon
 
 import tugaphone
 
@@ -58,12 +58,21 @@ def test_code_outside_list_dialects_raises(code):
         tugaphone.pipeline(code)
 
 
-def test_lect_without_packaged_lexicon_has_empty_lexicon():
-    assert tugaphone.pipeline("pt-AO").lexicon == {}
-    assert tugaphone.pipeline("pt-PT-x-porto").lexicon == {}
+@pytest.mark.parametrize("lect", tugaphone.list_dialects())
+def test_each_lect_takes_its_packaged_lexicon_and_fragments(lect):
+    pipeline = tugaphone.pipeline(lect)
+    assert pipeline.lexicon == packaged_lexicon(lect, patches=True) != {}
+    assert tuple(pipeline.fragments) == packaged_fragments(lect) != ()
 
 
 def test_each_call_returns_a_new_lexicon():
     first, second = tugaphone.pipeline("pt-PT"), tugaphone.pipeline("pt-PT")
     assert first.lexicon == second.lexicon
     assert first.lexicon is not second.lexicon
+
+
+# Infopédia: tele- [tɛlɛ], micro- [mikɾɔ].
+@pytest.mark.parametrize("word, start", [("teletrabalho", "tɛlɛ"), ("microempresa", "mikɾɔ")])
+def test_a_compound_that_the_lexicon_lacks_keeps_the_vowels_of_its_first_part(word, start):
+    assert word not in packaged_lexicon("pt-PT", patches=True)
+    assert tugaphone.TugaPhonemizer().phonemize_sentence(word, "pt-PT").startswith(start)

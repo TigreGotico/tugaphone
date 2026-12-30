@@ -64,3 +64,22 @@ def test_fold_keeps_the_cedilla():
 
 def test_keep_list_covers_the_future_subjunctive():
     assert {"for", "fores", "formos", "forem"} <= PORTUGUESE_KEEP
+
+
+
+# Acordo Ortográfico 1945, Base XXIII: "sòmente", "sòzinho", "cafèzeiro",
+# "pèzito", "chàzada"; the grave accent is
+# «normalmente indicativo de abertura vocálica». Priberam respells loans with it
+# beside an acute: |pósstèr|, |ècsabáite|.
+@pytest.mark.parametrize("word", ["cafèzinho", "sòzinho", "sòmente",
+                                  "cafèzeiro", "pèzito", "chàzada",
+                                  "pósstèr", "ècsabáite"])
+def test_grave_accent_word_stays_portuguese(classifier, word):
+    assert _classify(word, "en") is None
+
+
+@pytest.mark.parametrize("word", ["mère", "crème", "première", "très",
+                                  "élève", "hélène", "célèbre", "génèse",
+                                  "thérèse"])
+def test_french_grave_words_stay_french(classifier, word):
+    assert _classify(word, "en") == "fr"
