@@ -10,7 +10,7 @@
     "desacordo-ortografico": "1.5.0a3",
     "text2spoken": "0.0.2a349"
   },
-  "harness": "ac89fb82571b99232304b38de8b924b120bb6537",
+  "harness": "7248a739c6222e02970b85fc1b3a938cb7ef3e95",
   "gold": {
     "pt-AO": "TigreGotico/portuguese-unified-pronunciation-lexicon@23898e1437dc77e84681bb7ce5580a9b3e2d04ba#sha256=0b4d5e86a94762fc9037f6b415f9100647acd5de2fefa3b47f57086233cc2027",
     "pt-BR": "TigreGotico/portuguese-unified-pronunciation-lexicon@23898e1437dc77e84681bb7ce5580a9b3e2d04ba#sha256=0b4d5e86a94762fc9037f6b415f9100647acd5de2fefa3b47f57086233cc2027",

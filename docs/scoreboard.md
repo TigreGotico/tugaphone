@@ -14,8 +14,9 @@ fixtures (`tests/data/gold/`), which are fixed-seed samples of
 Rules-only: the packaged lexicon is emptied, so the number measures
 the rules with the packaged fragments, not the lexicon. The fragments hold
 data on stems and first parts of compounds, and part of it comes from
-Infopédia, a source of the pt-PT reference.
-See [benchmarking.md](benchmarking.md).
+Infopédia, a source of the pt-PT reference. So the pt-PT score is not
+fully independent of its reference. `benchmarks/results.json` names the
+package versions of the run. See [benchmarking.md](benchmarking.md).
 
 Stress accuracy is the share of the stress-eligible reference words
 (one word, one primary mark, two syllables or more) whose primary
