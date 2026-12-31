@@ -120,7 +120,7 @@ transcription depth (explicit [ɐ ɨ ɾ ʀ ɫ]).
 Each row that `scripts/benchmark.py` writes to `benchmarks/results.json` carries a `versions` object: the installed
 versions of tugaphone, orthography2ipa, o2i-lexicons, tugalex, silabificador, bifonia,
 desacordo-ortografico and text2spoken at benchmark time. A package that is not installed is absent.
-A row that lacks the `versions` key records no version.
+A row with no `versions` key comes from an earlier harness, and its versions are not known.
 One reference region is scored per registered dialect code. The reference
 kind (`reference_kind` in `benchmarks/results.json`) tells the source of its
 rows:
@@ -142,7 +142,7 @@ rows:
 | pt-MZ | pt-MZ-x-maputo | portal_lupo |
 | pt-TL | pt-TL-x-dili | portal_lupo |
 
-## Rules-only mode, and why it is non-circular
+## Rules-only mode
 
 A lexicon built from the same sources as the reference would make a
 lookup-first score measure *lexicon coverage*: a word found in the
@@ -155,7 +155,7 @@ orthography2ipa rule path. The shipped pipeline keeps its lexicon. The copy keep
 the fragments of the lect, because the rules read them: they hold data on
 stems and first parts of compounds, not the reading of a word. Some of those stems come from
 words of the reference, so the score covers the rules together with the
-fragments.
+fragments. For pt-PT it is not fully independent of the reference.
 
 ## Offline fixtures
 
@@ -241,7 +241,8 @@ for the variants it did not choose. Reported per dialect:
   A fixture row that holds several Infopédia readings joined by a comma
   (abadejo [ɐbɐˈdɐʒu,ɐbɐˈdeʒu]) scores as one variant for each reading.
 
-  For the Brazilian dialects there are nine:
+  For the Brazilian dialects there are nine. The scoreboard counts the unstressed ⟨a⟩ as two, `pretonic_a` and
+  `final_a`:
 
   | Process | Accepted reading | Source |
   |---|---|---|
