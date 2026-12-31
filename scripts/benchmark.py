@@ -101,8 +101,8 @@ SAMPLE_SEED = 20260713
 HARNESS_VERSION = "3.9"
 
 #: Packages whose installed version changes the scored output. A package that is not installed is absent.
-VERSIONED_PACKAGES = ("tugaphone", "orthography2ipa", "tugalex", "silabificador",
-                      "bifonia", "desacordo-ortografico")
+VERSIONED_PACKAGES = ("tugaphone", "orthography2ipa", "o2i-lexicons", "tugalex", "silabificador",
+                      "bifonia", "desacordo-ortografico", "text2spoken")
 
 
 def _installed_versions() -> Dict[str, str]:
@@ -957,7 +957,11 @@ def render_scoreboard(rows: List[dict]) -> str:
         "portuguese-unified-pronunciation-lexicon).",
         "",
         "Rules-only: the packaged lexicon is emptied, so the number measures",
-        "the rules, not the lexicon. See [benchmarking.md](benchmarking.md).",
+        "the rules with the packaged fragments, not the lexicon. The fragments hold",
+        "data on stems and first parts of compounds, and part of it comes from",
+        "Infopédia, a source of the pt-PT reference. So the pt-PT score is not",
+        "fully independent of its reference. `benchmarks/results.json` names the",
+        "package versions of the run. See [benchmarking.md](benchmarking.md).",
         "",
         "Stress accuracy is the share of the stress-eligible reference words",
         "(one word, one primary mark, two syllables or more) whose primary",

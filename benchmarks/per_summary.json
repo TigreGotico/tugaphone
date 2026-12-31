@@ -1,14 +1,16 @@
 {
-  "tugaphone": "4.1.7a5",
+  "tugaphone": "5.0.1a2",
   "versions": {
-    "tugaphone": "4.1.7a5",
-    "orthography2ipa": "9.1.14a6",
-    "tugalex": "3.10.2a3",
-    "silabificador": "3.0.0a2",
-    "bifonia": "1.2.0a3",
-    "desacordo-ortografico": "1.0.0a1"
+    "tugaphone": "5.0.1a2",
+    "orthography2ipa": "12.4.3a2",
+    "o2i-lexicons": "0.19.1a1",
+    "tugalex": "3.14.0a1",
+    "silabificador": "3.0.1a1",
+    "bifonia": "1.4.4a1",
+    "desacordo-ortografico": "1.5.0a3",
+    "text2spoken": "0.0.2a349"
   },
-  "harness": "3aca7f8880383ea43db09d396645d4b80aabf94a",
+  "harness": "7248a739c6222e02970b85fc1b3a938cb7ef3e95",
   "gold": {
     "pt-AO": "TigreGotico/portuguese-unified-pronunciation-lexicon@23898e1437dc77e84681bb7ce5580a9b3e2d04ba#sha256=0b4d5e86a94762fc9037f6b415f9100647acd5de2fefa3b47f57086233cc2027",
     "pt-BR": "TigreGotico/portuguese-unified-pronunciation-lexicon@23898e1437dc77e84681bb7ce5580a9b3e2d04ba#sha256=0b4d5e86a94762fc9037f6b415f9100647acd5de2fefa3b47f57086233cc2027",
@@ -25,7 +27,7 @@
       "set": "pt-AO",
       "reference_kind": "portal_lupo",
       "n": 1000,
-      "per_strict": 0.2369,
+      "per_strict": 0.2327,
       "per_accepted": null
     },
     {
@@ -33,31 +35,31 @@
       "set": "pt-BR",
       "reference_kind": "human",
       "n": 993,
-      "per_strict": 0.0924,
-      "per_accepted": 0.0488
+      "per_strict": 0.0911,
+      "per_accepted": 0.0475
     },
     {
       "lect": "pt-BR-x-rio-janeiro",
       "set": "pt-BR-x-riodejaneiro",
       "reference_kind": "portal_lupo",
       "n": 1000,
-      "per_strict": 0.1704,
-      "per_accepted": 0.13
+      "per_strict": 0.1702,
+      "per_accepted": 0.1302
     },
     {
       "lect": "pt-BR-x-sao-paulo",
       "set": "pt-BR-x-saopaulo",
       "reference_kind": "portal_lupo",
       "n": 1000,
-      "per_strict": 0.1626,
-      "per_accepted": 0.1069
+      "per_strict": 0.1628,
+      "per_accepted": 0.1073
     },
     {
       "lect": "pt-MZ",
       "set": "pt-MZ-x-maputo",
       "reference_kind": "portal_lupo",
       "n": 1000,
-      "per_strict": 0.1353,
+      "per_strict": 0.1309,
       "per_accepted": null
     },
     {
@@ -65,23 +67,23 @@
       "set": "pt-PT",
       "reference_kind": "human",
       "n": 1000,
-      "per_strict": 0.0656,
-      "per_accepted": 0.0437
+      "per_strict": 0.0462,
+      "per_accepted": 0.032
     },
     {
       "lect": "pt-PT-x-lisbon",
       "set": "pt-PT-x-lisboa",
       "reference_kind": "portal_lupo",
       "n": 1000,
-      "per_strict": 0.0612,
-      "per_accepted": 0.0367
+      "per_strict": 0.0495,
+      "per_accepted": 0.0316
     },
     {
       "lect": "pt-TL",
       "set": "pt-TL-x-dili",
       "reference_kind": "portal_lupo",
       "n": 1000,
-      "per_strict": 0.3617,
+      "per_strict": 0.3567,
       "per_accepted": null
     }
   ]

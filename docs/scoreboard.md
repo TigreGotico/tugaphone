@@ -12,7 +12,11 @@ fixtures (`tests/data/gold/`), which are fixed-seed samples of
 [TigreGotico/portuguese-unified-pronunciation-lexicon](https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon).
 
 Rules-only: the packaged lexicon is emptied, so the number measures
-the rules, not the lexicon. See [benchmarking.md](benchmarking.md).
+the rules with the packaged fragments, not the lexicon. The fragments hold
+data on stems and first parts of compounds, and part of it comes from
+Infopédia, a source of the pt-PT reference. So the pt-PT score is not
+fully independent of its reference. `benchmarks/results.json` names the
+package versions of the run. See [benchmarking.md](benchmarking.md).
 
 Stress accuracy is the share of the stress-eligible reference words
 (one word, one primary mark, two syllables or more) whose primary
@@ -20,7 +24,7 @@ stress lands on the reference syllable. PER cannot see that choice.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/scoreboard-dark.svg">
-  <img alt="Rules-only PER against human gold: pt-PT 0.066, the lowest, and pt-BR 0.092, the highest." src="img/scoreboard.svg">
+  <img alt="Rules-only PER against human gold: pt-PT 0.046, the lowest, and pt-BR 0.091, the highest." src="img/scoreboard.svg">
 </picture>
 
 `img/plot_scoreboard.py` makes this figure from
@@ -47,8 +51,8 @@ vowel (Barbosa & Albano 2004: 228, 230), epenthesis in a written obstruent clust
 
 | Dialect | Gold region | Words | PER | PER, no notation folds | PER, variants accepted | Word accuracy | Stress words | Stress accuracy |
 |---|---|---|---|---|---|---|---|---|
-| pt-BR | pt-BR | 993 | 0.0924 | 0.1372 | 0.0488 | 0.4965 | 895 | 0.9765 |
-| pt-PT | pt-PT | 1000 | 0.0656 | 0.1799 | 0.0437 | 0.5740 | 995 | 0.9879 |
+| pt-BR | pt-BR | 993 | 0.0911 | 0.1355 | 0.0475 | 0.5015 | 895 | 0.9777 |
+| pt-PT | pt-PT | 1000 | 0.0462 | 0.1605 | 0.0320 | 0.6860 | 995 | 0.9899 |
 
 ## Edits that each accepted process absorbs
 
@@ -58,7 +62,7 @@ so a column does not add up to the gap between strict and accepted PER.
 
 | Process | Lects | Source | pt-BR | pt-PT |
 |---|---|---|---:|---:|
-| glide | pt-PT pt-BR | Mateus & Andrade 1998; Cruz-Ferreira 1999: 128; Barbosa & Albano 2004: 230 | 37 | 109 |
+| glide | pt-PT pt-BR | Mateus & Andrade 1998; Cruz-Ferreira 1999: 128; Barbosa & Albano 2004: 230 | 37 | 40 |
 | strong_r | pt-PT pt-BR | Pereira 2020: iii; Barbosa & Albano 2004: 228 | 19 | 89 |
 | initial_es | pt-PT | Vázquez Diéguez 2015: 250, 265 |  | 0 |
 | pretonic_a | pt-BR | Barbosa & Albano 2004: 229-230 | 48 |  |
@@ -80,12 +84,12 @@ always a tugaphone error.
 
 | Dialect | Reference region | Words | Disagreement | Disagreement, no notation folds | Disagreement, variants accepted | Word agreement | Stress words | Stress agreement |
 |---|---|---|---|---|---|---|---|---|
-| pt-AO | pt-AO | 1000 | 0.2369 | 0.2399 | n/a | 0.1030 | 993 | 0.9970 |
-| pt-BR-x-rio-janeiro | pt-BR-x-riodejaneiro | 1000 | 0.1704 | 0.2258 | 0.1300 | 0.1380 | 992 | 1.0000 |
-| pt-BR-x-sao-paulo | pt-BR-x-saopaulo | 1000 | 0.1626 | 0.1993 | 0.1069 | 0.1250 | 992 | 0.9990 |
-| pt-MZ | pt-MZ-x-maputo | 1000 | 0.1353 | 0.1530 | n/a | 0.2990 | 992 | 1.0000 |
-| pt-PT-x-lisbon | pt-PT-x-lisboa | 1000 | 0.0612 | 0.0612 | 0.0367 | 0.6180 | 994 | 0.9980 |
-| pt-TL | pt-TL-x-dili | 1000 | 0.3617 | 0.3711 | n/a | 0.0150 | 985 | 0.9970 |
+| pt-AO | pt-AO | 1000 | 0.2327 | 0.2356 | n/a | 0.1060 | 993 | 0.9970 |
+| pt-BR-x-rio-janeiro | pt-BR-x-riodejaneiro | 1000 | 0.1702 | 0.2256 | 0.1302 | 0.1390 | 992 | 1.0000 |
+| pt-BR-x-sao-paulo | pt-BR-x-saopaulo | 1000 | 0.1628 | 0.1995 | 0.1073 | 0.1250 | 992 | 0.9990 |
+| pt-MZ | pt-MZ-x-maputo | 1000 | 0.1309 | 0.1486 | n/a | 0.3190 | 992 | 1.0000 |
+| pt-PT-x-lisbon | pt-PT-x-lisboa | 1000 | 0.0495 | 0.0495 | 0.0316 | 0.6680 | 994 | 0.9980 |
+| pt-TL | pt-TL-x-dili | 1000 | 0.3567 | 0.3661 | n/a | 0.0160 | 985 | 0.9970 |
 
 
 ---
