@@ -18,10 +18,7 @@ Stress accuracy is the share of the stress-eligible reference words
 (one word, one primary mark, two syllables or more) whose primary
 stress lands on the reference syllable. PER cannot see that choice.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="img/scoreboard-dark.svg">
-  <img alt="Rules-only PER against human gold: pt-PT 0.066, the lowest, and pt-BR 0.092, the highest." src="img/scoreboard.svg">
-</picture>
+![Rules-only PER against human gold: pt-PT 0.066, the lowest, and pt-BR 0.092, the highest.](img/scoreboard.png)
 
 `img/plot_scoreboard.py` makes this figure from
 `benchmarks/results.json`. It shows only the dialects with human gold.
