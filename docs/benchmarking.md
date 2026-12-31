@@ -328,7 +328,7 @@ tools to read. Its keys are:
 
 `scripts/per_summary.py` derives the file from `benchmarks/results.json` and
 the fixture headers. It types no number. After `scripts/benchmark.py`, run
-`scripts/per_summary.py` and commit both files. `--check` fails when the
+`scripts/per_summary.py` and commit the changed files. `--check` fails when the
 committed file differs from the derivation, and `tests/test_per_summary.py`
 runs the same comparison.
 
@@ -349,9 +349,14 @@ regenerated baseline with the improving change so the improved level becomes
 the floor. The gate fails closed when fewer rows than registered
 dialects are scored, so a broken fixture cannot produce a silent green.
 
+Run the gate first. `scripts/benchmark.py` writes a new baseline, and after it
+the gate compares the scores with themselves.
+
 ```bash
-python scripts/benchmark.py                    # rescore + rewrite reports
-python scripts/check_benchmark_regression.py   # gate
+python scripts/check_benchmark_regression.py   # gate, against the committed baseline
+python scripts/benchmark.py                    # rescore + rewrite the reports
+python docs/img/plot_scoreboard.py             # figure of the scoreboard page
+python scripts/per_summary.py                  # summary for other tools
 ```
 
 ---
