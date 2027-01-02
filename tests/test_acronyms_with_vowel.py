@@ -97,6 +97,7 @@ def test_iva_is_a_word_in_brazilian_text():
 
 
 @pytest.mark.xfail(strict=True, reason="the leading O is the article or a letter; only the "
-                   "acronym CDE tells (customer audio spells all four letters)")
+                   "acronym CDE tells (customer audio spells all four letters); "
+                   "https://github.com/TigreGotico/tugaphone/issues/703")
 def test_leading_o_of_a_spelled_run_is_a_letter():
     assert normalize_text("O C D E antecipa", "pt-PT") == "ó cê dê é antecipa"

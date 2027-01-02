@@ -23,8 +23,14 @@ LETTER_RULES = frozenset(
     "email".split()
 )
 
-#: The Priberam respelling "chéte" has [ɛ]; Infopédia has [a].
-RESPELLED = frozenset(["chat"])
+#: The charter source order decides this reading, not the Infopédia gold
+#: row. The order is VOLP and VOP before Priberam and Infopédia. VOLP (ACL
+#: and ABL) and VOP give no reading for chat, so Priberam |chéte| [ɛ] is the
+#: highest source with one and Infopédia ˈʃat [a] loses the order. The
+#: engine reads ˈʃɛt, so the row asserts that value. pt-BR is decided apart:
+#: the engine reads ˈʃat͡ʃi, the en.wiktionary pt-BR reading that the
+#: o2i-lexicons pt-BR loanword patch encodes.
+DECIDED = {"chat": "ˈʃɛt"}
 
 
 def _rows():
@@ -43,14 +49,11 @@ def _param(word, ipa):
         marks = pytest.mark.xfail(
             strict=True, raises=AssertionError,
             reason="issue 591: loanword read by letter rules")
-    if word in RESPELLED:
-        marks = pytest.mark.xfail(
-            strict=True, raises=AssertionError,
-            reason="Priberam respells the vowel [ɛ], Infopédia gives [a]")
     return pytest.param(word, ipa, id=word, marks=marks)
 
 
 @pytest.mark.parametrize("word,gold", [_param(w, i) for w, i in _rows()])
 def test_loanword_reading(word, gold):
-    distance, _ = benchmark.score_word(phonemize(word, "pt-PT"), _readings(gold), word=word)
+    expected = DECIDED.get(word, gold)
+    distance, _ = benchmark.score_word(phonemize(word, "pt-PT"), _readings(expected), word=word)
     assert distance == 0
